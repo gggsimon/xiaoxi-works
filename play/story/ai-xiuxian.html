@@ -1371,6 +1371,11 @@ body.glow-on .holo-card[data-rarity="神话"]{ filter:drop-shadow(0 0 17px rgba(
 /* --- 隐藏入口 --- */
 #devHot{position:fixed;left:0;top:0;width:64px;height:64px;z-index:150;cursor:default}
 
+
+.th-slot.done{border-color:rgba(200,164,90,.45);background:rgba(24,20,12,.72)}
+.th-drop{position:absolute;top:12px;right:12px;font-family:var(--sans);font-size:9.5px;letter-spacing:.1em;
+  color:#6d6455;background:none;border:1px solid rgba(200,164,90,.2);padding:3px 9px;cursor:pointer;transition:.2s}
+.th-drop:hover{color:#d98a7a;border-color:rgba(217,138,122,.5)}
 </style>
 </head>
 <body>
@@ -3339,7 +3344,7 @@ const HoloCard = (() => {
     if(opts.auto){
       let t0 = null, idle = 0;
       const demo = now => {
-        if(el.isConnected){
+        if(el.isConnected && el.__vis !== false){
           idle = 0;
           if(t0 === null) t0 = now;
           if(!inside && !el.classList.contains('is-press')){
@@ -3772,6 +3777,7 @@ var HZ = (function () {
 
   function typeOf(id) {
     var t = CARDS[id].type || '';
+    if (t === '终局') return '终局';
     if ('角色,意识体,万族,器灵,地祇,'.indexOf(t) >= 0 || t === '') return '人物';
     if ('场景,事件'.indexOf(t) >= 0) return '场景';
     return '器物';
@@ -3781,7 +3787,7 @@ var HZ = (function () {
     var bar = document.getElementById('hzBar');
     if (!bar) return;
     var ids = Object.keys(CARDS);
-    var groups = [['全部', '全 部'], ['人物', '人 物'], ['场景', '场 景'], ['器物', '器 物']];
+    var groups = [['全部', '全 部'], ['人物', '人 物'], ['场景', '场 景'], ['器物', '器 物'], ['终局', '终 局']];
     bar.innerHTML = groups.map(function (g) {
       var n = g[0] === '全部' ? ids.length : ids.filter(function (k) { return typeOf(k) === g[0]; }).length;
       var got = g[0] === '全部' ? ids.length : ids.filter(function (k) {
@@ -5562,6 +5568,53 @@ var DEV = (function () {
   setTimeout(boot, 400);
 
   return { open: open, close: close, build: build };
+})();
+
+
+/* =========================================================
+   卡牌 3D 渲染优化
+   1. 只有 hover 中的卡才挂 will-change（常驻会吃显存）
+   2. 视口外的卡停止演示循环（IntersectionObserver 门控）
+   3. 页面切到后台时全部降频
+   ========================================================= */
+(function () {
+  if (typeof HoloCard === 'undefined' || HoloCard.__opt) return;
+
+  var io = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        e.target.__vis = e.isIntersecting;
+        if (!e.isIntersecting) {
+          e.target.style.willChange = 'auto';
+          e.target.classList.remove('is-live');
+        }
+      });
+    }, { rootMargin: '160px 0px' })
+    : null;
+
+  var _create = HoloCard.create;
+  var wrap = function (card, opts) {
+    var el = _create(card, opts);
+    if (io) io.observe(el);
+    el.addEventListener('pointerenter', function () {
+      el.style.willChange = 'transform';
+    }, { passive: true });
+    el.addEventListener('pointerleave', function () {
+      el.style.willChange = 'auto';
+    }, { passive: true });
+    return el;
+  };
+  wrap.__opt = 1;
+  HoloCard.create = wrap;
+
+  // 页面切后台：把正在跑的 demo 全部标为不可见
+  document.addEventListener('visibilitychange', function () {
+    var hidden = document.hidden;
+    document.querySelectorAll('.holo-card').forEach(function (el) {
+      if (hidden) { el.__vis = false; el.style.willChange = 'auto'; }
+      else { el.__vis = true; }
+    });
+  });
 })();
 
 </script>
