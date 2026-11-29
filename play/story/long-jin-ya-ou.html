@@ -1119,6 +1119,134 @@ body.glow-on .holo-card[data-rarity="神话"]{ filter:drop-shadow(0 0 17px rgba(
   color:#6d6455;background:none;border:1px solid rgba(200,164,90,.2);padding:3px 9px;cursor:pointer;transition:.2s}
 .th-drop:hover{color:#d98a7a;border-color:rgba(217,138,122,.5)}
 
+
+/* ================= 终局限定卡 · 纪念卡 ================= */
+
+/* --- 底座：关掉全息彩色，只留材质 --- */
+.holo-card.limited .holo-art{display:none!important}
+.holo-card.limited .holo-foil,
+.holo-card.limited .holo-flow,
+.holo-card.limited .holo-spark,
+.holo-card.limited .holo-glare{opacity:0!important}
+.holo-card.limited .holo-content{opacity:0!important}
+.holo-card.limited .plate{display:none!important}
+.holo-card.limited .holo-front::before{
+  content:"";position:absolute;inset:10px;border:1px solid rgba(200,164,90,.3);
+  pointer-events:none;z-index:6;
+}
+.holo-card.limited .holo-front::after{/* 火漆 */
+  content:"";position:absolute;right:22px;bottom:24px;width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#b8433a,#6d1414 72%);
+  box-shadow:inset 0 -2px 4px rgba(0,0,0,.6),inset 0 2px 4px rgba(255,255,255,.12),0 2px 7px rgba(0,0,0,.65);
+  z-index:7;
+}
+
+/* --- 三套材质 --- */
+.holo-card.limited .holo-front{
+  background:
+    radial-gradient(130% 92% at 50% -12%, rgba(200,164,90,.16), transparent 62%),
+    linear-gradient(165deg,#17130d 0%,#0a0806 62%,#050404 100%);
+}
+.holo-card.limited.dual .holo-front{
+  background:
+    linear-gradient(106deg, rgba(200,164,90,.20) 0 47%, rgba(90,140,190,.20) 53% 100%),
+    linear-gradient(165deg,#17130d,#07080a);
+}
+.holo-card.limited.dual .holo-front::before{border-color:rgba(170,185,205,.28)}
+.holo-card.limited.dual .holo-front::after{background:radial-gradient(circle at 36% 30%,#7d94ad,#2b3a4a 72%)}
+.holo-card.limited.iron .holo-front{
+  background:
+    repeating-linear-gradient(101deg, rgba(255,255,255,.028) 0 2px, transparent 2px 8px),
+    repeating-linear-gradient(-13deg, rgba(0,0,0,.16) 0 1px, transparent 1px 12px),
+    radial-gradient(125% 85% at 50% 112%, rgba(206,116,52,.14), transparent 58%),
+    linear-gradient(165deg,#2b2723 0%,#141210 68%,#0b0a09 100%);
+}
+.holo-card.limited.iron .holo-front::before{border-color:rgba(150,140,128,.24);inset:12px}
+.holo-card.limited.iron .holo-front::after{
+  background:radial-gradient(circle at 36% 30%,#4a453e,#221f1b 72%);
+  border:1px solid rgba(160,150,135,.2);
+  box-shadow:inset 0 -2px 4px rgba(0,0,0,.7),0 2px 7px rgba(0,0,0,.6);
+}
+
+/* --- 纪念卡版面：竖排 --- */
+.lc-face{position:absolute;inset:0;z-index:5;pointer-events:none;
+  display:flex;flex-direction:column;padding:30px 26px 26px}
+.lc-fno{font-family:var(--sans);font-size:8.5px;letter-spacing:.3em;color:#8a7b5e}
+.lc-fmark{position:absolute;top:28px;right:26px;font-family:var(--sans);font-size:8.5px;
+  letter-spacing:.28em;color:#8a7b5e}
+.lc-fname{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-family:var(--kai);font-size:37px;line-height:1.12;letter-spacing:.24em;
+  color:#f2e6cc;margin:auto;padding-right:6px;
+  text-shadow:0 2px 16px rgba(0,0,0,.85);
+}
+.lc-fq{
+  writing-mode:vertical-rl;text-orientation:upright;
+  position:absolute;left:32px;top:54px;bottom:80px;
+  font-family:var(--kai);font-size:10.5px;line-height:1.85;letter-spacing:.14em;
+  color:#9d9077;
+}
+.lc-ffoot{position:absolute;left:26px;bottom:26px;
+  font-family:var(--sans);font-size:8.5px;letter-spacing:.24em;color:#6b6050}
+
+/* 双脉：名字双色 */
+.holo-card.limited.dual .lc-fname{
+  background:linear-gradient(180deg,#e2c88a 0 46%,#a8c4e0 54% 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:none;
+}
+/* 铁卡：字更钝 */
+.holo-card.limited.iron .lc-fname{color:#dbd0ba;text-shadow:0 1px 0 rgba(0,0,0,.95);letter-spacing:.3em}
+.holo-card.limited.iron .lc-fq{color:#8d8578}
+.holo-card.limited.iron .lc-fno,
+.holo-card.limited.iron .lc-fmark{color:#6f675c}
+
+/* 余烬 */
+.lc-ember{
+  position:absolute;left:50%;top:63%;width:16px;height:16px;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:8;
+  background:radial-gradient(circle,#ffcf8a,#d4541c 42%,rgba(180,60,20,0) 74%);
+  filter:blur(2.2px);
+  animation:emberBreath 3.1s ease-in-out infinite;
+}
+@keyframes emberBreath{
+  0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(.62)}
+  45%{opacity:.92;transform:translate(-50%,-50%) scale(1.28)}
+}
+
+/* --- 获得浮层 --- */
+.lc-ov{
+  position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;
+  background:rgba(3,3,2,.945);opacity:0;transition:opacity .4s ease;
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  padding:30px 20px;overflow-y:auto;
+}
+.lc-ov.on{opacity:1}
+.lc-ov.out{opacity:0}
+.lc-in{display:flex;flex-direction:column;align-items:center;gap:12px;
+  transform:scale(.93) translateY(14px);transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+.lc-ov.on .lc-in{transform:none}
+.lc-k{font-family:var(--sans);font-size:10px;letter-spacing:.44em;color:var(--gold);opacity:.92}
+.lc-host .holo-card{width:min(300px,76vw);aspect-ratio:5/7}
+.lc-n{font-family:var(--kai);font-size:clamp(22px,2.4vw,28px);letter-spacing:.3em;
+  color:#f0e4c6;margin-top:2px}
+.lc-s{font-family:var(--sans);font-size:10px;letter-spacing:.28em;color:#7a6f5a}
+.lc-g{font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:#a89a7c;margin-top:4px}
+.lc-g b{color:var(--gold2);font-weight:400}
+.lc-b{font-family:var(--kai);font-size:13px;letter-spacing:.3em;color:#0b0906;background:var(--gold);
+  border:0;padding:11px 36px;cursor:pointer;margin-top:6px;transition:.2s}
+.lc-b:hover{background:var(--gold2)}
+
+/* 卡册小尺寸：缩字、隐判词 */
+.hz-grid .lc-face{padding:14px 12px 12px}
+.hz-grid .lc-fname{font-size:17px;letter-spacing:.18em;padding-right:2px}
+.hz-grid .lc-fq{display:none}
+.hz-grid .lc-fno,.hz-grid .lc-fmark{font-size:6.5px;letter-spacing:.16em}
+.hz-grid .lc-ffoot{font-size:6px;left:12px;bottom:12px;letter-spacing:.14em}
+.hz-grid .holo-card.limited .holo-front::before{inset:6px}
+.hz-grid .holo-card.limited .holo-front::after{width:16px;height:16px;right:11px;bottom:11px}
+.hz-grid .lc-ember{width:8px;height:8px;filter:blur(1px)}
+
 </style>
 </head>
 <body>
@@ -3711,6 +3839,7 @@ var HZ = (function () {
 
   function typeOf(id) {
     var t = CARDS[id].type || '';
+    if (t === '终局') return '终局';
     if (t === '场景') return '场景';
     if (t === '器物') return '器物';
     return '人物';
@@ -3720,7 +3849,7 @@ var HZ = (function () {
     var bar = document.getElementById('hzBar');
     if (!bar) return;
     var ids = Object.keys(CARDS);
-    var groups = [['全部', '全 部'], ['人物', '人 物'], ['场景', '场 景'], ['器物', '器 物']];
+    var groups = [['全部', '全 部'], ['人物', '人 物'], ['场景', '场 景'], ['器物', '器 物'], ['终局', '终 局']];
     bar.innerHTML = groups.map(function (g) {
       var n = g[0] === '全部' ? ids.length : ids.filter(function (k) { return typeOf(k) === g[0]; }).length;
       var got = g[0] === '全部' ? ids.length : ids.filter(function (k) {
@@ -5033,6 +5162,287 @@ var OMEN = (function () {
   };
 })();
 
+
+
+
+/* =========================================================
+   终局限定卡 · 纪念卡式排版
+   不用插画，靠材质与竖排文字做收藏感。
+   ========================================================= */
+var LIMITED = (function () {
+
+  var MAP = {
+    E_TRUE: 'lc_true', E_DUAL: 'lc_dual', E_KEEPER: 'lc_keeper',
+    E_ASH: 'lc_ash', E_BURN: 'lc_burn', E_EAGLE: 'lc_eagle',
+    E_INTERP: 'lc_interp', E_DAWN: 'lc_dawn',
+    E_SCRIBE: 'lc_scribe', E_SEED: 'lc_seed', E_QUICK: 'lc_quick'
+  };
+
+  function card(o) {
+    return {
+      id: o.id, no: o.no, name: o.name, en: o.en, type: '终局', rarity: '限定',
+      sub: o.sub, flavor: o.flavor, quote: o.quote, bio: o.bio,
+      foot: o.foot, lamp: o.lamp, plate: '龙烬亚欧 · 终局册',
+      primary: o.primary, secondary: o.secondary, mark: o.mark,
+      limited: true, skin: o.skin || 'gold',
+      attrs: o.attrs, steps: o.steps
+    };
+  }
+
+  var CARDS_LC = [
+    card({
+      id: 'lc_true', no: 'No.E01', name: '龙烬归华', en: 'THE RETURN', sub: '真 · 终局',
+      flavor: '五百年流亡，在一座陵前的松树下合拢。',
+      quote: '他没有留下名字。',
+      bio: '铁匣入土，火种归宗。五百年间这本书换过二十七次藏身之处，死过十一个人，最后回到出发的地方。',
+      foot: '1912 · 南京 · 明孝陵', lamp: '终局册 · 一',
+      primary: '#c8a45a', secondary: '#7a1f1f', mark: '归',
+      attrs: [{ k: '稀有', v: 62 }, { k: '分量', v: 96 }, { k: '余响', v: 88 }, { k: '传世', v: 94 }],
+      steps: [
+        { name: '达成', desc: '火种 ≥ 66　人心 ≥ 58' },
+        { name: '终局', desc: '铁匣埋进孝陵的松林<br>没有仪式，没有史官' },
+        { name: '遗留', desc: '匣盖上的一行字<br>要很多年后才被看见', now: true }
+      ]
+    }),
+    card({
+      id: 'lc_dual', no: 'No.E02', name: '双脉', en: 'TWO BLOODS', sub: '隐 · 终局',
+      flavor: '东方的龙与西方的龙，合葬在一处。',
+      quote: '两封信，一部书，一只匣子。',
+      bio: '铁匣里原本只有三样东西。他放进了第四样：那封信。信纸很薄，能透光，他把两样东西并排放好。',
+      foot: '1912 · 日内瓦', lamp: '终局册 · 二',
+      primary: '#c8a45a', secondary: '#5a8cbe', mark: '脉', skin: 'dual',
+      attrs: [{ k: '稀有', v: 98 }, { k: '分量', v: 92 }, { k: '余响', v: 90 }, { k: '传世', v: 88 }],
+      steps: [
+        { name: '达成', desc: '双脉之约　且她知晓<br>火种 ≥ 66　人心 ≥ 58' },
+        { name: '终局', desc: '两半火种，两双手<br>谁也没说「永不」，只说「到时候」' },
+        { name: '遗留', desc: '两份档案，两个国家<br>都以为自己是唯一的一份', now: true }
+      ]
+    }),
+    card({
+      id: 'lc_keeper', no: 'No.E03', name: '长夜守火', en: 'THE KEEPER', sub: '守 · 终局',
+      flavor: '它在地下等了一百年。',
+      quote: '四周很静。松针落在地上，声音很轻。',
+      bio: '他埋好了匣子，铺上落叶，站起来。他忽然意识到：没有人会来接它了。他还是埋了。',
+      foot: '1912 · 南京', lamp: '终局册 · 三',
+      primary: '#b08a3e', secondary: '#1f1a12', mark: '守',
+      attrs: [{ k: '稀有', v: 48 }, { k: '分量', v: 84 }, { k: '余响', v: 72 }, { k: '传世', v: 80 }],
+      steps: [
+        { name: '达成', desc: '火种 ≥ 50　人心不足' },
+        { name: '终局', desc: '一个人，一把土<br>和一件没有人知道的事' },
+        { name: '遗留', desc: '一百年后有人挖开它<br>不知道该交给谁', now: true }
+      ]
+    }),
+    card({
+      id: 'lc_dawn', no: 'No.E04', name: '火种入民', en: 'INTO THE CROWD', sub: '散 · 终局',
+      flavor: '书被拆开，印成小册子，塞进新军士兵的口袋。',
+      quote: '「对。拆开。」',
+      bio: '那个二十四岁的编辑用两个月把匣子里的东西拆完。手稿译成中文，删掉所有关于皇帝的段落。',
+      foot: '1912 · 上海', lamp: '终局册 · 四',
+      primary: '#d0763a', secondary: '#3a1a0c', mark: '民',
+      attrs: [{ k: '稀有', v: 55 }, { k: '分量', v: 88 }, { k: '余响', v: 96 }, { k: '传世', v: 92 }],
+      steps: [
+        { name: '达成', desc: '把匣子交给革命党' },
+        { name: '终局', desc: '拆开、译出、印成小册<br>塞进士兵的口袋' },
+        { name: '遗留', desc: '一部书最安全的地方<br>不是金库，是所有人的脑子', now: true }
+      ]
+    }),
+    card({
+      id: 'lc_scribe', no: 'No.E05', name: '史官', en: 'THE SCRIBE', sub: '记 · 终局',
+      flavor: '他没有把火交给谁。他把它拆成三千册。',
+      quote: '传单烧不完。',
+      bio: '书里没有英雄。只有账目、针路、药方、人名，和每一次「谁把书藏在了哪里」。他印散页，不装订。',
+      foot: '1912 · 上海', lamp: '终局册 · 五',
+      primary: '#6f8a86', secondary: '#141e1c', mark: '记',
+      attrs: [{ k: '稀有', v: 90 }, { k: '分量', v: 86 }, { k: '余响', v: 94 }, { k: '传世', v: 96 }],
+      steps: [
+        { name: '达成', desc: '带着「史官之笔」与「无字之碑」<br>火种 ≥ 58' },
+        { name: '终局', desc: '写一年，印三千册<br>不装订，只印散页' },
+        { name: '遗留', desc: '五十年后，旧书摊上一叠散页<br>末页一行小字', now: true }
+      ]
+    }),
+    card({
+      id: 'lc_seed', no: 'No.E06', name: '种火', en: 'SEED FIRE', sub: '传 · 终局',
+      flavor: '火不必大，够点着一炉铁水，就够了。',
+      quote: '因为它太重了，一个人拿不动。',
+      bio: '他没回南京，在青岛盘了个铁匠铺。头一年来七个徒弟，第八年镇上有一半的人能写自己的名字。',
+      foot: '1912 · 青岛', lamp: '终局册 · 六',
+      primary: '#8a7a66', secondary: '#141210', mark: '种', skin: 'iron',
+      attrs: [{ k: '稀有', v: 100 }, { k: '分量', v: 78 }, { k: '余响', v: 99 }, { k: '传世', v: 100 }],
+      steps: [
+        { name: '达成', desc: '带着「匠人之手」与「账房之仁」<br>人心 ≥ 60' },
+        { name: '终局', desc: '打铁，教字，记账<br>铁匣一直没打开' },
+        { name: '遗留', desc: '三百个会算账、会修农具、<br>会写自己名字的人', now: true }
+      ]
+    }),
+    card({
+      id: 'lc_ash', no: 'No.E07', name: '文明的灰', en: 'ASHES', sub: '烬 · 终局',
+      flavor: '最后只剩七页，躺在一个外国书商的柜子里。',
+      quote: '他已经没有可埋的东西。',
+      bio: '那些年一路搬、一路烧、一路丢。到 1911 年，他手上只剩十几页，纸角全黑了。',
+      foot: '1911 · 北京', lamp: '终局册 · 七',
+      primary: '#7d7870', secondary: '#141413', mark: '灰',
+      attrs: [{ k: '稀有', v: 40 }, { k: '分量', v: 66 }, { k: '余响', v: 30 }, { k: '传世', v: 22 }],
+      steps: [
+        { name: '达成', desc: '火种过低' },
+        { name: '终局', desc: '搬、烧、丢<br>最后剩下七页' },
+        { name: '遗留', desc: '一个外国书商的柜子<br>编号不详', now: true }
+      ]
+    }),
+    card({
+      id: 'lc_burn', no: 'No.E08', name: '焚书者', en: 'THE BURNER', sub: '灭 · 终局',
+      flavor: '他把书烧了，骨灰撒进长江。',
+      quote: '有些火，不该再烧。',
+      bio: '他抱着匣子走到江边，坐了一夜。天亮的时候，他把书一页一页撕开，点着，扔进水里。烧到一半，他停手了。',
+      foot: '1911 · 长江', lamp: '终局册 · 八',
+      primary: '#8a3a2a', secondary: '#0e0806', mark: '焚',
+      attrs: [{ k: '稀有', v: 35 }, { k: '分量', v: 74 }, { k: '余响', v: 40 }, { k: '传世', v: 12 }],
+      steps: [
+        { name: '达成', desc: '选择让火熄灭' },
+        { name: '终局', desc: '一页一页撕开，点着<br>扔进水里' },
+        { name: '遗留', desc: '烧到一半停手<br>剩下的他揣回怀里', now: true }
+      ]
+    }),
+    card({
+      id: 'lc_eagle', no: 'No.E09', name: '鹰的帝师', en: 'THE EAGLE', sub: '寄 · 终局',
+      flavor: '三年后，萨拉热窝一声枪响，鹰的帝国也落了。',
+      quote: '编号 D-4471。',
+      bio: '他把匣子运回维也纳，存进哈布斯堡家族的档案库。他成了帝师，教一个注定要亡国的皇储认字。',
+      foot: '1914 · 维也纳', lamp: '终局册 · 九',
+      primary: '#8fa8c4', secondary: '#0e141c', mark: '鹰',
+      attrs: [{ k: '稀有', v: 30 }, { k: '分量', v: 70 }, { k: '余响', v: 44 }, { k: '传世', v: 38 }],
+      steps: [
+        { name: '达成', desc: '选择把匣子带回西方' },
+        { name: '终局', desc: '档案库，编号 D-4471<br>一封永远不拆的封条' },
+        { name: '遗留', desc: '1914 年 6 月 28 日<br>帝国和它的档案一起散了', now: true }
+      ]
+    }),
+    card({
+      id: 'lc_interp', no: 'No.E10', name: '翻译官', en: 'THE INTERPRETER', sub: '污 · 终局',
+      flavor: '他随军进了北京，抢出了书，也抢走了别的东西。',
+      quote: '他确实救出了七册。他也确实签过三十七张清单。',
+      bio: '八国联军进城那天，他穿着别人的军装，说着三种语言，从火里往外搬东西。搬出来的有一部分还给了中国人。',
+      foot: '1900 · 北京', lamp: '终局册 · 十',
+      primary: '#9a8a5e', secondary: '#1a1610', mark: '译',
+      attrs: [{ k: '稀有', v: 28 }, { k: '分量', v: 62 }, { k: '余响', v: 34 }, { k: '传世', v: 26 }],
+      steps: [
+        { name: '达成', desc: '随军入城　火种不足' },
+        { name: '终局', desc: '救出七册<br>签下三十七张清单' },
+        { name: '遗留', desc: '两笔账<br>一笔也没算清', now: true }
+      ]
+    }),
+    card({
+      id: 'lc_quick', no: 'No.E11', name: '金川门下的囚徒', en: 'THE PRISONER', sub: '终 · 死局',
+      flavor: '三天后，一个被俘的翰林在牢里认出了他。',
+      quote: '他以为自己是皇帝的孙子，所以叔父会留一条命。',
+      bio: '燕军进城那天，没有人在意丹陛上坐着谁。士兵从他身边跑过，没有一个人停下来。',
+      foot: '1402 · 南京', lamp: '终局册 · 十一',
+      primary: '#7a2a2a', secondary: '#0a0606', mark: '囚',
+      attrs: [{ k: '稀有', v: 18 }, { k: '分量', v: 44 }, { k: '余响', v: 8 }, { k: '传世', v: 4 }],
+      steps: [
+        { name: '达成', desc: '在奉天殿等燕军' },
+        { name: '终局', desc: '三天后被人认出<br>史书只有一行' },
+        { name: '遗留', desc: '没有遗物<br>连名字都没有留下', now: true }
+      ]
+    })
+  ];
+
+  var BY_ID = {};
+  CARDS_LC.forEach(function (c) { BY_ID[c.id] = c; });
+
+  /* ---------- 给限定卡加上纪念卡版面 ---------- */
+  function decorate(el, c) {
+    el.classList.add('limited');
+    if (c.skin === 'dual') el.classList.add('dual');
+    if (c.skin === 'iron') el.classList.add('iron');
+    // 边框交给 CSS 的 --border
+    el.style.setProperty('--border', c.skin === 'iron' ? '#5a5348' : (c.skin === 'dual' ? '#8fa0b4' : '#c8a45a'));
+
+    var face = document.createElement('div');
+    face.className = 'lc-face';
+    face.innerHTML =
+      '<div class="lc-fno">' + (c.no || '') + '</div>'
+      + '<div class="lc-fmark">' + (c.rarity || '') + '</div>'
+      + '<div class="lc-fname">' + c.name + '</div>'
+      + '<div class="lc-fq">' + (c.flavor || '').replace(/。$/, '') + '</div>'
+      + '<div class="lc-ffoot">' + (c.foot || '') + '</div>';
+    el.querySelector('.holo-front').appendChild(face);
+
+    if (c.skin === 'iron') {
+      var em = document.createElement('div');
+      em.className = 'lc-ember';
+      el.querySelector('.holo-front').appendChild(em);
+    }
+    return el;
+  }
+
+  /* ---------- 入册 ---------- */
+  function boot() {
+    Object.keys(BY_ID).forEach(function (k) {
+      if (!CARDS[k]) CARDS[k] = BY_ID[k];
+    });
+
+    if (typeof HoloCard !== 'undefined' && !HoloCard.create.__lc) {
+      var _c = HoloCard.create;
+      var wrapC = function (cd, opts) {
+        var el = _c(cd, opts);
+        if (cd && cd.limited) decorate(el, cd);
+        return el;
+      };
+      wrapC.__lc = 1;
+      HoloCard.create = wrapC;
+    }
+
+    if (typeof showEnding === 'function' && !showEnding.__lc) {
+      var _s = showEnding;
+      var wrap = function (code) {
+        _s(code);
+        try { award(code); } catch (e) {}
+      };
+      wrap.__lc = 1;
+      showEnding = wrap;
+      window.showEnding = wrap;
+    }
+  }
+
+  function award(code) {
+    var id = MAP[code];
+    if (!id) return;
+    if (!state.seen) state.seen = [];
+    var isNew = state.seen.indexOf(id) < 0;
+    if (isNew) state.seen.push(id);
+    state.ticket = (state.ticket || 0) + 30;
+    setTimeout(function () { overlay(id, isNew); }, 900);
+  }
+
+  /* ---------- 获得浮层 ---------- */
+  function overlay(id, isNew) {
+    var c = CARDS[id];
+    if (!c) return;
+    var ov = document.createElement('div');
+    ov.className = 'lc-ov';
+    ov.innerHTML = '<div class="lc-in">'
+      + '<div class="lc-k">' + (isNew ? '限 定 入 册' : '再 入 终 局') + '</div>'
+      + '<div class="lc-host"></div>'
+      + '<div class="lc-n">' + c.name + '</div>'
+      + '<div class="lc-s">' + (c.sub || '') + '　·　' + (c.no || '') + '</div>'
+      + '<div class="lc-g">赠 <b>30</b> 抽　·　持券 <b>' + (state.ticket || 0) + '</b></div>'
+      + '<button class="lc-b">收 起</button>'
+      + '</div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.lc-host').appendChild(HoloCard.create(c, { auto: true, flipOnClick: true }));
+
+    ov.querySelector('.lc-b').addEventListener('click', function () {
+      ov.classList.add('out');
+      setTimeout(function () { ov.remove(); }, 380);
+    });
+    setTimeout(function () { ov.classList.add('on'); }, 30);
+    if (typeof G_hud === 'function') G_hud();
+  }
+
+  setTimeout(boot, 0);
+
+  return { cards: CARDS_LC, map: MAP, overlay: overlay, award: award, decorate: decorate };
+})();
 
 
 </script>
