@@ -1247,6 +1247,97 @@ body.glow-on .holo-card[data-rarity="神话"]{ filter:drop-shadow(0 0 17px rgba(
 .hz-grid .holo-card.limited .holo-front::after{width:16px;height:16px;right:11px;bottom:11px}
 .hz-grid .lc-ember{width:8px;height:8px;filter:blur(1px)}
 
+
+/* ================= 开发者面板 ================= */
+#devOv{
+  position:fixed;inset:0;z-index:200;background:#070706;
+  display:none;flex-direction:column;font-family:var(--sans);color:#cfc3a8;
+}
+#devOv.on{display:flex}
+#devTop{
+  display:flex;align-items:center;gap:14px;padding:12px 18px;
+  border-bottom:1px solid rgba(200,164,90,.18);flex:0 0 auto;
+}
+#devTop .dt{font-family:var(--kai);font-size:15px;letter-spacing:.3em;color:var(--gold2)}
+#devTop .dsp{font-size:9.5px;letter-spacing:.22em;color:#5f5748}
+#devTabs{display:flex;gap:6px;margin-left:auto}
+#devTabs button{
+  font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;color:#8a7f68;
+  background:none;border:1px solid rgba(200,164,90,.18);padding:6px 14px;cursor:pointer;transition:.18s;
+}
+#devTabs button.on{color:#0b0906;background:var(--gold);border-color:var(--gold)}
+#devTabs button:hover:not(.on){color:#cfc3a8;border-color:rgba(200,164,90,.45)}
+#devClose{font-size:16px;color:#6d6455;background:none;border:0;cursor:pointer;padding:0 6px;margin-left:8px}
+#devClose:hover{color:#d98a7a}
+
+#devBody{flex:1;position:relative;overflow:hidden}
+.devPanel{position:absolute;inset:0;display:none;overflow:auto}
+.devPanel.on{display:block}
+
+/* --- 图谱 --- */
+#devMap{position:relative;transform-origin:0 0}
+#devMap svg{display:block}
+#devMap .dnode{
+  cursor:pointer;
+}
+#devMap .dnode rect{transition:fill .18s,stroke .18s}
+#devMap .dnode:hover rect{stroke:#f1d47e;stroke-width:1.6}
+#devMap .dnode.sel rect{fill:#2a2114;stroke:#f1d47e}
+#devMap text{pointer-events:none;user-select:none}
+
+#devZoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:5px;z-index:5}
+#devZoom button{
+  width:32px;height:32px;background:rgba(20,17,12,.9);border:1px solid rgba(200,164,90,.25);
+  color:#cfc3a8;font-size:15px;cursor:pointer;
+}
+#devZoom button:hover{border-color:rgba(200,164,90,.6)}
+
+/* --- 详情抽屉 --- */
+#devDrawer{
+  position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);z-index:8;
+  background:rgba(12,10,7,.98);border-left:1px solid rgba(200,164,90,.22);
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.3,1);
+  display:flex;flex-direction:column;
+}
+#devDrawer.on{transform:none}
+#devDrawer .dh{
+  display:flex;align-items:center;gap:10px;padding:14px 16px;
+  border-bottom:1px solid rgba(200,164,90,.14);flex:0 0 auto;
+}
+#devDrawer .dh b{font-family:var(--kai);font-size:15px;letter-spacing:.14em;color:var(--gold2)}
+#devDrawer .dh span{font-size:9px;letter-spacing:.2em;color:#6d6455}
+#devDrawer .dh button{margin-left:auto;background:none;border:0;color:#6d6455;font-size:15px;cursor:pointer}
+#devDrawer .dc{flex:1;overflow:auto;padding:14px 16px;font-size:12px;line-height:1.9}
+#devDrawer .dsec{font-size:9px;letter-spacing:.26em;color:#5f5748;margin:16px 0 8px}
+#devDrawer .dline{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+#devDrawer .dline b{color:#c8a45a;font-weight:400;margin-right:8px;font-size:11px}
+#devDrawer .dchoice{
+  border-left:2px solid rgba(200,164,90,.3);padding:7px 0 7px 11px;margin-bottom:8px;font-size:11.5px;
+}
+#devDrawer .dchoice em{font-style:normal;color:#6d6455;font-size:10px;display:block;margin-top:3px}
+#devDrawer .dgo{
+  font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:#0b0906;background:var(--gold);
+  border:0;padding:8px 18px;cursor:pointer;margin-top:6px;
+}
+
+/* --- 数值 / 结局 --- */
+.devWrap{padding:20px 22px;max-width:720px}
+.devRow{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.devRow label{font-size:10px;letter-spacing:.24em;color:#6d6455;width:64px;flex:0 0 auto}
+.devRow input[type=range]{flex:1;accent-color:#c8a45a}
+.devRow .dv{font-size:12px;color:#c8a45a;width:44px;text-align:right}
+.devBtn{
+  font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:#cfc3a8;
+  background:rgba(200,164,90,.1);border:1px solid rgba(200,164,90,.28);
+  padding:7px 14px;cursor:pointer;margin:0 8px 8px 0;transition:.18s;
+}
+.devBtn:hover{background:rgba(200,164,90,.22);color:#f0e4c6}
+.devTags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.devTag{font-size:10px;padding:3px 9px;border:1px solid rgba(200,164,90,.22);color:#8a7f68}
+
+/* --- 隐藏入口 --- */
+#devHot{position:fixed;left:0;top:0;width:64px;height:64px;z-index:150;cursor:default}
+
 </style>
 </head>
 <body>
@@ -5444,6 +5535,354 @@ var LIMITED = (function () {
   return { cards: CARDS_LC, map: MAP, overlay: overlay, award: award, decorate: decorate };
 })();
 
+
+
+/* =========================================================
+   开发者面板 · 金手指
+   入口：标题页左上角连点 5 次，或 URL 加 ?dev=1
+   四块：脉络图 / 数值 / 结局 / 状态
+   ========================================================= */
+/* =========================================================
+   开发者面板 · 金手指
+   入口：标题页左上角连点 5 次，或 URL 加 ?dev=1
+   四块：脉络图 / 数值 / 结局 / 状态
+   ========================================================= */
+var DEV = (function () {
+
+  var built = false, selId = null, scale = 0.78;
+
+  /* ---------- 节点解析 ---------- */
+  var NODE_W = 158, NODE_H = 46, COL_GAP = 96, ROW_GAP = 30;
+  var CH_COLOR = ['#6b5a2a', '#7a4a2a', '#2a5a6b', '#3a5a2a', '#5a2a3a', '#2a3a6b'];
+
+  function head(n) {
+    var l = (n.lines || [])[0];
+    var t = Array.isArray(l) ? l[1] : (typeof l === 'string' ? l : '');
+    return String(t || '').replace(/\s+/g, ' ').slice(0, 12);
+  }
+
+  function build() {
+    if (built) return;
+    built = true;
+
+    var ov = document.createElement('div');
+    ov.id = 'devOv';
+    ov.innerHTML = '<div id="devTop">'
+      + '<span class="dt">开 发 者</span>'
+      + '<span class="dsp">剧本 ' + Object.keys(SCRIPT).length + ' 节点</span>'
+      + '<div id="devTabs">'
+      + '<button data-t="map" class="on">脉 络</button>'
+      + '<button data-t="num">数 值</button>'
+      + '<button data-t="end">结 局</button>'
+      + '<button data-t="stat">状 态</button>'
+      + '</div>'
+      + '<button id="devClose">×</button>'
+      + '</div>'
+      + '<div id="devBody">'
+      + '<div class="devPanel on" id="pMap"><div id="devMap"></div>'
+      + '<div id="devZoom"><button data-z="1">＋</button><button data-z="-1">－</button><button data-z="0">↺</button></div></div>'
+      + '<div class="devPanel" id="pNum"></div>'
+      + '<div class="devPanel" id="pEnd"></div>'
+      + '<div class="devPanel" id="pStat"></div>'
+      + '<div id="devDrawer"><div class="dh"><b>节点</b><span></span><button>×</button></div><div class="dc"></div></div>'
+      + '</div>';
+    document.body.appendChild(ov);
+
+    ov.querySelector('#devClose').onclick = close;
+    ov.querySelectorAll('#devTabs button').forEach(function (b) {
+      b.onclick = function () {
+        ov.querySelectorAll('#devTabs button').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        ov.querySelectorAll('.devPanel').forEach(function (p) { p.classList.remove('on'); });
+        ov.querySelector('#p' + ({ map: 'Map', num: 'Num', end: 'End', stat: 'Stat' })[b.dataset.t]).classList.add('on');
+        if (b.dataset.t === 'num') renderNum();
+        if (b.dataset.t === 'end') renderEnd();
+        if (b.dataset.t === 'stat') renderStat();
+      };
+    });
+    ov.querySelectorAll('#devZoom button').forEach(function (b) {
+      b.onclick = function () {
+        var z = b.dataset.z;
+        scale = z === '0' ? 0.78 : Math.max(0.3, Math.min(1.6, scale + (z === '1' ? 0.15 : -0.15)));
+        applyZoom();
+      };
+    });
+    ov.querySelector('#devDrawer .dh button').onclick = function () {
+      ov.querySelector('#devDrawer').classList.remove('on');
+    };
+
+    renderMap();
+    applyZoom();
+  }
+
+  function applyZoom() {
+    var m = document.getElementById('devMap');
+    if (m) m.style.transform = 'scale(' + scale + ')';
+  }
+
+  /* ---------- 脉络图 ---------- */
+  function renderMap() {
+    var ids = Object.keys(SCRIPT);
+    var cols = {}, maxRow = 0;
+    ids.forEach(function (id) {
+      var ch = (SCRIPT[id].ch === undefined || SCRIPT[id].ch === null) ? -1 : SCRIPT[id].ch;
+      if (ch < 0) ch = 5;
+      (cols[ch] = cols[ch] || []).push(id);
+    });
+    var pos = {};
+    Object.keys(cols).forEach(function (ch) {
+      cols[ch].forEach(function (id, i) {
+        pos[id] = { x: (+ch) * (NODE_W + COL_GAP) + 40, y: i * (NODE_H + ROW_GAP) + 60, ch: +ch };
+        maxRow = Math.max(maxRow, i);
+      });
+    });
+
+    var W = 6 * (NODE_W + COL_GAP) + 80;
+    var H = (maxRow + 1) * (NODE_H + ROW_GAP) + 120;
+
+    var edges = [], nodes = '';
+    Object.keys(SCRIPT).forEach(function (id) {
+      var n = SCRIPT[id], p = pos[id];
+      if (!p) return;
+      var targets = [];
+      if (n.next) targets.push({ to: n.next, kind: 'next' });
+      (n.choices || []).forEach(function (c) {
+        if (c && c.go) targets.push({ to: c.go, kind: 'choice' });
+      });
+      if (n.branch) targets.push({ to: null, kind: 'branch' });
+      targets.forEach(function (t) {
+        if (!t.to || !pos[t.to]) return;
+        var a = pos[t.to], b = p;
+        var x1 = b.x + NODE_W, y1 = b.y + NODE_H / 2;
+        var x2 = a.x, y2 = a.y + NODE_H / 2;
+        var mx = (x1 + x2) / 2;
+        var d = 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2;
+        edges.push('<path d="' + d + '" fill="none" stroke="' + (t.kind === 'choice' ? 'rgba(200,164,90,.5)' : 'rgba(150,150,162,.34)')
+          + '" stroke-width="1" ' + (t.kind === 'choice' ? 'stroke-dasharray="3 3"' : '') + '/>');
+      });
+
+      var color = CH_COLOR[p.ch] || '#333';
+      var isCur = (state && state.node === id);
+      var lab = id + (n.thought ? ' ◆' : '') + (n.end ? ' ★' : '');
+      nodes += '<g class="dnode" data-id="' + id + '">'
+        + '<rect x="' + p.x + '" y="' + p.y + '" width="' + NODE_W + '" height="' + NODE_H + '" rx="3" '
+        + 'fill="' + (isCur ? 'rgba(42,33,20,.95)' : 'rgba(16,13,9,.92)') + '" stroke="' + (isCur ? '#f1d47e' : color) + '" stroke-width="' + (isCur ? '2' : '1.2') + '"/>'
+        + '<text x="' + (p.x + 8) + '" y="' + (p.y + 17) + '" fill="#c8a45a" font-size="9" font-family="monospace">' + id + '</text>'
+        + '<text x="' + (p.x + 8) + '" y="' + (p.y + 34) + '" fill="#8a8070" font-size="8.5">' + esc(head(n)) + '</text>'
+        + '</g>';
+    });
+
+    var chLabel = '';
+    for (var c = 0; c < 6; c++) {
+      chLabel += '<text x="' + (c * (NODE_W + COL_GAP) + 40) + '" y="34" fill="#5f5748" font-size="10" font-family="monospace">CH ' + c + '</text>';
+    }
+
+    document.getElementById('devMap').innerHTML =
+      '<svg width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">'
+      + chLabel + edges.join('') + nodes + '</svg>';
+
+    document.querySelectorAll('#devMap .dnode').forEach(function (g) {
+      g.addEventListener('click', function () {
+        selId = g.dataset.id;
+        document.querySelectorAll('#devMap .dnode').forEach(function (x) { x.classList.remove('sel'); });
+        g.classList.add('sel');
+        showNode(selId);
+      });
+    });
+  }
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  /* ---------- 节点详情 ---------- */
+  function showNode(id) {
+    var n = SCRIPT[id];
+    if (!n) return;
+    var d = document.getElementById('devDrawer');
+    d.querySelector('.dh b').textContent = id;
+    var kind = n.end ? '结局' : (n.branch ? '动态分支' : (n.choices ? '抉择 ' + n.choices.length + ' 项' : '叙述'));
+    d.querySelector('.dh span').textContent = 'CH' + (n.ch === undefined ? '?' : n.ch) + ' · ' + kind
+      + (n.thought ? ' · 念 ' + n.thought : '') + (n.set ? ' · set:' + n.set.join(',') : '');
+
+    var h = '';
+    if (n.branch) h += '<div class="dsec">分 支 函 数</div><div class="dline" style="color:#8a8070">动态判定（见源码 c5_judge 等）</div>';
+    h += '<div class="dsec">台 词</div>';
+    (n.lines || []).forEach(function (l) {
+      var who = Array.isArray(l) ? l[0] : '';
+      var txt = Array.isArray(l) ? l[1] : l;
+      h += '<div class="dline">' + (who ? '<b>' + esc(who) + '</b>' : '') + esc(txt) + '</div>';
+    });
+    if (n.choices) {
+      h += '<div class="dsec">选 项</div>';
+      n.choices.forEach(function (c, i) {
+        h += '<div class="dchoice">' + esc(c.t)
+          + (c.n ? '<em>' + esc(c.n) + '</em>' : '')
+          + '<em>→ ' + (c.go || '?') + '　' + (c.fx ? JSON.stringify(c.fx) : '')
+          + (c.set ? '　set:' + c.set.join(',') : '') + (c.req ? '　req:' + c.req : '') + '</em>'
+          + '</div>';
+      });
+    }
+    if (n.next) h += '<div class="dsec">NEXT</div><div class="dline">' + n.next + '</div>';
+    if (n.hist) {
+      h += '<div class="dsec">旁 注</div>';
+      n.hist.forEach(function (x) { h += '<div class="dline"><b>' + esc(x.h) + '</b>' + esc(x.b) + '</div>'; });
+    }
+    h += '<button class="dgo" data-go="' + id + '">跳 到 此 节 点</button>';
+    d.querySelector('.dc').innerHTML = h;
+    d.querySelector('.dgo').onclick = function () {
+      close();
+      try { state.ch = null; go(id); } catch (e) { toast('跳转失败：' + e.message); }
+    };
+    d.classList.add('on');
+  }
+
+  /* ---------- 数值 ---------- */
+  function renderNum() {
+    var p = document.getElementById('pNum');
+    if (!p) return;
+    var rows = [['huo', '火 种'], ['yi', '风 声'], ['ban', '人 心']].map(function (r) {
+      return '<div class="devRow"><label>' + r[1] + '</label>'
+        + '<input type="range" min="0" max="100" value="' + state[r[0]] + '" data-k="' + r[0] + '">'
+        + '<span class="dv" data-v="' + r[0] + '">' + state[r[0]] + '</span></div>';
+    }).join('');
+
+    p.innerHTML = '<div class="devWrap">'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin-bottom:14px">三 值</div>'
+      + rows
+      + '<div style="margin:10px 0 24px"><button class="devBtn" data-add="ticket,30">券 +30</button>'
+      + '<button class="devBtn" data-add="jintie,900">烬铁 +900</button>'
+      + '<button class="devBtn" data-add="huo,10">火种 +10</button>'
+      + '<button class="devBtn" data-add="ban,10">人心 +10</button>'
+      + '<button class="devBtn" data-add="yi,10">风声 +10</button></div>'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin-bottom:10px">快 捷</div>'
+      + '<button class="devBtn" data-jump="c0_1">序章</button>'
+      + '<button class="devBtn" data-jump="c1_1">第一幕</button>'
+      + '<button class="devBtn" data-jump="c2_1">第二幕</button>'
+      + '<button class="devBtn" data-jump="c3_1">第三幕</button>'
+      + '<button class="devBtn" data-jump="c4_1">第四幕</button>'
+      + '<button class="devBtn" data-jump="c5_1">第五幕</button>'
+      + '<button class="devBtn" data-jump="c5_judge">终局判定</button>'
+      + '</div>';
+
+    p.querySelectorAll('input[type=range]').forEach(function (inp) {
+      inp.oninput = function () {
+        state[inp.dataset.k] = +inp.value;
+        p.querySelector('[data-v="' + inp.dataset.k + '"]').textContent = inp.value;
+        if (typeof G_hud === 'function') G_hud();
+      };
+    });
+    p.querySelectorAll('[data-add]').forEach(function (b) {
+      b.onclick = function () {
+        var a = b.dataset.add.split(',');
+        state[a[0]] = (state[a[0]] || 0) + (+a[1]);
+        if (typeof G_hud === 'function') G_hud();
+        renderNum();
+        toast(a[0] + ' +' + a[1]);
+      };
+    });
+    p.querySelectorAll('[data-jump]').forEach(function (b) {
+      b.onclick = function () { close(); state.ch = null; go(b.dataset.jump); };
+    });
+  }
+
+  /* ---------- 结局 ---------- */
+  function renderEnd() {
+    var p = document.getElementById('pEnd');
+    if (!p) return;
+    var list = Object.keys(ENDINGS_DATA || {});
+    p.innerHTML = '<div class="devWrap">'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin-bottom:14px">直 接 触 发</div>'
+      + list.map(function (k) {
+        var e = ENDINGS_DATA[k];
+        return '<button class="devBtn" data-e="' + k + '" style="display:block;width:100%;text-align:left">'
+          + '<b style="color:#c8a45a;font-weight:400">' + (e.name || k) + '</b>　'
+          + '<span style="color:#5f5748;font-size:10px">' + k + '　' + (e.rank || '') + '</span></button>';
+      }).join('')
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin:24px 0 10px">限 定 卡</div>'
+      + '<button class="devBtn" data-lc="all">全部入册</button>'
+      + (typeof LIMITED !== 'undefined' ? LIMITED.cards.map(function (c) {
+        return '<button class="devBtn" data-lc="' + c.id + '">' + c.name + '</button>';
+      }).join('') : '')
+      + '</div>';
+
+    p.querySelectorAll('[data-e]').forEach(function (b) {
+      b.onclick = function () { close(); showEnding(b.dataset.e); };
+    });
+    p.querySelectorAll('[data-lc]').forEach(function (b) {
+      b.onclick = function () {
+        var k = b.dataset.lc;
+        if (k === 'all') {
+          LIMITED.cards.forEach(function (c) { if (state.seen.indexOf(c.id) < 0) state.seen.push(c.id); });
+        } else {
+          if (state.seen.indexOf(k) < 0) state.seen.push(k);
+          LIMITED.overlay(k, false);
+        }
+        toast('入册');
+      };
+    });
+  }
+
+  /* ---------- 状态 ---------- */
+  function renderStat() {
+    var p = document.getElementById('pStat');
+    if (!p) return;
+    var f = (state.flags || []).map(function (x) { return '<span class="devTag">' + x + '</span>'; }).join('');
+    var th = Object.keys(state.thoughts || {}).length === 0 ? '' : (state.thoughts || []).map(function (t) {
+      var d = TH.data[t.id] || {};
+      return '<span class="devTag">' + (d.n || t.id) + (t.done ? ' ✓' : ' ' + t.prog + '/2') + '</span>';
+    }).join('');
+    var om = (state.omens || []).map(function (o) {
+      var t = (o.k || 'ch') === 'ch' ? (o.type + o.i) : (o.key + '#' + (o.i || 0));
+      return '<span class="devTag">' + t + '</span>';
+    }).join('');
+
+    p.innerHTML = '<div class="devWrap">'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin-bottom:10px">当 前</div>'
+      + '<div class="dline">节点 ' + state.node + '　幕 ' + state.ch + '</div>'
+      + '<div class="dline">火 ' + state.huo + '　风 ' + state.yi + '　人 ' + state.ban
+      + '　券 ' + (state.ticket || 0) + '　烬铁 ' + (state.jintie || 0) + '</div>'
+      + '<div class="dline">已识卡 ' + (state.seen || []).length + ' / ' + Object.keys(CARDS).length
+      + '　结局 ' + (state.endings || []).length + '</div>'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin:20px 0 8px">FLAGS ' + (state.flags || []).length + '</div>'
+      + '<div class="devTags">' + (f || '<span class="devTag">空</span>') + '</div>'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin:20px 0 8px">烬念 ' + (state.thoughts || []).length + ' / 3</div>'
+      + '<div class="devTags">' + (th || '<span class="devTag">空</span>') + '</div>'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin:20px 0 8px">谶 ' + (state.omens || []).length + '</div>'
+      + '<div class="devTags">' + (om || '<span class="devTag">空</span>') + '</div>'
+      + '</div>';
+  }
+
+  /* ---------- 开关 ---------- */
+  function open() {
+    build();
+    document.getElementById('devOv').classList.add('on');
+    renderMap();
+  }
+  function close() {
+    var ov = document.getElementById('devOv');
+    if (ov) ov.classList.remove('on');
+  }
+
+  /* 入口：URL ?dev=1 或 标题页左上角连点 5 次 */
+  function boot() {
+    if (location.search.indexOf('dev=1') >= 0) { open(); return; }
+    var taps = 0, last = 0;
+    document.addEventListener('click', function (e) {
+      if (e.clientX > 70 || e.clientY > 70) return;
+      var t = document.getElementById('title');
+      if (!t || t.style.display === 'none') return;
+      var now = Date.now();
+      taps = (now - last < 700) ? taps + 1 : 1;
+      last = now;
+      if (taps >= 5) { taps = 0; open(); }
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) { e.preventDefault(); open(); }
+    });
+  }
+  setTimeout(boot, 400);
+
+  return { open: open, close: close, build: build };
+})();
 
 </script>
 </body>
