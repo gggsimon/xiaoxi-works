@@ -1098,6 +1098,21 @@ body.glow-on .holo-card[data-rarity="神话"]{ filter:drop-shadow(0 0 17px rgba(
 .th-note{margin-top:26px;padding-top:16px;border-top:1px solid rgba(200,164,90,.14);
   font-size:11.5px;line-height:2;color:#5f5748;letter-spacing:.02em}
 
+
+/* ================= 谶 · 因果账 ================= */
+.om-wrap{max-width:640px}
+.om{border-left:1px solid rgba(200,164,90,.22);padding:0 0 22px 20px;position:relative;margin-bottom:26px}
+.om::before{content:"";position:absolute;left:-3px;top:6px;width:5px;height:5px;border-radius:50%;
+  background:rgba(200,164,90,.55)}
+.om-hd{display:flex;align-items:baseline;gap:10px;margin-bottom:13px}
+.om-hd b{font-family:var(--kai);font-size:13px;color:var(--gold);letter-spacing:.1em}
+.om-hd span{font-family:var(--sans);font-size:9.5px;letter-spacing:.28em;color:#7a6f5b}
+.om-hd em{font-style:normal;font-family:var(--sans);font-size:9px;letter-spacing:.18em;color:#4e4638;margin-left:auto}
+.om-t{font-family:var(--kai);font-size:14.5px;line-height:2.15;color:#ded2b6;letter-spacing:.05em}
+.om-empty{font-family:var(--kai);font-size:13px;color:#5f5748;padding:26px 0;letter-spacing:.1em}
+.om-note{margin-top:8px;padding-top:18px;border-top:1px solid rgba(200,164,90,.14);
+  font-family:var(--kai);font-size:12px;line-height:2.1;color:#5a5245;letter-spacing:.06em}
+
 </style>
 </head>
 <body>
@@ -4757,6 +4772,147 @@ var CH_START = { c1_1: 'c1', c2_1: 'c2', c3_1: 'c3', c4_1: 'c4', c5_1: 'c5' };
       else { el.__vis = true; }
     });
   });
+})();
+
+
+/* =========================================================
+   谶 · 因果账
+   不写「你选了 A 所以 B」，只给一首诗。
+   玩家自己解——解错了也是他的解。
+   每幕结束记一道，五道成账。
+   ========================================================= */
+var OMEN = (function () {
+
+  /* 火 · 你一直在添柴 */
+  var HUO = [
+    '你走的时候，包袱比来时重\n重的不是金\n是你替别人记住的那几句话\n——它们在夜里会自己发烫',
+    '火要往上走\n人就只能往下站\n你抬头看了太久\n忘了脚下还有人在递柴',
+    '每一处你点过的地方\n都留下一个更黑的黑夜\n你说那是为了照路\n可路是给别人走的',
+    '你数过自己烧了几次\n第一次是为了照亮\n后来是为了取暖\n最后一次，你只是喜欢看它烧',
+    '火里没有影子\n所以站在火边的人\n都学会了不看自己\n——你看不见，就当没有'
+  ];
+
+  /* 风 · 你一直在躲 */
+  var YI = [
+    '你还没到，茶就凉了\n不是主人不热情\n是有人先你一步，把话递了过去\n——风比脚快，也比嘴快',
+    '网眼越织越密\n鱼没抓到几条\n倒是先把水搅浑了\n浑水里，谁也看不见谁',
+    '你学会了贴着墙走\n墙学会了记住你的肩\n后来墙塌了\n你的肩还记着那个弯'
+  ];
+
+  /* 人 · 你一直在被推 */
+  var BAN = [
+    '他们把你抬起来\n抬得很高\n高到你开始害怕\n——抬你的人，手是会酸的',
+    '有人给你递了一碗粥\n你喝了\n后来你才知道\n那碗粥是最后一碗',
+    '你数过很多人的名字\n数到第三百个的时候\n你发现有一个是你自己\n——那个名字已经被划掉了'
+  ];
+
+  /* 烬 · 什么都不剩 */
+  var JIN = [
+    '灰是烧完的东西\n它不疼，也不冷\n它只是不再说话\n——你现在也是这样',
+    '你把手伸进灰里\n想找一点还热的\n找到的是一块骨头\n骨头上有个牙印，不是你的',
+    '最后一页被风吹走了\n你追了两步\n停下来\n——追不上的，就不追了'
+  ];
+
+  var POOL = { huo: HUO, yi: YI, ban: BAN, jin: JIN };
+  var LABEL = { huo: '火', yi: '风', ban: '人', jin: '烬' };
+  var NUM = ['一', '二', '三', '四', '五', '六'];
+
+  function ensure() { if (!state.omens) state.omens = []; }
+
+  function classify() {
+    var h = state.huo, y = state.yi, b = state.ban;
+    var mx = Math.max(h, y, b);
+    if (mx < 42) return 'jin';
+    if (h >= y && h >= b) return 'huo';
+    if (y >= b) return 'yi';
+    return 'ban';
+  }
+
+  function gen(ch) {
+    ensure();
+    var type = classify();
+    var pool = POOL[type];
+    // 同一局里尽量不重复
+    var used = state.omens.filter(function (o) { return o.type === type; }).map(function (o) { return o.i; });
+    var cand = [];
+    for (var i = 0; i < pool.length; i++) if (used.indexOf(i) < 0) cand.push(i);
+    if (!cand.length) cand = [0, 1, 2];
+    var idx = cand[Math.floor(Math.random() * cand.length)];
+    state.omens.push({ ch: ch, type: type, i: idx });
+    if (typeof toast === 'function') toast('谶 · 记下一道');
+  }
+
+  function panel() {
+    ensure();
+    var list = state.omens.map(function (o, k) {
+      var t = POOL[o.type][o.i] || '';
+      return '<div class="om">'
+        + '<div class="om-hd"><b>' + (NUM[k] || (k + 1)) + '</b>'
+        + '<span>' + LABEL[o.type] + ' 谶</span>'
+        + '<em>第 ' + (o.ch + 1) + ' 幕</em></div>'
+        + '<div class="om-t">' + t.replace(/\n/g, '<br>') + '</div>'
+        + '</div>';
+    }).join('') || '<div class="om-empty">账还空着。走过一幕，会自己长出一行。</div>';
+
+    openOvl('<div class="ov-h"><h2>谶</h2><div class="sub">因果账 · ' + state.omens.length + ' 道</div>'
+      + '<button class="x" onclick="closeOvl()">关闭</button></div>'
+      + '<div class="om-wrap">' + list
+      + '<div class="om-note">账上不写因果，只写景。<br>你做过什么，解成什么样，都是你的事。</div>'
+      + '</div>');
+  }
+
+  function badge() {
+    ensure();
+    var b = document.getElementById('omBadge');
+    if (!b) return;
+    var n = state.omens.length;
+    b.textContent = n ? ('谶 ' + n) : '谶';
+    b.style.opacity = n ? '1' : '.55';
+  }
+
+  function boot() {
+    ensure();
+    var hud = document.getElementById('hud');
+    var hist = document.getElementById('btnHist');
+    if (hud && !document.getElementById('btnOm')) {
+      var b = document.createElement('button');
+      b.className = 'hbtn'; b.id = 'btnOm';
+      b.innerHTML = '<span id="omBadge">谶</span>';
+      hud.insertBefore(b, hist);
+      b.addEventListener('click', function (e) { e.stopPropagation(); panel(); });
+    }
+
+    // 幕切换时，为上一幕记一道（挂 renderNode，避免与偶遇的 go 包装打架）
+    var lastCh = null;
+    if (typeof renderNode === 'function' && !renderNode.__om) {
+      var _r = renderNode;
+      var wrap = function (n, id) {
+        _r(n, id);
+        try {
+          if (state.ch !== lastCh) {
+            if (lastCh !== null && lastCh >= 0) { gen(lastCh); badge(); }
+            lastCh = state.ch;
+          }
+        } catch (e) {}
+      };
+      wrap.__om = 1;
+      renderNode = wrap;
+      window.renderNode = wrap;
+    }
+
+    if (typeof newState === 'function') {
+      var _n = newState;
+      newState = function () { var s = _n(); s.omens = []; return s; };
+    }
+    if (typeof ser === 'function') {
+      var _s = ser;
+      ser = function () { var o = _s(); o.omens = state.omens; return o; };
+    }
+    setTimeout(badge, 80);
+  }
+  setTimeout(boot, 0);
+
+  return { panel: panel, gen: gen, boot: boot, POOL: POOL };
 })();
 
 </script>
