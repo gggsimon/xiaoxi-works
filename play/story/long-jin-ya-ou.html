@@ -1071,6 +1071,33 @@ body.glow-on .holo-card[data-rarity="神话"]{ filter:drop-shadow(0 0 17px rgba(
   .vbtn{padding:13px 0}
 }
 
+
+/* ================= 烬念 · 念阁 ================= */
+.th-wrap{max-width:720px}
+.th-sec{font-family:var(--sans);font-size:9.5px;letter-spacing:.3em;color:#6d6455;margin:22px 0 12px}
+.th-slot{border:1px solid rgba(200,164,90,.22);background:rgba(18,15,10,.62);padding:16px 18px;
+  margin-bottom:12px;position:relative}
+.th-slot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(200,164,90,.45)}
+.th-hd{display:flex;align-items:center;gap:11px}
+.th-hd b{font-family:var(--kai);font-size:18px;color:var(--gold2);width:32px;height:32px;
+  border:1px solid rgba(200,164,90,.42);display:flex;align-items:center;justify-content:center;
+  flex:0 0 auto;line-height:1}
+.th-hd span{font-family:var(--kai);font-size:15px;letter-spacing:.14em;color:#e8dcc0}
+.th-hd em{font-style:normal;font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;color:#6d6455;margin-left:auto}
+.th-d{font-size:12.5px;line-height:1.95;color:#9a9078;margin:11px 0 12px;padding-left:43px}
+.th-bar{height:2px;background:rgba(255,255,255,.08);margin-left:43px;overflow:hidden}
+.th-bar i{display:block;height:100%;background:linear-gradient(90deg,#7a5f22,var(--gold2));
+  transition:width .5s cubic-bezier(.2,.8,.3,1)}
+.th-st{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;color:#5f5748;margin:9px 0 0 43px}
+.th-done{display:flex;gap:11px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(200,164,90,.1)}
+.th-done b{font-family:var(--kai);font-size:15px;color:var(--gold);flex:0 0 22px;line-height:1.5}
+.th-done span{font-family:var(--kai);font-size:13px;letter-spacing:.1em;color:#cbbf9f;flex:0 0 auto}
+.th-done i{font-style:normal;font-size:11.5px;line-height:1.75;color:#6d6455}
+.th-empty{font-family:var(--kai);font-size:13px;color:#5f5748;padding:14px 0;letter-spacing:.1em}
+.th-empty.sm{font-size:12px;padding:10px 0}
+.th-note{margin-top:26px;padding-top:16px;border-top:1px solid rgba(200,164,90,.14);
+  font-size:11.5px;line-height:2;color:#5f5748;letter-spacing:.02em}
+
 </style>
 </head>
 <body>
@@ -1212,7 +1239,7 @@ var P0 = {
   {h:'暗线', b:'本作给了一个更冷的版本：她知道自己走不了，所以先把儿子和一支簪子交出去。火是她自己点的。'}
 ]},
 
-'c0_q3':{ ch:0, bg:'sc-01', lines:[
+'c0_q3':{ thought:'t_fenshu', ch:0, bg:'sc-01', lines:[
   ['','火从文渊阁的东角烧起来，很快连成一片。'],
   ['','那些书他大多读过。有几部，是洪武朝从元大都运来的宋版。'],
   ['','烧掉它们，燕军进城后拿到的就是一座空宫。'],
@@ -1223,7 +1250,7 @@ var P0 = {
   {h:'暗线', b:'烧掉的是副本。真正的那一份，早在铁匣打开之前就已经分装了六只藤箱。'}
 ]},
 
-'c0_3':{ ch:0, bg:'sc-01', item:'it-01', cast:['lj-21'], lines:[
+'c0_3':{ thought:'t_xiagu', ch:0, bg:'sc-01', item:'it-01', cast:['lj-21'], lines:[
   ['','铜锁落地。'],
   ['','铁匣里没有玉玺，没有兵符。只有三样东西——'],
   ['','三张度牒，三件袈裟，三把剃刀。'],
@@ -1342,7 +1369,7 @@ var P0 = {
   {t:'托人送一封信进去，只写六个字。', n:'信烧得掉，人烧不掉。', fx:{ban:8,yi:3}, set:['letter'], go:'c1_3c', tag:'试探'}
 ]},
 
-'c1_3a':{ ch:1, bg:'sc-02', item:'it-04', cast:['lj-06'], lines:[
+'c1_3a':{ thought:'t_haitu', ch:1, bg:'sc-02', item:'it-04', cast:['lj-06'], lines:[
   ['','宝船的主舱里很闷。'],
   ['','郑和坐在一张矮案后，案上摊着海图。他比记忆里老了很多，眼角有很深的纹。'],
   ['','朱允炆进去的时候，他没有起身。'],
@@ -1483,7 +1510,7 @@ var P0 = {
   {h:'暗线', b:'「自称罗马，只剩半座城」——1407年的拜占庭，领土仅余君士坦丁堡城及其周边。一个亡国的皇帝，即将遇见另一个将要亡国的皇帝。'}
 ]},
 
-'c1_9':{ ch:1, bg:'sc-03', cast:['lj-08'], lines:[
+'c1_9':{ thought:'t_jiehuo', ch:1, bg:'sc-03', cast:['lj-08'], lines:[
   ['','君士坦丁堡。'],
   ['','城墙有一千年的历史，也有了一千年的裂缝。'],
   ['','狄奥多西带他穿过一道道门。街上人很少，教堂的钟声在空荡荡的石板路上滚。'],
@@ -1623,7 +1650,7 @@ var P1 = {
   {t:'不写。全部口传，一代一人。', n:'最安全，也最容易断。', fx:{huo:-12,yi:-11,ban:5}, set:['oral'], go:'c2_3c', tag:'弃笔'}
 ]},
 
-'c2_3a':{ ch:2, bg:'sc-04', lines:[
+'c2_3a':{ thought:'t_shiguan', ch:2, bg:'sc-04', lines:[
   ['','他用了两年，造出了二百多个字符。'],
   ['','规则不复杂：汉字的偏旁拆开，转成曲线，按音韵重新排列；数字用星位代替；专有名词用卦象编码。'],
   ['','写出来以后，连他自己乍看都认不出。'],
@@ -1663,7 +1690,7 @@ var P1 = {
   ['','那天夜里，他重新拿出了羊皮纸。']
 ], next:'c2_4'},
 
-'c2_4':{ ch:2, bg:'sc-04', cast:['lj-03'], lines:[
+'c2_4':{ thought:'t_zhang', ch:2, bg:'sc-04', cast:['lj-03'], lines:[
   ['','宣德七年，程济咳血。'],
   ['','他跟了朱允炆二十年，从南京到泉州，从泉州到君士坦丁堡。他的手很稳，抄了二十年字，一笔不苟。'],
   ['','现在这双手抖了。'],
@@ -1790,7 +1817,7 @@ var P1 = {
   {h:'暗线', b:'本书在这里给出了一个答案。这个答案，决定后面五百年的所有走向。'}
 ]},
 
-'c2_11':{ ch:2, bg:'sc-04', port:{"朱允炆":"lj-23"}, item:'it-02', cast:['lj-23'], lines:[
+'c2_11':{ thought:'t_wuzi', ch:2, bg:'sc-04', port:{"朱允炆":"lj-23"}, item:'it-02', cast:['lj-23'], lines:[
   ['','笔尖悬在羊皮纸上。']
 ], choices:[
   {t:'写下真名：「吾乃大明建文皇帝朱允炆。」', n:'你把自己钉在纸上，也把这书钉成了证据。', fx:{huo:14,yi:16,ban:6}, set:['named'], go:'c2_12', tag:'留名'},
@@ -1864,7 +1891,7 @@ var P2 = {
   {t:'一卷不给。但送他一株从南洋带来的金鸡纳。', n:'树皮治疟疾，比手稿有用得多。', fx:{huo:3,ban:12,yi:-7}, set:['gave_bark'], go:'c3_5', tag:'换物'}
 ]},
 
-'c3_5':{ ch:3, bg:'lj-11', cast:['lj-11'], lines:[
+'c3_5':{ thought:'t_canjuan', ch:3, bg:'lj-11', cast:['lj-11'], lines:[
   ['','成化二十三年，马克西米利安一世加冕。'],
   ['','他比他的父亲更彻底。他把婚姻当成了战争，把婚礼当成了围城。'],
   ['','他娶了勃艮第的玛丽，得到尼德兰。儿子腓力娶了西班牙的胡安娜，得到卡斯蒂利亚与阿拉贡。孙子查理五世，继承了半个欧洲。'],
@@ -1945,7 +1972,7 @@ var P2 = {
   {h:'暗线', b:'伏尼契手稿确实一度属于鲁道夫二世，据载他以 600 杜卡特购入。这是全书与史实咬合最紧的一处。'}
 ]},
 
-'c3_12':{ ch:3, bg:'sc-08', lines:[
+'c3_12':{ thought:'t_yingqi', ch:3, bg:'sc-08', lines:[
   ['','书在柜子里。六卷，两百四十页。'],
   ['','这是全书最完整的一份，也是离家最近的一份。']
 ], choices:[
@@ -2019,7 +2046,7 @@ var P3 = {
   {h:'暗线', b:'「读不懂就传给儿子」——这句话是秘脉真正的运行机制：不靠理解，靠传递。理解可以断，传递不能断。'}
 ]},
 
-'c4_3':{ ch:4, bg:'sc-04', port:{"朱宸":"lj-24","茜茜":"lj-25"}, cast:['lj-24'], lines:[
+'c4_3':{ thought:'t_jiangren', ch:4, bg:'sc-04', port:{"朱宸":"lj-24","茜茜":"lj-25"}, cast:['lj-24'], lines:[
   ['','他用了十年。'],
   ['','十四岁进宫廷图书馆做抄写童工，十七岁能读七种语言，十九岁替一位御用学者整理东方抄本。'],
   ['','每天夜里，他在自己的阁楼上摊开那本小册子，一个符号一个符号地对。'],
@@ -2096,7 +2123,7 @@ var P3 = {
   {t:'什么也不说。把书收起来，行礼，退出去。', n:'有些门推开一次，就再也关不上了。', fx:{ban:-7,huo:2,yi:-6}, go:'c4_9', tag:'退场'}
 ]},
 
-'c4_9':{ ch:4, bg:'lj-18', cast:['lj-18'], lines:[
+'c4_9':{ thought:'t_shuangmai', ch:4, bg:'lj-18', cast:['lj-18'], lines:[
   ['','同治五年，1866 年。普奥战争。'],
   ['','奥地利在萨多瓦战役中惨败，被排除出德意志。'],
   ['','维也纳的报纸连着骂了三个月。街上的咖啡馆里，人们开始讨论一个词：改革。'],
@@ -2157,7 +2184,7 @@ var P3 = {
   {t:'写一封信给联军统帅，告诉他：城里有一样东西，比紫禁城所有的金子都贵。', n:'你要借敌人的手，保护敌人的战利品。', fx:{huo:9,yi:-12,ban:2}, set:['wrote_letter'], go:'c4_14', tag:'借势'}
 ]},
 
-'c4_14':{ ch:4, bg:'sc-05', cast:['lj-18'], lines:[
+'c4_14':{ thought:'t_longyan', ch:4, bg:'sc-05', cast:['lj-18'], lines:[
   ['','8 月 14 日夜，北京。'],
   ['','翰林院在东交民巷北侧，紧挨着使馆区。'],
   ['','这里有《永乐大典》的副本，一万一千零九十五册。'],
@@ -2180,7 +2207,7 @@ var P3 = {
   {t:'先砸开值房的门，再让被救的人一起搬书。', n:'你会烧伤，也会耽误最宝贵的半个时辰。', fx:{huo:6,ban:9,yi:4}, set:['saved_both'], go:'c4_16', tag:'两难'}
 ]},
 
-'c4_16':{ ch:4, bg:'sc-07', cast:['lj-18'], lines:[
+'c4_16':{ thought:'t_bufen', ch:4, bg:'sc-07', cast:['lj-18'], lines:[
   ['','天快亮的时候，火小了。'],
   ['','他坐在翰林院的废墟上，脸上全是灰。'],
   ['','怀里抱着七册《永乐大典》。有一册烧掉了半个封面，露出里面的纸。'],
@@ -2269,7 +2296,7 @@ var P4 = {
   {h:'暗线', b:'「藏火于野」——这四个字，是全书对「怎么保存文明」这个问题的最终回答。'}
 ]},
 
-'c5_5':{ ch:5, bg:'lj-01', lines:[
+'c5_5':{ thought:'t_shoujin', ch:5, bg:'lj-01', lines:[
   ['','学社开了三年。有人来听课，有人来借书，有人来告密。'],
   ['','1904 年，租界巡捕房来查了一次。'],
   ['','他把最要紧的东西转移了。'],
@@ -2295,7 +2322,7 @@ var P4 = {
   {h:'暗线', b:'两场火的对照，是全书的结构支点。一场是逃，一场是归。'}
 ]},
 
-'c5_7':{ ch:5, bg:'sc-04', cast:['lj-18'], lines:[
+'c5_7':{ thought:'t_tonggui', ch:5, bg:'sc-04', cast:['lj-18'], lines:[
   ['','铁匣是新的，苏州打的，铜锁。'],
   ['','里面装三样东西：伏尼契手稿的完整译本、五百年家族流亡史的手稿、以及一份《中西文明融合方案》。'],
   ['','还有那封信。'],
@@ -2323,6 +2350,8 @@ var P4 = {
 'c5_judge':{ ch:5, branch:function(s){
   var f=s.flags;
   if(s.huo>=66 && s.ban>=58 && f.indexOf('dual')>=0 && f.indexOf('sisi_knows')>=0) return 'end_dual';
+  if(f.indexOf('recorded')>=0 && f.indexOf('nobeizi')>=0 && s.huo>=58) return 'end_scribe';
+  if(f.indexOf('craft')>=0 && f.indexOf('suangood')>=0 && s.ban>=60) return 'end_seed';
   if(s.huo>=66 && s.ban>=58) return 'end_true';
   if(s.huo>=50) return 'end_keeper';
   return 'end_ash';
@@ -2340,6 +2369,8 @@ var P4 = {
 
 /* ===== ENDINGS ===== */
 'end_true':{ end:'E_TRUE' },
+'end_scribe':{ end:'E_SCRIBE' },
+'end_seed':{ end:'E_SEED' },
 'end_dual':{ end:'E_DUAL' },
 'end_keeper':{ end:'E_KEEPER' },
 'end_ash':{ end:'E_ASH' },
@@ -2364,6 +2395,16 @@ var P4 = {
 
 /* ===== 结局表 ===== */
 var ENDINGS_DATA = {
+'E_SCRIBE':{ name:'史官', rank:'记 · 终局',
+  brief:'他没有把火交给谁。他把它拆成三千册，散进学堂、报馆、码头。',
+  hint:'带着「史官之笔」与「无字之碑」走到最后。',
+  text:'1912 年冬天，他没有去南京，也没有留在北京。\n\n他在上海租了一间临街的屋子，买了一台二手印刷机，把五百年的事写了整整一年。\n\n书里没有英雄。只有账目、针路、药方、人名，和每一次「谁把书藏在了哪里」。\n\n他印了三千册。不装订，只印散页——散页便宜，散页好藏，散页可以一页一页地塞进别人的书里、抽屉里、米缸底下。\n\n有人笑他：这算什么传火，这叫发传单。\n\n他说：对，就是发传单。传单烧不完。\n\n——五十年后，有人在旧书摊上买到一叠没有封面的散页，边角发黄，字迹发毛。他翻到最后一页，看见一行小字：\n\n「此书无作者。若有缘读到此页者，请替我记住一句话——不要成为最正确的那个人。」\n\n那个人把散页带回家，一张一张压平，装进了一个牛皮纸袋。' },
+
+'E_SEED':{ name:'种火', rank:'传 · 终局',
+  brief:'火种没有传成帝国，传成了三百个会算账、会修农具、会写自己名字的人。',
+  hint:'带着「匠人之手」与「账房之仁」走到最后。',
+  text:'他最后没有回南京。\n\n青岛的冬天很冷，海风把铁匠铺的门吹得咣当响。他在那里盘了个小铺子，白天打铁，晚上教人认字。\n\n头一年，来了七个徒弟。第二年，十九个。到第八年，镇上有一半的人能写自己的名字，能算出自家一亩地该收多少，能在契书上认出哪个字是「骗」。\n\n铁匣还在他床底下。他没有再打开过。\n\n有一天徒弟问他：师父，你床底下那个匣子里是什么？\n\n他说：是一些很重的东西。\n\n徒弟问：那为什么不拿出来？\n\n他说：因为它太重了，一个人拿不动。等你们每个人都能拿一点的时候，我再打开。\n\n——他死的时候，铁匣还在床底下。徒弟们把它抬出来，打开，里面是一叠手稿，和一封信。\n\n信上只有一句：\n\n「火不必大。够点着一炉铁水，就够了。」' },
+
 'E_TRUE':{ name:'龙烬归华', rank:'真 · 终局', 
   brief:'铁匣入土，火种归宗。五百年流亡，在一座陵前的松树下合拢。',
   hint:'火种与人心俱足，且把匣子还给那座陵。',
@@ -4076,6 +4117,247 @@ var VOUCHER = (function () {
   setTimeout(boot, 0);
 
   return { parse: parse, panel: panel, redeem: redeem, boot: boot, refreshCurrency: refreshCurrency };
+})();
+
+
+/* =========================================================
+   烬念 · 龙烬亚欧
+   照《极乐迪斯科》Thought Cabinet 的思路做，但服从本书主题：
+   念头不是 buff，是「你愿意为什么样的火添柴」。
+   三槽 · 需内化（过渡两个节点）· 满了要舍念（有代价）
+   ========================================================= */
+var TH = (function () {
+
+  var MAX = 3;
+  var NEED = 2;          // 跨越几个节点后内化完成
+  var DISHCARD = 2;      // 舍念代价：人心 -2
+
+  var DATA = {
+    't_canjuan': {
+      n: '残卷之疑', m: '疑', tag: '藏经阁',
+      d: '那页纸是被撕掉的，不是朽掉的。撕它的人还在。',
+      fx: { yi: 5 }, flags: ['doubt'],
+      g: '此后凡遇「正史」，你都会先摸一摸它缺的那一页。'
+    },
+    't_fenshu': {
+      n: '焚书之痛', m: '痛', tag: '焚书',
+      d: '火舌卷上书页的时候，你听见的不是纸响，是有人在很小声地念。',
+      fx: { huo: 6, ban: -4 }, flags: ['burned'],
+      g: '你烧过书。这件事不会因为你后来救了多少书而消失。'
+    },
+    't_zhang': {
+      n: '账房之仁', m: '仁', tag: '账房',
+      d: '一本烂账，他算了三遍都不肯抹零。你留给他的不是钱，是「算得完」这件事。',
+      fx: { ban: 6 }, flags: ['suangood'],
+      g: '你开始相信：能算完的账，才养得出不算计的人。'
+    },
+    't_shiguan': {
+      n: '史官之笔', m: '笔', tag: '记史',
+      d: '写下来未必有人信，但不写，就真的没有了。',
+      fx: { huo: 4, yi: 3 }, flags: ['recorded'],
+      g: '你成了那种「明知没人看也要写」的人。'
+    },
+    't_haitu': {
+      n: '海图之谜', m: '图', tag: '针路',
+      d: '朱墨两色，一条一条针路。画它的人知道，船会沉，图不能沉。',
+      fx: { yi: 6 }, flags: ['searoad'],
+      g: '你看得懂海图了。这意味着你知道该往哪儿走，也知道走过去有多远。'
+    },
+    't_shuangmai': {
+      n: '双脉之约', m: '脉', tag: '信物',
+      d: '两半火种，两双手。谁也没说「永不」，只说「到时候」。',
+      fx: { ban: 5 }, flags: ['dual'],
+      g: '你身上带着另一个人的一半。这让你做决定时，总要多想一个人。'
+    },
+    't_xiagu': {
+      n: '匣中之骨', m: '骨', tag: '铁匣',
+      d: '铁匣里不是玉玺，是几块骨头，和一张写着「勿念」的纸。',
+      fx: { ban: 7, huo: -3 }, flags: ['bones'],
+      g: '你见过「勿念」两个字是怎么写的。从此你不太信「永垂不朽」。'
+    },
+    't_bufen': {
+      n: '不焚之誓', m: '誓', tag: '立誓',
+      d: '你对自己说：从今往后，宁可自己烧，也不烧别人的字。',
+      fx: { ban: 8, huo: -5 }, flags: ['nofen'],
+      g: '你立过誓。誓言不会让你变强，只会让你变慢。'
+    },
+    't_yingqi': {
+      n: '鹰旗之下', m: '鹰', tag: '效力',
+      d: '你替鹰旗办过事。办得很好，好到夜里会想：我这是在替谁守火？',
+      fx: { yi: -4, ban: -3, huo: 5 }, flags: ['habsburg'],
+      g: '你手上沾过鹰徽的蜡。这不会写在脸上，但你自己记得。'
+    },
+    't_longyan': {
+      n: '龙焰之忆', m: '焰', tag: '梦',
+      d: '梦里有一条龙，它不喷火，只是把火含在嘴里，像含着一颗太烫的糖。',
+      fx: { huo: 7, ban: -3 }, flags: ['dragon'],
+      g: '你梦见过龙。醒来后你觉得，龙不是在守宝藏，是在守「还愿意烧」这件事。'
+    },
+    't_jiangren': {
+      n: '匠人之手', m: '匠', tag: '手艺',
+      d: '打铁、裱纸、配墨。手上有了茧，心里就不那么慌了。',
+      fx: { ban: 5, yi: -2 }, flags: ['craft'],
+      g: '你学会了一门手艺。手艺不救国，但能让人在国破之后还有饭吃。'
+    },
+    't_wuzi': {
+      n: '无字之碑', m: '碑', tag: '立碑',
+      d: '碑上不刻字。刻了就会被凿，不刻就永远有人猜。',
+      fx: { huo: 5, yi: -3 }, flags: ['nobeizi'],
+      g: '你立过一块无字碑。你知道，留白比留名更难。'
+    },
+    't_tonggui': {
+      n: '同归之念', m: '烬', tag: '彻悟',
+      d: '火总会灭的。区别只在于：灭之前，它照过谁。',
+      fx: { huo: -8, ban: 4 }, flags: ['tonggui'],
+      g: '你想通了一件很冷的事：不必求不灭，只求灭得其所。'
+    },
+    't_jiehuo': {
+      n: '借火之人', m: '借', tag: '借火',
+      d: '火是从别人那里借的。借来的火，烧起来总带着别人的味道。',
+      fx: { huo: 8, ban: -5 }, flags: ['borrowed'],
+      g: '你借过火。借的时候没想还不还，后来才发现，利息是「记得」。'
+    },
+    't_shoujin': {
+      n: '守烬之誓', m: '守', tag: '守夜',
+      d: '火不必大。灰里那一点红，能撑过这一夜就够了。',
+      fx: { ban: 7, huo: -4 }, flags: ['shoujin'],
+      g: '你决定守余烬，不追烈焰。这条路没人给你鼓掌，但它走得久。'
+    }
+  };
+
+  function ensure() {
+    if (!state.thoughts) state.thoughts = [];
+    if (!state.thDone) state.thDone = [];
+  }
+  function has(id) {
+    ensure();
+    return state.thoughts.some(function (t) { return t.id === id; }) || state.thDone.indexOf(id) >= 0;
+  }
+
+  function gain(id) {
+    ensure();
+    var d = DATA[id];
+    if (!d || has(id)) return;
+    if (state.thoughts.length >= MAX) {
+      var old = state.thoughts.shift();
+      var od = DATA[old.id];
+      state.ban = Math.max(0, state.ban - DISHCARD);
+      toast('舍念：' + (od ? od.n : old.id) + '　人心 −' + DISHCARD);
+    }
+    state.thoughts.push({ id: id, prog: 0 });
+    toast('得念：' + d.n);
+    if (typeof G_hud === 'function') G_hud();
+  }
+
+  var lastNode = null;
+  function tick(nodeId) {
+    ensure();
+    if (nodeId === lastNode) return;
+    lastNode = nodeId;
+    if (!state.thoughts.length) return;
+    var done = [];
+    state.thoughts.forEach(function (t) {
+      if (t.prog < NEED) t.prog++;
+      if (t.prog >= NEED) done.push(t);
+    });
+    done.forEach(function (t) {
+      var d = DATA[t.id];
+      if (!d) return;
+      state.thoughts = state.thoughts.filter(function (x) { return x !== t; });
+      state.thDone.push(t.id);
+      if (d.fx) {
+        if (d.fx.huo) state.huo = clamp(state.huo + d.fx.huo);
+        if (d.fx.yi) state.yi = clamp(state.yi + d.fx.yi);
+        if (d.fx.ban) state.ban = clamp(state.ban + d.fx.ban);
+      }
+      if (d.flags) d.flags.forEach(function (f) { if (state.flags.indexOf(f) < 0) state.flags.push(f); });
+      toast('烬念已成：' + d.n);
+      if (typeof G_hud === 'function') G_hud();
+    });
+  }
+
+  /* ---------- 念阁面板 ---------- */
+  function panel() {
+    ensure();
+    var slots = state.thoughts.map(function (t) {
+      var d = DATA[t.id] || {};
+      var pct = Math.round((t.prog / NEED) * 100);
+      return '<div class="th-slot">'
+        + '<div class="th-hd"><b>' + (d.m || '念') + '</b><span>' + (d.n || t.id) + '</span>'
+        + '<em>' + (d.tag || '') + '</em></div>'
+        + '<div class="th-d">' + (d.d || '') + '</div>'
+        + '<div class="th-bar"><i style="width:' + pct + '%"></i></div>'
+        + '<div class="th-st">内化中 ' + t.prog + ' / ' + NEED + '</div>'
+        + '</div>';
+    }).join('') || '<div class="th-empty">念阁空着。走远一点，会有东西烧进来。</div>';
+
+    var done = state.thDone.map(function (id) {
+      var d = DATA[id] || {};
+      return '<div class="th-done"><b>' + (d.m || '念') + '</b><span>' + (d.n || id) + '</span>'
+        + '<i>' + (d.g || '') + '</i></div>';
+    }).join('') || '<div class="th-empty sm">还没有成形的念。</div>';
+
+    openOvl('<div class="ov-h"><h2>念 阁</h2><div class="sub">' + state.thoughts.length + ' / ' + MAX
+      + ' 内化中 · ' + state.thDone.length + ' 已成</div>'
+      + '<button class="x" onclick="closeOvl()">关闭</button></div>'
+      + '<div class="th-wrap">'
+      + '<div class="th-sec">内 化 中</div>' + slots
+      + '<div class="th-sec">已 成 之 念</div>' + done
+      + '<div class="th-note">念不是加持，是立场。你带着哪些念走到最后，就决定了你为哪一种火添过柴。</div>'
+      + '</div>');
+  }
+
+  /* ---------- 入口 ---------- */
+  function badge() {
+    ensure();
+    var b = document.getElementById('thBadge');
+    if (!b) return;
+    var n = state.thoughts.length;
+    b.textContent = n ? ('念 ' + n) : '念';
+    b.style.opacity = n ? '1' : '.55';
+  }
+
+  function boot() {
+    ensure();
+    // HUD 按钮
+    var hud = document.getElementById('hud');
+    var hist = document.getElementById('btnHist');
+    if (hud && !document.getElementById('btnTh')) {
+      var b = document.createElement('button');
+      b.className = 'hbtn'; b.id = 'btnTh';
+      b.innerHTML = '<span id="thBadge">念</span>';
+      hud.insertBefore(b, hist);
+      b.addEventListener('click', function (e) { e.stopPropagation(); panel(); });
+    }
+    // 包装 renderNode：节点带 thought 字段就获得，进入新节点就推进内化
+    if (typeof renderNode === 'function' && !renderNode.__th) {
+      var _r = renderNode;
+      var wrap = function (n, id) {
+        _r(n, id);
+        try {
+          if (n && n.thought) gain(n.thought);
+          tick(id);
+          badge();
+        } catch (e) {}
+      };
+      wrap.__th = 1;
+      renderNode = wrap;
+      window.renderNode = wrap;
+    }
+    // 存档带上念头
+    if (typeof ser === 'function') {
+      var _s = ser;
+      ser = function () { var o = _s(); o.thoughts = state.thoughts; o.thDone = state.thDone; return o; };
+    }
+    if (typeof newState === 'function') {
+      var _n = newState;
+      newState = function () { var s = _n(); s.thoughts = []; s.thDone = []; return s; };
+    }
+    setTimeout(badge, 50);
+  }
+  setTimeout(boot, 0);
+
+  return { data: DATA, gain: gain, tick: tick, panel: panel, has: has, boot: boot };
 })();
 
 </script>
