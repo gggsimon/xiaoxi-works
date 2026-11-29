@@ -1113,6 +1113,12 @@ body.glow-on .holo-card[data-rarity="神话"]{ filter:drop-shadow(0 0 17px rgba(
 .om-note{margin-top:8px;padding-top:18px;border-top:1px solid rgba(200,164,90,.14);
   font-family:var(--kai);font-size:12px;line-height:2.1;color:#5a5245;letter-spacing:.06em}
 
+
+.th-slot.done{border-color:rgba(200,164,90,.45);background:rgba(24,20,12,.72)}
+.th-drop{position:absolute;top:12px;right:12px;font-family:var(--sans);font-size:9.5px;letter-spacing:.1em;
+  color:#6d6455;background:none;border:1px solid rgba(200,164,90,.2);padding:3px 9px;cursor:pointer;transition:.2s}
+.th-drop:hover{color:#d98a7a;border-color:rgba(217,138,122,.5)}
+
 </style>
 </head>
 <body>
@@ -4246,7 +4252,7 @@ var TH = (function () {
   }
   function has(id) {
     ensure();
-    return state.thoughts.some(function (t) { return t.id === id; }) || state.thDone.indexOf(id) >= 0;
+    return state.thoughts.some(function (t) { return t.id === id; });
   }
 
   function gain(id) {
@@ -4254,10 +4260,8 @@ var TH = (function () {
     var d = DATA[id];
     if (!d || has(id)) return;
     if (state.thoughts.length >= MAX) {
-      var old = state.thoughts.shift();
-      var od = DATA[old.id];
-      state.ban = Math.max(0, state.ban - DISHCARD);
-      toast('舍念：' + (od ? od.n : old.id) + '　人心 −' + DISHCARD);
+      toast('念阁已满　·　去念阁舍一个，才装得下新的');
+      return;
     }
     state.thoughts.push({ id: id, prog: 0 });
     toast('得念：' + d.n);
@@ -4278,8 +4282,8 @@ var TH = (function () {
     done.forEach(function (t) {
       var d = DATA[t.id];
       if (!d) return;
-      state.thoughts = state.thoughts.filter(function (x) { return x !== t; });
-      state.thDone.push(t.id);
+      t.done = true;
+      if (state.thDone.indexOf(t.id) < 0) state.thDone.push(t.id);
       if (d.fx) {
         if (d.fx.huo) state.huo = clamp(state.huo + d.fx.huo);
         if (d.fx.yi) state.yi = clamp(state.yi + d.fx.yi);
@@ -4294,15 +4298,16 @@ var TH = (function () {
   /* ---------- 念阁面板 ---------- */
   function panel() {
     ensure();
-    var slots = state.thoughts.map(function (t) {
+    var slots = state.thoughts.map(function (t, i) {
       var d = DATA[t.id] || {};
-      var pct = Math.round((t.prog / NEED) * 100);
-      return '<div class="th-slot">'
+      var pct = t.done ? 100 : Math.round((t.prog / NEED) * 100);
+      return '<div class="th-slot' + (t.done ? ' done' : '') + '">'
+        + '<button class="th-drop" onclick="TH.drop(' + i + ')">舍</button>'
         + '<div class="th-hd"><b>' + (d.m || '念') + '</b><span>' + (d.n || t.id) + '</span>'
         + '<em>' + (d.tag || '') + '</em></div>'
         + '<div class="th-d">' + (d.d || '') + '</div>'
         + '<div class="th-bar"><i style="width:' + pct + '%"></i></div>'
-        + '<div class="th-st">内化中 ' + t.prog + ' / ' + NEED + '</div>'
+        + '<div class="th-st">' + (t.done ? '已成' : '内化中 ' + t.prog + ' / ' + NEED) + '</div>'
         + '</div>';
     }).join('') || '<div class="th-empty">念阁空着。走远一点，会有东西烧进来。</div>';
 
@@ -4323,6 +4328,19 @@ var TH = (function () {
   }
 
   /* ---------- 入口 ---------- */
+  function drop(i) {
+    ensure();
+    var t = state.thoughts[i];
+    if (!t) return;
+    var d = DATA[t.id] || {};
+    state.thoughts.splice(i, 1);
+    state.thDone = state.thDone.filter(function (x) { return x !== t.id; });
+    state.ban = Math.max(0, state.ban - DISHCARD);
+    toast('舍念：' + (d.n || t.id) + '　人心 −' + DISHCARD);
+    if (typeof G_hud === 'function') G_hud();
+    panel();
+  }
+
   function badge() {
     ensure();
     var b = document.getElementById('thBadge');
@@ -4372,8 +4390,9 @@ var TH = (function () {
   }
   setTimeout(boot, 0);
 
-  return { data: DATA, gain: gain, tick: tick, panel: panel, has: has, boot: boot };
+  return { data: DATA, gain: gain, tick: tick, panel: panel, has: has, boot: boot, drop: drop };
 })();
+
 
 
 /* =========================================================
@@ -4778,12 +4797,11 @@ var CH_START = { c1_1: 'c1', c2_1: 'c2', c3_1: 'c3', c4_1: 'c4', c5_1: 'c5' };
 /* =========================================================
    谶 · 因果账
    不写「你选了 A 所以 B」，只给一首诗。
-   玩家自己解——解错了也是他的解。
-   每幕结束记一道，五道成账。
+   三层：幕谶（走向）· 遇谶（见过什么）· 念谶（信过什么）
    ========================================================= */
 var OMEN = (function () {
 
-  /* 火 · 你一直在添柴 */
+  /* ---------- 幕谶：这一段的走向 ---------- */
   var HUO = [
     '你走的时候，包袱比来时重\n重的不是金\n是你替别人记住的那几句话\n——它们在夜里会自己发烫',
     '火要往上走\n人就只能往下站\n你抬头看了太久\n忘了脚下还有人在递柴',
@@ -4791,31 +4809,63 @@ var OMEN = (function () {
     '你数过自己烧了几次\n第一次是为了照亮\n后来是为了取暖\n最后一次，你只是喜欢看它烧',
     '火里没有影子\n所以站在火边的人\n都学会了不看自己\n——你看不见，就当没有'
   ];
-
-  /* 风 · 你一直在躲 */
   var YI = [
     '你还没到，茶就凉了\n不是主人不热情\n是有人先你一步，把话递了过去\n——风比脚快，也比嘴快',
     '网眼越织越密\n鱼没抓到几条\n倒是先把水搅浑了\n浑水里，谁也看不见谁',
     '你学会了贴着墙走\n墙学会了记住你的肩\n后来墙塌了\n你的肩还记着那个弯'
   ];
-
-  /* 人 · 你一直在被推 */
   var BAN = [
     '他们把你抬起来\n抬得很高\n高到你开始害怕\n——抬你的人，手是会酸的',
     '有人给你递了一碗粥\n你喝了\n后来你才知道\n那碗粥是最后一碗',
     '你数过很多人的名字\n数到第三百个的时候\n你发现有一个是你自己\n——那个名字已经被划掉了'
   ];
-
-  /* 烬 · 什么都不剩 */
   var JIN = [
     '灰是烧完的东西\n它不疼，也不冷\n它只是不再说话\n——你现在也是这样',
     '你把手伸进灰里\n想找一点还热的\n找到的是一块骨头\n骨头上有个牙印，不是你的',
     '最后一页被风吹走了\n你追了两步\n停下来\n——追不上的，就不追了'
   ];
-
   var POOL = { huo: HUO, yi: YI, ban: BAN, jin: JIN };
   var LABEL = { huo: '火', yi: '风', ban: '人', jin: '烬' };
-  var NUM = ['一', '二', '三', '四', '五', '六'];
+  var NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十',
+    '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八'];
+
+  /* ---------- 遇谶：你遇见过什么 ---------- */
+  var EVO = {
+    ev1a: ['他喝的那一口\n本来是你的\n你后来也没喝上\n——有些水，给出去就不算给', '分水'],
+    ev1b: ['它会说三句话\n没有一句是它自己的\n你把它放走了\n它飞回来两次', '鹦鹉'],
+    ev1c: ['老船工说的话\n你听了，也照做了\n后来风真的来了\n只是从东边来', '鸟往西'],
+    ev2a: ['他拿走了半锭墨\n回去没写字\n画了一只鸟\n鸟没有脚', '讨墨'],
+    ev2b: ['你的字化在水里\n被人喝了\n喝的人好了\n你不确定是字的功劳', '废纸'],
+    ev2c: ['你烧了桌子\n那天晚上你们围着火写字\n字写到一半\n火灭了', '冬柴'],
+    ev3a: ['他抄走的那一卷\n后来出现在三个地方\n三个地方都说\n自己才是原件', '抄书人'],
+    ev3b: ['那枚指纹不是你的\n你替它补了日期\n日期是对的\n人不是', '血指纹'],
+    ev3c: ['你配了三把钥匙\n锁还是那一把\n后来没人再锁门', '钥匙'],
+    ev4a: ['你译的那张清单\n最后一项是「书籍」\n你没译\n他们自己找到了', '随军'],
+    ev4b: ['你让她先上\n她回头看了你一眼\n那一眼你记了二十年\n她可能当天就忘了', '站台'],
+    ev4c: ['你挂的那面旗\n风一吹就卷了\n卷成一条\n看不出是谁的', '旗'],
+    ev5a: ['删掉的那几页\n编辑说以后补\n以后是一百年后\n补的人不是你', '连载'],
+    ev5b: ['他问你该信什么\n你说别信我\n他记住了前半句', '学生'],
+    ev5c: ['船开了\n你没在上面\n后来你听说那条船到了\n也听说它没到', '船票']
+  };
+
+  /* ---------- 念谶：你信过什么 ---------- */
+  var THO = {
+    t_canjuan: ['被撕掉的那一页\n你后来补上了\n补的那页\n字是你的', '残卷'],
+    t_fenshu: ['你烧的那本书\n后来有人在别处见过\n一模一样\n连烧焦的边都一样', '焚书'],
+    t_zhang: ['他算完了那本账\n抹了三次零\n最后一次\n是他自己的工钱', '账房'],
+    t_shiguan: ['你写下的每一个字\n都没有人反驳\n也没有人相信\n两件事同时发生', '史笔'],
+    t_haitu: ['你看懂了那张图\n从此知道路有多远\n知道路远这件事\n比路远更难受', '海图'],
+    t_shuangmai: ['你们说「到时候」\n到时候是什么时候\n谁也没说\n后来都到了', '双脉'],
+    t_xiagu: ['匣子里是骨头\n不是玉\n你把它盖回去的时候\n轻了一点', '匣骨'],
+    t_bufen: ['你发过誓不烧书\n后来你烧了别的\n别的也会疼\n只是不叫', '不焚'],
+    t_yingqi: ['你替鹰办过事\n办得很好\n好到鹰问你\n要不要留下来', '鹰旗'],
+    t_longyan: ['你梦见龙含着火\n醒来嘴里有血腥味\n镜子里\n牙是白的', '龙焰'],
+    t_jiangren: ['你打的第一把刀\n用了三十年\n后来断了\n断口很整齐', '匠人'],
+    t_wuzi: ['你立的那块碑\n一个字都没有\n路过的人都在猜\n猜得比刻的还多', '无字'],
+    t_tonggui: ['你想通了那件事\n想通之后\n反而睡得着了\n醒得也早了', '同归'],
+    t_jiehuo: ['你借来的火\n烧得比自己生的旺\n还的时候\n你多给了一成', '借火'],
+    t_shoujin: ['你守的那一点红\n没有变亮\n也没有灭\n天亮的时候\n还在', '守烬']
+  };
 
   function ensure() { if (!state.omens) state.omens = []; }
 
@@ -4828,33 +4878,68 @@ var OMEN = (function () {
     return 'ban';
   }
 
-  function gen(ch) {
+  function genCh(ch) {
     ensure();
     var type = classify();
     var pool = POOL[type];
-    // 同一局里尽量不重复
-    var used = state.omens.filter(function (o) { return o.type === type; }).map(function (o) { return o.i; });
+    var used = state.omens.filter(function (o) { return (o.k || 'ch') === 'ch' && o.type === type; }).map(function (o) { return o.i; });
     var cand = [];
     for (var i = 0; i < pool.length; i++) if (used.indexOf(i) < 0) cand.push(i);
     if (!cand.length) cand = [0, 1, 2];
     var idx = cand[Math.floor(Math.random() * cand.length)];
-    state.omens.push({ ch: ch, type: type, i: idx });
+    state.omens.push({ k: 'ch', ch: ch, type: type, i: idx });
     if (typeof toast === 'function') toast('谶 · 记下一道');
+  }
+
+  var seenEv = {}, seenTh = {};
+  function genEv(id) {
+    if (seenEv[id] || !EVO[id]) return;
+    seenEv[id] = 1;
+    ensure();
+    state.omens.push({ k: 'ev', key: id });
+    if (typeof toast === 'function') toast('谶 · 遇');
+  }
+  function genTh(id) {
+    if (seenTh[id] || !THO[id]) return;
+    seenTh[id] = 1;
+    ensure();
+    state.omens.push({ k: 'th', key: id });
+    if (typeof toast === 'function') toast('谶 · 念');
+  }
+
+  function entry(o, k) {
+    var t = '', tag = '', cls = '';
+    if ((o.k || 'ch') === 'ch') {
+      t = (POOL[o.type] || [])[o.i] || '';
+      tag = LABEL[o.type] + '谶';
+      cls = 'ch';
+    } else if (o.k === 'ev') {
+      var e = EVO[o.key] || ['', ''];
+      t = e[0]; tag = '遇 · ' + e[1];
+      cls = 'ev';
+    } else {
+      var d = THO[o.key] || ['', ''];
+      t = d[0]; tag = '念 · ' + d[1];
+      cls = 'th';
+    }
+    return '<div class="om om-' + cls + '">'
+      + '<div class="om-hd"><b>' + (NUM[k] || (k + 1)) + '</b>'
+      + '<span>' + tag + '</span>'
+      + ((o.k || 'ch') === 'ch' ? '<em>第 ' + (o.ch + 1) + ' 幕</em>' : '')
+      + '</div>'
+      + '<div class="om-t">' + String(t).replace(/\n/g, '<br>') + '</div>'
+      + '</div>';
   }
 
   function panel() {
     ensure();
-    var list = state.omens.map(function (o, k) {
-      var t = POOL[o.type][o.i] || '';
-      return '<div class="om">'
-        + '<div class="om-hd"><b>' + (NUM[k] || (k + 1)) + '</b>'
-        + '<span>' + LABEL[o.type] + ' 谶</span>'
-        + '<em>第 ' + (o.ch + 1) + ' 幕</em></div>'
-        + '<div class="om-t">' + t.replace(/\n/g, '<br>') + '</div>'
-        + '</div>';
-    }).join('') || '<div class="om-empty">账还空着。走过一幕，会自己长出一行。</div>';
+    var list = state.omens.map(entry).join('')
+      || '<div class="om-empty">账还空着。走过一幕，会自己长出一行。</div>';
+    var nCh = state.omens.filter(function (o) { return (o.k || 'ch') === 'ch'; }).length;
+    var nEv = state.omens.filter(function (o) { return o.k === 'ev'; }).length;
+    var nTh = state.omens.filter(function (o) { return o.k === 'th'; }).length;
 
-    openOvl('<div class="ov-h"><h2>谶</h2><div class="sub">因果账 · ' + state.omens.length + ' 道</div>'
+    openOvl('<div class="ov-h"><h2>谶</h2><div class="sub">因果账 · 幕 ' + nCh + ' · 遇 ' + nEv + ' · 念 ' + nTh + '</div>'
       + '<button class="x" onclick="closeOvl()">关闭</button></div>'
       + '<div class="om-wrap">' + list
       + '<div class="om-note">账上不写因果，只写景。<br>你做过什么，解成什么样，都是你的事。</div>'
@@ -4882,7 +4967,7 @@ var OMEN = (function () {
       b.addEventListener('click', function (e) { e.stopPropagation(); panel(); });
     }
 
-    // 幕切换时，为上一幕记一道（挂 renderNode，避免与偶遇的 go 包装打架）
+    // 挂 renderNode：幕切换记幕谶，进偶遇记遇谶，念头变化记念谶
     var lastCh = null;
     if (typeof renderNode === 'function' && !renderNode.__om) {
       var _r = renderNode;
@@ -4890,9 +4975,13 @@ var OMEN = (function () {
         _r(n, id);
         try {
           if (state.ch !== lastCh) {
-            if (lastCh !== null && lastCh >= 0) { gen(lastCh); badge(); }
+            if (lastCh !== null && lastCh >= 0) genCh(lastCh);
             lastCh = state.ch;
           }
+          if (id && String(id).indexOf('ev') === 0) genEv(id);
+          (state.thoughts || []).forEach(function (t) { genTh(t.id); });
+          (state.thDone || []).forEach(function (t) { genTh(t); });
+          badge();
         } catch (e) {}
       };
       wrap.__om = 1;
@@ -4912,8 +5001,9 @@ var OMEN = (function () {
   }
   setTimeout(boot, 0);
 
-  return { panel: panel, gen: gen, boot: boot, POOL: POOL };
+  return { panel: panel, genCh: genCh, genEv: genEv, genTh: genTh, boot: boot, POOL: POOL, EVO: EVO, THO: THO };
 })();
+
 
 </script>
 </body>
