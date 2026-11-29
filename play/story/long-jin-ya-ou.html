@@ -3618,7 +3618,7 @@ const HoloCard = (() => {
     if(opts.auto){
       let t0 = null, idle = 0;
       const demo = now => {
-        if(el.isConnected){
+        if(el.isConnected && el.__vis !== false){
           idle = 0;
           if(t0 === null) t0 = now;
           if(!inside && !el.classList.contains('is-press')){
@@ -4358,6 +4358,405 @@ var TH = (function () {
   setTimeout(boot, 0);
 
   return { data: DATA, gain: gain, tick: tick, panel: panel, has: has, boot: boot };
+})();
+
+
+/* =========================================================
+   过热 · 双向数值
+   Reigns 式：每条线都有上下两条死线。
+   低了会熄，高了会烧。三条线互相抽血。
+   ========================================================= */
+var HEAT = (function () {
+
+  var WARN = 88;     // 超过这条线，每走一步都在抽别人的血
+  var CRIT = 96;     // 再高就不可逆
+
+  var lastNode = null;
+  var warned = {};
+
+  var LINES = [
+    {
+      key: 'huo', name: '火种', short: '火',
+      hi: '火盛伤邻', hiDesc: '火太旺了。靠得太近的人先被烤焦。',
+      drain: 'ban',
+      crit: '焚身', critDesc: '你身上的火已经不由你控制了。'
+    },
+    {
+      key: 'yi', name: '风声', short: '风',
+      hi: '风声太紧', hiDesc: '走到哪儿都有人先一步知道你要来。',
+      drain: 'huo',
+      crit: '围死', critDesc: '网收得太紧，连火都透不过气。'
+    },
+    {
+      key: 'ban', name: '人心', short: '人',
+      hi: '众望难负', hiDesc: '所有人都指望你。你连累都不敢喊。',
+      drain: 'yi',
+      crit: '拥立', critDesc: '他们要把你供起来。供起来的人不能走路。'
+    }
+  ];
+
+  function clamp0(v) { return Math.max(0, Math.min(100, v)); }
+
+  function check(nodeId) {
+    if (nodeId === lastNode) return;
+    lastNode = nodeId;
+    if (typeof state === 'undefined' || !state) return;
+
+    var msgs = [];
+    LINES.forEach(function (L) {
+      var v = state[L.key];
+      if (v >= CRIT) {
+        // 极高：一次性重击 + 强提示（只在第一次跨过时触发）
+        if (!warned[L.key + '_crit']) {
+          warned[L.key + '_crit'] = 1;
+          state[L.drain] = clamp0(state[L.drain] - 8);
+          state[L.key] = clamp0(state[L.key] - 3);
+          msgs.push('【' + L.crit + '】' + L.critDesc + '　' + (L.drain === 'huo' ? '火种' : L.drain === 'yi' ? '风声' : '人心') + ' −8');
+        } else {
+          state[L.drain] = clamp0(state[L.drain] - 3);
+        }
+      } else if (v >= WARN) {
+        state[L.drain] = clamp0(state[L.drain] - 2);
+        if (!warned[L.key]) {
+          warned[L.key] = 1;
+          msgs.push(L.hi + '　' + (L.drain === 'huo' ? '火种' : L.drain === 'yi' ? '风声' : '人心') + ' −2');
+        }
+      } else if (v < WARN - 15 && warned[L.key]) {
+        warned[L.key] = 0;
+        warned[L.key + '_crit'] = 0;
+      }
+    });
+
+    if (msgs.length) {
+      if (typeof toast === 'function') toast(msgs.join('　·　'));
+      if (typeof G_hud === 'function') G_hud();
+    }
+  }
+
+  /* 数值条上的过热标记 */
+  function paint() {
+    LINES.forEach(function (L) {
+      var el = document.querySelector('[data-hud="' + L.key + '"]');
+      if (!el) return;
+      var v = state[L.key];
+      el.classList.toggle('hot', v >= WARN);
+      el.classList.toggle('crit', v >= CRIT);
+    });
+  }
+
+  function boot() {
+    if (typeof renderNode === 'function' && !renderNode.__heat) {
+      var _r = renderNode;
+      var wrap = function (n, id) {
+        _r(n, id);
+        try { check(id); paint(); } catch (e) {}
+      };
+      wrap.__heat = 1;
+      renderNode = wrap;
+      window.renderNode = wrap;
+    }
+    if (typeof ser === 'function') {
+      var _s = ser;
+      ser = function () { var o = _s(); o.heat = warned; return o; };
+    }
+    setTimeout(paint, 60);
+  }
+  setTimeout(boot, 0);
+
+  return { boot: boot, check: check, paint: paint, WARN: WARN, CRIT: CRIT };
+})();
+
+
+/* =========================================================
+   旅途偶遇 · 故事块（80 Days 式）
+   每幕开头随机插入一段小遭遇，不进主线，只留痕迹。
+   作者只定义「空间」，玩家在里头游历。
+   ========================================================= */
+var EVENTS = {
+
+  /* ===== 幕一前 · 泉州 / 南洋 ===== */
+  ev1a: {
+    ch: 0, bg: 'sc-02', ev: 1, lines: [
+      ['', '开船前一夜，船上按人头分淡水。一人一瓢，多一口都没有。'],
+      ['', '半夜，管水的伙计抓到一个偷喝的人，是个十七八岁的水手，嘴唇裂得全是血口子。'],
+      ['', '规矩是：偷水者，绑桅杆，到下一个港口赶下船。'],
+      ['', '全船的人都看着。']
+    ], choices: [
+      { t: '照规矩办。「绑起来。」', n: '海上的规矩不能破，破了就没人守。', fx: { yi: 4, ban: -4 }, set: ['ev_strict'], go: '__resume', tag: '立威' },
+      { t: '「他的那份，从我这里扣。」', n: '你把自己那一瓢给了他。', fx: { ban: 6, huo: -2 }, set: ['ev_mercy'], go: '__resume', tag: '分水' },
+      { t: '装作没看见，转身回舱。', n: '有些事，看见了就得管。你没看见。', fx: { ban: 2, yi: -2 }, go: '__resume', tag: '闭眼' }
+    ]
+  },
+  ev1b: {
+    ch: 0, bg: 'sc-02', ev: 1, lines: [
+      ['', '船主笼子里有只灰鹦鹉，会说三句话：「皇上万岁」「开船」「吃饭」。'],
+      ['', '「皇上万岁」这句，是上一个主人教的。番商出一两金子买它。'],
+      ['船主', '先生，这鸟……您要不要？'],
+      ['', '你知道它被买走之后，会挂在某个异国的厅堂里，再也不说人话。']
+    ], choices: [
+      { t: '买下它，带到岸上放生。', n: '它飞不远，可能活不过三天。', fx: { ban: 4, huo: 2 }, set: ['ev_bird'], go: '__resume', tag: '放生' },
+      { t: '买下它，一路带着。', n: '一只会说「皇上万岁」的鸟，在船上是个麻烦。', fx: { ban: 3, yi: 3 }, set: ['ev_bird'], go: '__resume', tag: '带着' },
+      { t: '「不必。」转身就走。', n: '一两金子能买半船淡水。', fx: { huo: 2, ban: -2 }, go: '__resume', tag: '不买' }
+    ]
+  },
+  ev1c: {
+    ch: 0, bg: 'sc-02', ev: 1, lines: [
+      ['', '出海第三日，一群海鸟从东边贴着浪尖往西飞，一群接一群，飞了整整一个时辰。'],
+      ['老船工', '先生，鸟往西，是要起风。'],
+      ['', '按针路，往西是近道。绕南要多走七天，淡水刚好差七天的量。'],
+      ['', '老船工看着你，等一句话。']
+    ], choices: [
+      { t: '「绕南。」', n: '多七天，可能渴死一半人。', fx: { ban: 5, yi: -3 }, set: ['ev_south'], go: '__resume', tag: '绕行' },
+      { t: '「照旧走。」', n: '你赌那句老话不准。', fx: { yi: 5, ban: -3 }, set: ['ev_west'], go: '__resume', tag: '照旧' },
+      { t: '「祭海。然后照旧。」', n: '给船上的人一个能安心的理由。', fx: { ban: 4, huo: -2, yi: 2 }, go: '__resume', tag: '祭海' }
+    ]
+  },
+
+  /* ===== 幕二前 · 霍尔堡 ===== */
+  ev2a: {
+    ch: 1, bg: 'sc-04', ev: 1, lines: [
+      ['', '邻家的小孩趴在窗户外看了三天。第四天他敲门，手里捧着一只豁口的碗。'],
+      ['孩子', '先生，讨一点墨。就一点。'],
+      ['', '他不会写字。他只是见过你写字，觉得那东西很神。'],
+      ['', '墨在这里比米贵。一小锭要用掉半个月的柴钱。']
+    ], choices: [
+      { t: '给他半锭，再教他写自己的名字。', n: '一个名字，可能什么都换不来。', fx: { ban: 6, huo: 2 }, set: ['ev_child'], go: '__resume', tag: '教字' },
+      { t: '只给墨，不教。', n: '墨是他的，字是他自己的事。', fx: { ban: 3 }, go: '__resume', tag: '只给' },
+      { t: '「墨不能给。你拿这个去换点吃的。」', n: '你给了他一小块干面包。', fx: { ban: 1, huo: -1 }, go: '__resume', tag: '换食' }
+    ]
+  },
+  ev2b: {
+    ch: 1, bg: 'sc-04', ev: 1, lines: [
+      ['', '写废的纸堆在门口，一阵风把它们吹到镇上。'],
+      ['', '三天后你听说：镇东的人捡了去，化在水里给人喝，说那是「天上的字」，能治寒热。'],
+      ['', '居然真有人好了。'],
+      ['', '现在有更多人等在门口，想要一张「天书」。']
+    ], choices: [
+      { t: '把门关上，一张也不给。', n: '字不是药。给了就是骗。', fx: { huo: 4, ban: -3 }, set: ['ev_nofake'], go: '__resume', tag: '关门' },
+      { t: '随他们去。反正只是废纸。', n: '一张废纸能让人安心，也算有用。', fx: { ban: 4, yi: 3 }, set: ['ev_fake'], go: '__resume', tag: '由他' },
+      { t: '改写一批「药方」，真的写几张治寒热的方子发下去。', n: '用他们的信，做一件对的事。', fx: { ban: 6, huo: -3 }, set: ['ev_trick'], go: '__resume', tag: '借信' }
+    ]
+  },
+  ev2c: {
+    ch: 1, bg: 'sc-04', ev: 1, lines: [
+      ['', '那年冬天特别冷。柴只剩三天的量，书有六箱。'],
+      ['', '不烧，人会冻死；烧了，五百年的东西就少一页。'],
+      ['', '程济在里屋咳。他没有说该怎么办。']
+    ], choices: [
+      { t: '烧书。先烧最不重要的。', n: '你开始分辨「哪一页不重要」。', fx: { ban: 5, huo: -6 }, set: ['ev_burnbook'], go: '__resume', tag: '焚书' },
+      { t: '烧家具。桌子、椅子、床板。', n: '站着写字，也能写。', fx: { ban: 3, huo: 3 }, set: ['ev_burnwood'], go: '__resume', tag: '烧家什' },
+      { t: '去邻村借柴，用一页书做抵押。', n: '那一页可能再也要不回来。', fx: { ban: 2, huo: 4, yi: 2 }, set: ['ev_pledge'], go: '__resume', tag: '押书' }
+    ]
+  },
+
+  /* ===== 幕三前 · 维也纳 / 布拉格 ===== */
+  ev3a: {
+    ch: 2, bg: 'sc-08', ev: 1, lines: [
+      ['', '修道院的抄书人来了三次。第三次他带来自己磨的墨和一整张处理好的犊皮纸。'],
+      ['抄书人', '我不要全部。给我一卷，我抄一份，抄完还您。'],
+      ['', '他的手很稳。稳到你知道他抄过很多不该抄的东西。']
+    ], choices: [
+      { t: '给他抄一卷。', n: '多一份，就多一个活下来的机会。', fx: { huo: 5, yi: 5, ban: 2 }, set: ['ev_copy'], go: '__resume', tag: '允抄' },
+      { t: '只给他抄一半。', n: '抄不全的东西，抄了也没用。', fx: { yi: 2, ban: 1 }, go: '__resume', tag: '给半' },
+      { t: '拒绝。「这东西抄一份，就多一个人会死。」', n: '你替他挡了一次。', fx: { ban: 2, yi: -4 }, set: ['ev_nocopy'], go: '__resume', tag: '拒绝' }
+    ]
+  },
+  ev3b: {
+    ch: 2, bg: 'sc-08', ev: 1, lines: [
+      ['', '翻到第三卷的时候，你看见一枚指纹。'],
+      ['', '不是墨，是血。已经渗进纸里，擦不掉。'],
+      ['', '按位置看，是有人一边翻页一边按住，然后流了血。'],
+      ['', '这个人，可能就死在这一页上。']
+    ], choices: [
+      { t: '留着。它是这本书的一部分。', n: '你决定不替死者擦手。', fx: { ban: 4, huo: 3 }, set: ['ev_print'], go: '__resume', tag: '留着' },
+      { t: '想办法淡掉它。书要干净。', n: '你用一个下午，磨掉了一点。', fx: { huo: 2, ban: -3 }, go: '__resume', tag: '擦掉' },
+      { t: '照着指纹的位置，在旁边写下今天的日子。', n: '给这个无名的人，补一个日期。', fx: { ban: 5, yi: 2 }, set: ['ev_date'], go: '__resume', tag: '补日期' }
+    ]
+  },
+  ev3c: {
+    ch: 2, bg: 'sc-08', ev: 1, lines: [
+      ['', '柜子的钥匙有两把。一把在你身上，一把在皇帝的内侍手里。'],
+      ['', '内侍私下找你：配第三把，交给他，他保你三年平安。'],
+      ['', '你知道他背后是谁，也知道三年之后会怎样。']
+    ], choices: [
+      { t: '配一把给他。', n: '三年，够你把剩下的抄完。', fx: { yi: -5, huo: 4, ban: -2 }, set: ['ev_key'], go: '__resume', tag: '给钥' },
+      { t: '不配。「钥匙只有两把，这是规矩。」', n: '你把自己关进规矩里。', fx: { ban: 3, yi: 4 }, set: ['ev_nokey'], go: '__resume', tag: '拒钥' },
+      { t: '配两把，一把给他，一把给抄书人。', n: '让三方互相牵制。', fx: { yi: 2, ban: 2, huo: 2 }, set: ['ev_key2'], go: '__resume', tag: '双钥' }
+    ]
+  },
+
+  /* ===== 幕四前 · 普鲁士 / 北京 ===== */
+  ev4a: {
+    ch: 3, bg: 'sc-07', ev: 1, lines: [
+      ['', '联军要雇翻译。一天两块银元，管饭。'],
+      ['', '他们需要一个懂中文、也懂欧洲规矩的人。'],
+      ['', '同一批人里，有人已经签了。'],
+      ['军官', '你只要翻译「物资清单」和「交涉文书」。不碰别的。']
+    ], choices: [
+      { t: '去。两块银元能买三十斤米。', n: '你告诉自己：只是翻译。', fx: { yi: 5, ban: -4, huo: 3 }, set: ['ev_trans'], go: '__resume', tag: '受雇' },
+      { t: '不去。', n: '饿死也不去。', fx: { ban: 6, yi: -3 }, set: ['ev_refuse'], go: '__resume', tag: '拒雇' },
+      { t: '去，但只译药方和救人的话。', n: '他们不要这个翻译。你可能一分钱也拿不到。', fx: { ban: 4, huo: 2, yi: -2 }, set: ['ev_med'], go: '__resume', tag: '只译药' }
+    ]
+  },
+  ev4b: {
+    ch: 3, bg: 'sc-07', ev: 1, lines: [
+      ['', '车站挤满了人。一列火车只能上一半。'],
+      ['', '一个老太太抱着木箱，被人群挤得贴在柱子上，箱子快掉了。'],
+      ['', '她抬头看你，没说话。嘴唇动了动，没有声音。']
+    ], choices: [
+      { t: '帮她挡住人流，让她先上。', n: '你会赶不上这一班。', fx: { ban: 7, yi: -3 }, set: ['ev_help'], go: '__resume', tag: '让她' },
+      { t: '先挤上去，再回头拉她。', n: '也可能拉不到。', fx: { ban: 4, yi: 2 }, go: '__resume', tag: '先上' },
+      { t: '让开。你自己也只剩一个位置。', n: '你没有回头。', fx: { yi: 3, ban: -4 }, go: '__resume', tag: '让开' }
+    ]
+  },
+  ev4c: {
+    ch: 3, bg: 'sc-07', ev: 1, lines: [
+      ['', '城破之后，街上有人开始挂旗。'],
+      ['', '挂谁的旗，就是谁的顺民。一家挂错，整条巷子都可能被烧。'],
+      ['', '邻居来问你：你们家挂哪一面？'],
+      ['', '你屋里有一面旧的，也有一面新的。']
+    ], choices: [
+      { t: '挂新的。保命要紧。', n: '你把旧旗叠好，塞进箱底。', fx: { yi: 5, ban: -4 }, set: ['ev_flag_new'], go: '__resume', tag: '挂新' },
+      { t: '挂旧的。', n: '这条巷子可能会因为你被烧。', fx: { ban: 5, huo: 4, yi: -6 }, set: ['ev_flag_old'], go: '__resume', tag: '挂旧' },
+      { t: '什么都不挂。门关着。', n: '不挂旗的人，两边都当你是敌人。', fx: { huo: 3, ban: 2, yi: -2 }, set: ['ev_flag_none'], go: '__resume', tag: '不挂' }
+    ]
+  },
+
+  /* ===== 幕五前 · 辛亥 ===== */
+  ev5a: {
+    ch: 4, bg: 'sc-06', ev: 1, lines: [
+      ['', '报馆的人来了三趟。第四趟带了一份合约和一笔定金。'],
+      ['编辑', '连载。一章一章登，登完出单行本。稿费先付。'],
+      ['', '你知道连载意味着什么：删改、催稿、被人指着鼻子骂。'],
+      ['', '也知道另一件事：印出来的东西，就再也收不回去了。']
+    ], choices: [
+      { t: '签。一字不改。', n: '他们未必肯。', fx: { huo: 6, ban: 3, yi: 3 }, set: ['ev_serial'], go: '__resume', tag: '签全文' },
+      { t: '签，但允许删节。', n: '删掉的部分，就真的没了。', fx: { ban: 5, huo: -3 }, set: ['ev_serial_cut'], go: '__resume', tag: '许删' },
+      { t: '不签。「等我不在了再印。」', n: '你把自己当成了一道闸。', fx: { ban: 2, huo: -4, yi: -3 }, go: '__resume', tag: '不签' }
+    ]
+  },
+  ev5b: {
+    ch: 4, bg: 'sc-06', ev: 1, lines: [
+      ['', '学社来了个十六七岁的学生。他站了很久，才开口。'],
+      ['学生', '先生，我们该信什么？'],
+      ['', '他不是在问书。他是在问：这个国家还有没有值得信的东西。'],
+      ['', '屋里还有七八个人，都在等你答。']
+    ], choices: [
+      { t: '「别信我。信你自己算出来的账。」', n: '这句话他可能听不懂。', fx: { huo: 5, ban: 4 }, set: ['ev_trust_self'], go: '__resume', tag: '不立信' },
+      { t: '把五百年的事从头讲一遍。', n: '讲到天亮，他可能会哭。', fx: { ban: 7, huo: 2 }, set: ['ev_tell_all'], go: '__resume', tag: '讲故事' },
+      { t: '「你先告诉我，你为什么想问。」', n: '把问题还给他。', fx: { huo: 4, yi: 2 }, set: ['ev_ask_back'], go: '__resume', tag: '反诘' }
+    ]
+  },
+  ev5c: {
+    ch: 4, bg: 'sc-06', ev: 1, lines: [
+      ['', '码头上只剩最后一张船票。去香港，转南洋。'],
+      ['', '你身后有一个抱着孩子的女人，也在等这张票。'],
+      ['', '票在窗口里。窗口要关了。']
+    ], choices: [
+      { t: '买下，自己走。', n: '你还有事没做完。', fx: { huo: 4, ban: -5 }, set: ['ev_boat_self'], go: '__resume', tag: '自走' },
+      { t: '让她先买。', n: '你可能再也走不了。', fx: { ban: 8, huo: -3 }, set: ['ev_boat_her'], go: '__resume', tag: '让人' },
+      { t: '不买了。回头。', n: '这两件事都不做，等于什么都没做。', fx: { ban: 3, yi: 3, huo: 2 }, go: '__resume', tag: '回头' }
+    ]
+  }
+};
+
+/* 每幕的偶遇池 */
+var EV_POOL = {
+  c1: ['ev1a', 'ev1b', 'ev1c'],
+  c2: ['ev2a', 'ev2b', 'ev2c'],
+  c3: ['ev3a', 'ev3b', 'ev3c'],
+  c4: ['ev4a', 'ev4b', 'ev4c'],
+  c5: ['ev5a', 'ev5b', 'ev5c']
+};
+
+/* 幕首 → 幕代号 */
+var CH_START = { c1_1: 'c1', c2_1: 'c2', c3_1: 'c3', c4_1: 'c4', c5_1: 'c5' };
+
+(function () {
+  if (typeof SCRIPT === 'undefined') return;
+  Object.keys(EVENTS).forEach(function (k) { SCRIPT[k] = EVENTS[k]; });
+
+  if (typeof go !== 'function' || go.__ev) return;
+  var _go = go;
+  var resume = null;
+
+  var wrap = function (id, keepLine) {
+    if (id === '__resume') {
+      var t = resume; resume = null;
+      if (t) _go(t, keepLine);
+      return;
+    }
+    var chKey = CH_START[id];
+    if (chKey && !state.evDone) state.evDone = {};
+    if (chKey && !state.evDone[chKey]) {
+      state.evDone[chKey] = 1;
+      var pool = EV_POOL[chKey];
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      resume = id;
+      _go(pick, keepLine);
+      return;
+    }
+    _go(id, keepLine);
+  };
+  wrap.__ev = 1;
+  go = wrap;
+  window.go = wrap;
+
+  if (typeof newState === 'function') {
+    var _n = newState;
+    newState = function () { var s = _n(); s.evDone = {}; return s; };
+  }
+  if (typeof ser === 'function') {
+    var _s = ser;
+    ser = function () { var o = _s(); o.evDone = state.evDone; return o; };
+  }
+})();
+
+
+/* =========================================================
+   卡牌 3D 渲染优化
+   1. 只有 hover 中的卡才挂 will-change（常驻会吃显存）
+   2. 视口外的卡停止演示循环（IntersectionObserver 门控）
+   3. 页面切到后台时全部降频
+   ========================================================= */
+(function () {
+  if (typeof HoloCard === 'undefined' || HoloCard.__opt) return;
+
+  var io = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        e.target.__vis = e.isIntersecting;
+        if (!e.isIntersecting) {
+          e.target.style.willChange = 'auto';
+          e.target.classList.remove('is-live');
+        }
+      });
+    }, { rootMargin: '160px 0px' })
+    : null;
+
+  var _create = HoloCard.create;
+  var wrap = function (card, opts) {
+    var el = _create(card, opts);
+    if (io) io.observe(el);
+    el.addEventListener('pointerenter', function () {
+      el.style.willChange = 'transform';
+    }, { passive: true });
+    el.addEventListener('pointerleave', function () {
+      el.style.willChange = 'auto';
+    }, { passive: true });
+    return el;
+  };
+  wrap.__opt = 1;
+  HoloCard.create = wrap;
+
+  // 页面切后台：把正在跑的 demo 全部标为不可见
+  document.addEventListener('visibilitychange', function () {
+    var hidden = document.hidden;
+    document.querySelectorAll('.holo-card').forEach(function (el) {
+      if (hidden) { el.__vis = false; el.style.willChange = 'auto'; }
+      else { el.__vis = true; }
+    });
+  });
 })();
 
 </script>
