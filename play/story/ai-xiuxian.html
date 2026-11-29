@@ -1085,6 +1085,292 @@ body.glow-on .holo-card[data-rarity="神话"]{ filter:drop-shadow(0 0 17px rgba(
   .vbtn{padding:13px 0}
 }
 
+
+/* ================= 烬念 · 念阁 ================= */
+.th-wrap{max-width:720px}
+.th-sec{font-family:var(--sans);font-size:9.5px;letter-spacing:.3em;color:#6d6455;margin:22px 0 12px}
+.th-slot{border:1px solid rgba(200,164,90,.22);background:rgba(18,15,10,.62);padding:16px 18px;
+  margin-bottom:12px;position:relative}
+.th-slot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(200,164,90,.45)}
+.th-hd{display:flex;align-items:center;gap:11px}
+.th-hd b{font-family:var(--kai);font-size:18px;color:var(--gold2);width:32px;height:32px;
+  border:1px solid rgba(200,164,90,.42);display:flex;align-items:center;justify-content:center;
+  flex:0 0 auto;line-height:1}
+.th-hd span{font-family:var(--kai);font-size:15px;letter-spacing:.14em;color:#e8dcc0}
+.th-hd em{font-style:normal;font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;color:#6d6455;margin-left:auto}
+.th-d{font-size:12.5px;line-height:1.95;color:#9a9078;margin:11px 0 12px;padding-left:43px}
+.th-bar{height:2px;background:rgba(255,255,255,.08);margin-left:43px;overflow:hidden}
+.th-bar i{display:block;height:100%;background:linear-gradient(90deg,#7a5f22,var(--gold2));
+  transition:width .5s cubic-bezier(.2,.8,.3,1)}
+.th-st{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;color:#5f5748;margin:9px 0 0 43px}
+.th-done{display:flex;gap:11px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(200,164,90,.1)}
+.th-done b{font-family:var(--kai);font-size:15px;color:var(--gold);flex:0 0 22px;line-height:1.5}
+.th-done span{font-family:var(--kai);font-size:13px;letter-spacing:.1em;color:#cbbf9f;flex:0 0 auto}
+.th-done i{font-style:normal;font-size:11.5px;line-height:1.75;color:#6d6455}
+.th-empty{font-family:var(--kai);font-size:13px;color:#5f5748;padding:14px 0;letter-spacing:.1em}
+.th-empty.sm{font-size:12px;padding:10px 0}
+.th-note{margin-top:26px;padding-top:16px;border-top:1px solid rgba(200,164,90,.14);
+  font-size:11.5px;line-height:2;color:#5f5748;letter-spacing:.02em}
+
+/* ================= 谶 · 因果账 ================= */
+.om-wrap{max-width:640px}
+.om{border-left:1px solid rgba(200,164,90,.22);padding:0 0 22px 20px;position:relative;margin-bottom:26px}
+.om::before{content:"";position:absolute;left:-3px;top:6px;width:5px;height:5px;border-radius:50%;
+  background:rgba(200,164,90,.55)}
+.om-hd{display:flex;align-items:baseline;gap:10px;margin-bottom:13px}
+.om-hd b{font-family:var(--kai);font-size:13px;color:var(--gold);letter-spacing:.1em}
+.om-hd span{font-family:var(--sans);font-size:9.5px;letter-spacing:.28em;color:#7a6f5b}
+.om-hd em{font-style:normal;font-family:var(--sans);font-size:9px;letter-spacing:.18em;color:#4e4638;margin-left:auto}
+.om-t{font-family:var(--kai);font-size:14.5px;line-height:2.15;color:#ded2b6;letter-spacing:.05em}
+.om-empty{font-family:var(--kai);font-size:13px;color:#5f5748;padding:26px 0;letter-spacing:.1em}
+.om-note{margin-top:8px;padding-top:18px;border-top:1px solid rgba(200,164,90,.14);
+  font-family:var(--kai);font-size:12px;line-height:2.1;color:#5a5245;letter-spacing:.06em}
+
+/* ================= 终局限定卡 · 纪念卡 ================= */
+
+/* --- 底座：关掉全息彩色，只留材质 --- */
+.holo-card.limited .holo-art{display:none!important}
+.holo-card.limited .holo-foil,
+.holo-card.limited .holo-flow,
+.holo-card.limited .holo-spark,
+.holo-card.limited .holo-glare{opacity:0!important}
+.holo-card.limited .holo-content{opacity:0!important}
+.holo-card.limited .plate{display:none!important}
+.holo-card.limited .holo-front::before{
+  content:"";position:absolute;inset:10px;border:1px solid rgba(200,164,90,.3);
+  pointer-events:none;z-index:6;
+}
+.holo-card.limited .holo-front::after{/* 火漆 */
+  content:"";position:absolute;right:22px;bottom:24px;width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#b8433a,#6d1414 72%);
+  box-shadow:inset 0 -2px 4px rgba(0,0,0,.6),inset 0 2px 4px rgba(255,255,255,.12),0 2px 7px rgba(0,0,0,.65);
+  z-index:7;
+}
+
+/* --- 三套材质 --- */
+.holo-card.limited .holo-front{
+  background:
+    radial-gradient(130% 92% at 50% -12%, rgba(200,164,90,.16), transparent 62%),
+    linear-gradient(165deg,#17130d 0%,#0a0806 62%,#050404 100%);
+}
+.holo-card.limited.dual .holo-front{
+  background:
+    linear-gradient(106deg, rgba(200,164,90,.20) 0 47%, rgba(90,140,190,.20) 53% 100%),
+    linear-gradient(165deg,#17130d,#07080a);
+}
+.holo-card.limited.dual .holo-front::before{border-color:rgba(170,185,205,.28)}
+.holo-card.limited.dual .holo-front::after{background:radial-gradient(circle at 36% 30%,#7d94ad,#2b3a4a 72%)}
+.holo-card.limited.iron .holo-front{
+  background:
+    repeating-linear-gradient(101deg, rgba(255,255,255,.028) 0 2px, transparent 2px 8px),
+    repeating-linear-gradient(-13deg, rgba(0,0,0,.16) 0 1px, transparent 1px 12px),
+    radial-gradient(125% 85% at 50% 112%, rgba(206,116,52,.14), transparent 58%),
+    linear-gradient(165deg,#2b2723 0%,#141210 68%,#0b0a09 100%);
+}
+.holo-card.limited.iron .holo-front::before{border-color:rgba(150,140,128,.24);inset:12px}
+.holo-card.limited.iron .holo-front::after{
+  background:radial-gradient(circle at 36% 30%,#4a453e,#221f1b 72%);
+  border:1px solid rgba(160,150,135,.2);
+  box-shadow:inset 0 -2px 4px rgba(0,0,0,.7),0 2px 7px rgba(0,0,0,.6);
+}
+
+/* --- 纪念卡版面：竖排 --- */
+.lc-face{position:absolute;inset:0;z-index:5;pointer-events:none;
+  display:flex;flex-direction:column;padding:30px 26px 26px}
+.lc-fno{font-family:var(--sans);font-size:8.5px;letter-spacing:.3em;color:#8a7b5e}
+.lc-fmark{position:absolute;top:28px;right:26px;font-family:var(--sans);font-size:8.5px;
+  letter-spacing:.28em;color:#8a7b5e}
+.lc-fname{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-family:var(--kai);font-size:37px;line-height:1.12;letter-spacing:.24em;
+  color:#f2e6cc;margin:auto;padding-right:6px;
+  text-shadow:0 2px 16px rgba(0,0,0,.85);
+}
+.lc-fq{
+  writing-mode:vertical-rl;text-orientation:upright;
+  position:absolute;left:32px;top:54px;bottom:80px;
+  font-family:var(--kai);font-size:10.5px;line-height:1.85;letter-spacing:.14em;
+  color:#9d9077;
+}
+.lc-ffoot{position:absolute;left:26px;bottom:26px;
+  font-family:var(--sans);font-size:8.5px;letter-spacing:.24em;color:#6b6050}
+
+/* 双脉：名字双色 */
+.holo-card.limited.dual .lc-fname{
+  background:linear-gradient(180deg,#e2c88a 0 46%,#a8c4e0 54% 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:none;
+}
+/* 铁卡：字更钝 */
+.holo-card.limited.iron .lc-fname{color:#dbd0ba;text-shadow:0 1px 0 rgba(0,0,0,.95);letter-spacing:.3em}
+.holo-card.limited.iron .lc-fq{color:#8d8578}
+.holo-card.limited.iron .lc-fno,
+.holo-card.limited.iron .lc-fmark{color:#6f675c}
+
+/* 余烬 */
+.lc-ember{
+  position:absolute;left:50%;top:63%;width:16px;height:16px;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:8;
+  background:radial-gradient(circle,#ffcf8a,#d4541c 42%,rgba(180,60,20,0) 74%);
+  filter:blur(2.2px);
+  animation:emberBreath 3.1s ease-in-out infinite;
+}
+@keyframes emberBreath{
+  0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(.62)}
+  45%{opacity:.92;transform:translate(-50%,-50%) scale(1.28)}
+}
+
+/* --- 获得浮层 --- */
+.lc-ov{
+  position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;
+  background:rgba(3,3,2,.945);opacity:0;transition:opacity .4s ease;
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  padding:30px 20px;overflow-y:auto;
+}
+.lc-ov.on{opacity:1}
+.lc-ov.out{opacity:0}
+.lc-in{display:flex;flex-direction:column;align-items:center;gap:12px;
+  transform:scale(.93) translateY(14px);transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+.lc-ov.on .lc-in{transform:none}
+.lc-k{font-family:var(--sans);font-size:10px;letter-spacing:.44em;color:var(--gold);opacity:.92}
+.lc-host .holo-card{width:min(300px,76vw);aspect-ratio:5/7}
+.lc-n{font-family:var(--kai);font-size:clamp(22px,2.4vw,28px);letter-spacing:.3em;
+  color:#f0e4c6;margin-top:2px}
+.lc-s{font-family:var(--sans);font-size:10px;letter-spacing:.28em;color:#7a6f5a}
+.lc-g{font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:#a89a7c;margin-top:4px}
+.lc-g b{color:var(--gold2);font-weight:400}
+.lc-b{font-family:var(--kai);font-size:13px;letter-spacing:.3em;color:#0b0906;background:var(--gold);
+  border:0;padding:11px 36px;cursor:pointer;margin-top:6px;transition:.2s}
+.lc-b:hover{background:var(--gold2)}
+
+/* --- 擦痕卡：一个被删的问题 --- */
+.holo-card.limited.erased .holo-front{
+  background:
+    radial-gradient(130% 92% at 50% -12%, rgba(150,150,165,.10), transparent 62%),
+    linear-gradient(165deg,#15151a 0%,#0b0b0f 62%,#060608 100%);
+}
+.holo-card.limited.erased .holo-front::before{border-color:rgba(150,150,165,.22)}
+.holo-card.limited.erased .holo-front::after{
+  background:radial-gradient(circle at 36% 30%,#5a5a64,#2a2a30 72%);
+  border:1px solid rgba(150,150,165,.18);
+}
+.holo-card.limited.erased .lc-fname{color:#cbccd6;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.holo-card.limited.erased .lc-fq{color:#80808c}
+.holo-card.limited.erased .lc-fno,
+.holo-card.limited.erased .lc-fmark{color:#64646e}
+.holo-card.limited.erased .lc-ffoot{color:#54545e}
+
+.lc-erase{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.lc-erase i{
+  position:absolute;left:-12%;width:124%;height:15px;
+  background:linear-gradient(90deg,transparent,rgba(196,196,208,.13) 18%,rgba(216,216,228,.24) 50%,rgba(196,196,208,.13) 82%,transparent);
+  transform:rotate(-16deg);filter:blur(1.6px);
+}
+.lc-erase i:nth-child(1){top:27%}
+.lc-erase i:nth-child(2){top:46%;height:22px;opacity:.72}
+.lc-erase i:nth-child(3){top:67%;height:9px;opacity:.5}
+
+
+/* 卡册小尺寸：缩字、隐判词 */
+.hz-grid .lc-face{padding:14px 12px 12px}
+.hz-grid .lc-fname{font-size:17px;letter-spacing:.18em;padding-right:2px}
+.hz-grid .lc-fq{display:none}
+.hz-grid .lc-fno,.hz-grid .lc-fmark{font-size:6.5px;letter-spacing:.16em}
+.hz-grid .lc-ffoot{font-size:6px;left:12px;bottom:12px;letter-spacing:.14em}
+.hz-grid .holo-card.limited .holo-front::before{inset:6px}
+.hz-grid .holo-card.limited .holo-front::after{width:16px;height:16px;right:11px;bottom:11px}
+.hz-grid .lc-ember{width:8px;height:8px;filter:blur(1px)}
+
+/* ================= 开发者面板 ================= */
+#devOv{
+  position:fixed;inset:0;z-index:200;background:#070706;
+  display:none;flex-direction:column;font-family:var(--sans);color:#cfc3a8;
+}
+#devOv.on{display:flex}
+#devTop{
+  display:flex;align-items:center;gap:14px;padding:12px 18px;
+  border-bottom:1px solid rgba(200,164,90,.18);flex:0 0 auto;
+}
+#devTop .dt{font-family:var(--kai);font-size:15px;letter-spacing:.3em;color:var(--gold2)}
+#devTop .dsp{font-size:9.5px;letter-spacing:.22em;color:#5f5748}
+#devTabs{display:flex;gap:6px;margin-left:auto}
+#devTabs button{
+  font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;color:#8a7f68;
+  background:none;border:1px solid rgba(200,164,90,.18);padding:6px 14px;cursor:pointer;transition:.18s;
+}
+#devTabs button.on{color:#0b0906;background:var(--gold);border-color:var(--gold)}
+#devTabs button:hover:not(.on){color:#cfc3a8;border-color:rgba(200,164,90,.45)}
+#devClose{font-size:16px;color:#6d6455;background:none;border:0;cursor:pointer;padding:0 6px;margin-left:8px}
+#devClose:hover{color:#d98a7a}
+
+#devBody{flex:1;position:relative;overflow:hidden}
+.devPanel{position:absolute;inset:0;display:none;overflow:auto}
+.devPanel.on{display:block}
+
+/* --- 图谱 --- */
+#devMap{position:relative;transform-origin:0 0}
+#devMap svg{display:block}
+#devMap .dnode{
+  cursor:pointer;
+}
+#devMap .dnode rect{transition:fill .18s,stroke .18s}
+#devMap .dnode:hover rect{stroke:#f1d47e;stroke-width:1.6}
+#devMap .dnode.sel rect{fill:#2a2114;stroke:#f1d47e}
+#devMap text{pointer-events:none;user-select:none}
+
+#devZoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:5px;z-index:5}
+#devZoom button{
+  width:32px;height:32px;background:rgba(20,17,12,.9);border:1px solid rgba(200,164,90,.25);
+  color:#cfc3a8;font-size:15px;cursor:pointer;
+}
+#devZoom button:hover{border-color:rgba(200,164,90,.6)}
+
+/* --- 详情抽屉 --- */
+#devDrawer{
+  position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);z-index:8;
+  background:rgba(12,10,7,.98);border-left:1px solid rgba(200,164,90,.22);
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.3,1);
+  display:flex;flex-direction:column;
+}
+#devDrawer.on{transform:none}
+#devDrawer .dh{
+  display:flex;align-items:center;gap:10px;padding:14px 16px;
+  border-bottom:1px solid rgba(200,164,90,.14);flex:0 0 auto;
+}
+#devDrawer .dh b{font-family:var(--kai);font-size:15px;letter-spacing:.14em;color:var(--gold2)}
+#devDrawer .dh span{font-size:9px;letter-spacing:.2em;color:#6d6455}
+#devDrawer .dh button{margin-left:auto;background:none;border:0;color:#6d6455;font-size:15px;cursor:pointer}
+#devDrawer .dc{flex:1;overflow:auto;padding:14px 16px;font-size:12px;line-height:1.9}
+#devDrawer .dsec{font-size:9px;letter-spacing:.26em;color:#5f5748;margin:16px 0 8px}
+#devDrawer .dline{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+#devDrawer .dline b{color:#c8a45a;font-weight:400;margin-right:8px;font-size:11px}
+#devDrawer .dchoice{
+  border-left:2px solid rgba(200,164,90,.3);padding:7px 0 7px 11px;margin-bottom:8px;font-size:11.5px;
+}
+#devDrawer .dchoice em{font-style:normal;color:#6d6455;font-size:10px;display:block;margin-top:3px}
+#devDrawer .dgo{
+  font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:#0b0906;background:var(--gold);
+  border:0;padding:8px 18px;cursor:pointer;margin-top:6px;
+}
+
+/* --- 数值 / 结局 --- */
+.devWrap{padding:20px 22px;max-width:720px}
+.devRow{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.devRow label{font-size:10px;letter-spacing:.24em;color:#6d6455;width:64px;flex:0 0 auto}
+.devRow input[type=range]{flex:1;accent-color:#c8a45a}
+.devRow .dv{font-size:12px;color:#c8a45a;width:44px;text-align:right}
+.devBtn{
+  font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:#cfc3a8;
+  background:rgba(200,164,90,.1);border:1px solid rgba(200,164,90,.28);
+  padding:7px 14px;cursor:pointer;margin:0 8px 8px 0;transition:.18s;
+}
+.devBtn:hover{background:rgba(200,164,90,.22);color:#f0e4c6}
+.devTags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.devTag{font-size:10px;padding:3px 9px;border:1px solid rgba(200,164,90,.22);color:#8a7f68}
+
+/* --- 隐藏入口 --- */
+#devHot{position:fixed;left:0;top:0;width:64px;height:64px;z-index:150;cursor:default}
+
 </style>
 </head>
 <body>
@@ -1364,7 +1650,7 @@ var P0 = {
   {h:'为什么没人发现', b:'因为「优化」在短期永远有效。效率提升三倍、突破速度缩短七成——这些都是真的。代价要五百年后才显形。'}
 ]},
 
-'x1_2':{ ch:1, bg:'x04', lines:[
+'x1_2':{ thought:'xt_ni', ch:1, bg:'x04', lines:[
   ['道玄','是反的。'],
   ['道玄','但他们不会承认。'],
   ['道玄','因为承认了，五百年的功劳就全成了罪。'],
@@ -1525,7 +1811,7 @@ var P1 = {
   ['','漏了，就重来。']
 ], next:'x2_3'},
 
-'x2_3':{ ch:2, bg:'x02', lines:[
+'x2_3':{ thought:'xt_suan', ch:2, bg:'x02', lines:[
   ['','铁蒜算到一半，抬头看见了他。'],
   ['铁蒜','哎？这位师兄是⋯⋯找谁？'],
   ['云在','找你。'],
@@ -1539,7 +1825,7 @@ var P1 = {
   {t:'「算这个有什么用？宗门又不给你加灵气。」', n:'你问了一句仙界所有人都会问的话。', fx:{ban:-3,huo:6,yi:2}, set:['asked_use'], go:'x2_4', tag:'追问'}
 ]},
 
-'x2_4':{ ch:2, bg:'x02', cast:['x02'], lines:[
+'x2_4':{ thought:'xt_can', ch:2, bg:'x02', cast:['x02'], lines:[
   ['铁蒜','师兄，你看这个。'],
   ['','算完账，他从怀里掏出另一枚木简，神秘兮兮地递过来。'],
   ['','上面歪歪扭扭记着一行一行的小字。'],
@@ -1597,7 +1883,7 @@ var P1 = {
   ['','铁蒜在旁边，把算盘抱得更紧了。']
 ], next:'x2_8'},
 
-'x2_8':{ ch:2, bg:'x21', lines:[
+'x2_8':{ thought:'xt_san', ch:2, bg:'x21', lines:[
   ['','三条路，都能走。']
 ], choices:[
   {t:'跟他们走。让铁蒜留下。', n:'你不想把这个人卷进来。', fx:{yi:9,ban:-4,huo:3}, set:['went_along'], go:'x2_9', tag:'受缚'},
@@ -1674,7 +1960,7 @@ var P1 = {
   ['','那这本书就死了。']
 ], next:'x3_4a'},
 
-'x3_4a':{ ch:3, bg:'y05', cast:['x00'], lines:[
+'x3_4a':{ thought:'xt_yao', ch:3, bg:'y05', cast:['x00'], lines:[
   ['','青云镇西头，老槐树旁边有一间荒屋。'],
   ['','三年前被人收拾出来，门口挂了块木牌，两个字：济世堂。'],
   ['','云在推门进去的时候，屋里坐着七八个人。'],
@@ -1701,7 +1987,7 @@ var P1 = {
   {t:'「配比不是修行。修行讲的是纯粹。」', n:'你把仙界的那句话，原样抛了回去。', fx:{yi:8,huo:4,ban:-4}, set:['met_linxuan','challenged_lin'], go:'x3_4c', tag:'质疑'}
 ]},
 
-'x3_4c':{ ch:3, bg:'y05', cast:['y19'], lines:[
+'x3_4c':{ thought:'xt_shou', ch:3, bg:'y05', cast:['y19'], lines:[
   ['','无论他说什么，那个年轻人都只是笑。'],
   ['林玄','纯粹？'],
   ['林玄','纯粹的东西，只有一个方向。'],
@@ -1719,7 +2005,7 @@ var P1 = {
   {h:'空脉', b:'此界修士的脉是数据流，凡人的脉是气血。只有她的脉什么都没有——像一段被删掉的记录。'}
 ]},
 
-'x3_4':{ ch:3, bg:'x37', cast:['x23'], lines:[
+'x3_4':{ thought:'xt_chao', ch:3, bg:'x37', cast:['x23'], lines:[
   ['','手抄本开始流传。'],
   ['','最初只有几个人看——被宗门淘汰的散修、下下等灵根的杂役、不愿斩尽情感的普通修士。'],
   ['','后来，山下的凡人村子也开始传。'],
@@ -1790,7 +2076,7 @@ var P1 = {
   {h:'「删」', b:'他给出的回答只有一个字。这个字，就是此后三百年一切冲突的起点。'}
 ]},
 
-'x3_9':{ ch:3, bg:'x05', cast:['x05'], lines:[
+'x3_9':{ thought:'xt_wen', ch:3, bg:'x05', cast:['x05'], lines:[
   ['','智真看着这个问题，沉默了片刻。'],
   ['','他没有回答。'],
   ['','只是在玉简上，批了一个字。'],
@@ -1826,7 +2112,7 @@ var P1 = {
   ['','是一座只有一间石室、一个老人、一壁问题的山。']
 ], next:'x3_12'},
 
-'x3_12':{ ch:3, bg:'x37', lines:[
+'x3_12':{ thought:'xt_dao', ch:3, bg:'x37', lines:[
   ['','出发前一夜，云在去了一趟青云镇。'],
   ['','老槐树还在。'],
   ['','老秀才不在了。镇上的人说他被带走了，临走前把自己那本抄本塞进了树洞里。'],
@@ -1841,7 +2127,7 @@ var P1 = {
 /* ===== 肆 · 围山 ===== */
 var P2 = {
 
-'x4_1':{ ch:4, bg:'x05', cast:['x05'], lines:[
+'x4_1':{ thought:'xt_zhan', ch:4, bg:'x05', cast:['x05'], lines:[
   ['','大战发生在一个没有任何预兆的清晨。'],
   ['','智真没有给道玄任何辩解的机会。'],
   ['','在他眼中，任何阻碍优化、保留冗余的行为，都是对仙界秩序的威胁。'],
@@ -1884,7 +2170,7 @@ var P2 = {
   {t:'大声问智真：「你修了五百年，可曾有过一天是高兴的？」', n:'这句话不是问道，是戳人。', fx:{ban:7,yi:5,huo:2}, set:['needled'], go:'x4_4', tag:'诛心'}
 ]},
 
-'x4_4':{ ch:4, bg:'x05', cast:['x05'], lines:[
+'x4_4':{ thought:'xt_fei', ch:4, bg:'x05', cast:['x05'], lines:[
   ['智真','飞升之后，即是圆满。'],
   ['智真','不需再想。'],
   ['道玄','那就是结束。'],
@@ -1966,7 +2252,7 @@ var P2 = {
   ['','只是将自己三千年来的全部感悟、全部推演、全部数据，汇聚成一个「象」。']
 ], next:'x4_10'},
 
-'x4_10':{ ch:4, bg:'x05', lines:[
+'x4_10':{ thought:'xt_bei', ch:4, bg:'x05', lines:[
   ['','那个象呈现的，正是智真大道的终极结局——'],
   ['','一个完全优化、完全收敛、完全确定的仙界。'],
   ['','在那个仙界里，万物静止，秩序永恒。'],
@@ -1994,7 +2280,7 @@ var P2 = {
   {h:'智真的沉默', b:'此后三百年，他再没有下过一道「强制优化」的指令。他没有认输，但他停了。'}
 ]},
 
-'x4_12':{ ch:4, bg:'x04', cast:['x04'], lines:[
+'x4_12':{ thought:'xt_hui', ch:4, bg:'x04', cast:['x04'], lines:[
   ['','道玄看着智真远去的背影，终于脱力，跌坐在地。'],
   ['','云在扶住了他。'],
   ['','道玄的脸色苍白如纸。刚才那道象，耗尽了他三千年的修为。'],
@@ -2132,7 +2418,7 @@ var P2 = {
   ['','他只是一个终于写完答案的人，轻轻合上了书卷。']
 ], next:'x5_10'},
 
-'x5_10':{ ch:5, bg:'x37', cast:['x02'], lines:[
+'x5_10':{ thought:'xt_deng', ch:5, bg:'x37', cast:['x02'], lines:[
   ['','山门口，有两个人。'],
   ['','一个蹲着，裹着厚厚的杂役棉衣，正用手指在雪地上划拉。'],
   ['','手指冻得通红，也不用灵气暖一暖，嘴里念念有词。'],
@@ -2146,7 +2432,7 @@ var P2 = {
   ['道玄','是什么？']
 ], next:'x5_11'},
 
-'x5_11':{ ch:5, bg:'x01', lines:[
+'x5_11':{ thought:'xt_ye', ch:5, bg:'x01', lines:[
   ['','云在从怀里取出一片竹叶。'],
   ['','竹叶是普通的竹叶，上面没有灵力波动，没有数据加密。'],
   ['','只是用墨，端端正正地写了一个名字。'],
@@ -3913,6 +4199,1369 @@ var VOUCHER = (function () {
   setTimeout(boot, 0);
 
   return { parse: parse, panel: panel, redeem: redeem, boot: boot, refreshCurrency: refreshCurrency };
+})();
+
+
+/* =========================================================
+   心印 · AI 修仙传
+   同「烬念」一套机制：三槽 · 内化两级 · 手动舍印。
+   印记不是修为，是你把哪一句话信到了底。
+   ========================================================= */
+var TH = (function () {
+
+  var MAX = 3;
+  var NEED = 2;
+  var DISHCARD = 2;
+
+  var DATA = {
+    'xt_ni': {
+      n: '逆流', m: '逆', tag: '反着看',
+      d: '所有人都顺着推，只有他倒过来看了一遍。倒过来的时候，整座山都是新的。',
+      fx: { huo: 6, yi: -4 }, flags: ['reverse'],
+      g: '你学会了从结果往回看。这让你比同门快，也让你比同门冷。'
+    },
+    'xt_suan': {
+      n: '算骨', m: '算', tag: '算盘',
+      d: '一把算盘，一颗珠子。他算得慢，但算完之后，没有一笔是错的。',
+      fx: { yi: 6, ban: 2 }, flags: ['abacus'],
+      g: '你开始相信：能算清的东西，才靠得住。算不清的，先搁着。'
+    },
+    'xt_can': {
+      n: '残页', m: '残', tag: '残页',
+      d: '那半页纸上的字你一个也不认识，但你认得它的笔锋——和你的很像。',
+      fx: { huo: 5, yi: 3 }, flags: ['fragment'],
+      g: '你手里有半页别人没有的东西。这半页纸，后来救过很多人的命，也害过一个人。'
+    },
+    'xt_san': {
+      n: '三路', m: '路', tag: '岔口',
+      d: '三条路都摆在那里，都有人走过，都有人死在那条路上。',
+      fx: { huo: 3, ban: 3 }, flags: ['crossroad'],
+      g: '你站在岔口上看过很久。后来你发现，最难的不是选，是选完不回头。'
+    },
+    'xt_yao': {
+      n: '药炉', m: '药', tag: '济世堂',
+      d: '一炉药要熬三个时辰。三个时辰里你什么也做不了，只能看着火。',
+      fx: { ban: 7, huo: -3 }, flags: ['clinic'],
+      g: '你学会了等。等一炉药、等一个人好起来、等一件事自己过去。'
+    },
+    'xt_shou': {
+      n: '守拙', m: '拙', tag: '只笑',
+      d: '无论谁说什么，他都只是笑。笑到别人以为他什么都不懂。',
+      fx: { yi: 7, huo: -3 }, flags: ['feign'],
+      g: '你装过傻。装久了，有些东西就真的不想再解释了。'
+    },
+    'xt_chao': {
+      n: '手抄', m: '抄', tag: '流传',
+      d: '一个人抄，十个人传，一百个人读。字不会被烧掉，只会被记住。',
+      fx: { ban: 6, huo: 4 }, flags: ['copybook'],
+      g: '你抄过别人的字，也被别人抄过。你知道这条路慢，但它不塌。'
+    },
+    'xt_wen': {
+      n: '问天', m: '问', tag: '问天殿',
+      d: '你问了一个所有人都知道答案、但没有一个人敢说出口的问题。',
+      fx: { huo: 8, yi: -5 }, flags: ['askheaven'],
+      g: '你问过一次不该问的。从那以后，你说话前会先停半息。'
+    },
+    'xt_dao': {
+      n: '道伤', m: '伤', tag: '旧地',
+      d: '出发前夜你回了一趟青云镇。老槐树还在，荒屋已经住进了别人。',
+      fx: { ban: 5, huo: 3 }, flags: ['oldtown'],
+      g: '你回过一次旧地方。你发现，你怀念的不是那个地方，是那时候的自己。'
+    },
+    'xt_zhan': {
+      n: '阵前', m: '阵', tag: '大战',
+      d: '白地压过来的时候，没有声音。没有声音的东西最吓人。',
+      fx: { huo: 5, ban: -4 }, flags: ['battle'],
+      g: '你见过一次真正的白地。从此你不怕死，怕的是什么都留不下。'
+    },
+    'xt_fei': {
+      n: '飞升', m: '升', tag: '圆满',
+      d: '飞升之后，即是圆满。这句话所有人都在说，没有一个人见过。',
+      fx: { huo: 7, yi: -3, ban: -3 }, flags: ['ascend'],
+      g: '你差一点就信了「圆满」这两个字。差一点。'
+    },
+    'xt_bei': {
+      n: '碑空', m: '空', tag: '终极',
+      d: '那个象里什么都有，就是没有「意外」。没有意外的东西，也就没有明天。',
+      fx: { huo: 4, ban: 5 }, flags: ['emptyslate'],
+      g: '你看过一个完美的结局。看完之后，你反而松了口气——原来圆满是这个样子。'
+    },
+    'xt_hui': {
+      n: '回望', m: '望', tag: '背影',
+      d: '他走了。走之前没有回头。你站在原地看着那个背影，看了很久。',
+      fx: { ban: 6, yi: 2 }, flags: ['backview'],
+      g: '你送走过一个人。送走之后，你才明白有些话当时不说，就永远不必说了。'
+    },
+    'xt_ye': {
+      n: '竹叶', m: '叶', tag: '信物',
+      d: '一片竹叶，从无念峰带下来，走过了三百年。他没有给谁，只是拿着。',
+      fx: { ban: 4, huo: 4 }, flags: ['bamboo'],
+      g: '你身上带着一片叶子。带着它的人，走到哪儿都记得自己是哪儿来的。'
+    },
+    'xt_deng': {
+      n: '等门', m: '等', tag: '山门',
+      d: '山门口站着两个人。他们不是在等谁出来，是在等自己敢不敢进去。',
+      fx: { ban: 5, yi: 3 }, flags: ['waitdoor'],
+      g: '你等过一次门。门开的时候，你已经不太想进去了。'
+    }
+  };
+
+  function ensure() {
+    if (!state.thoughts) state.thoughts = [];
+    if (!state.thDone) state.thDone = [];
+  }
+  function has(id) {
+    ensure();
+    return state.thoughts.some(function (t) { return t.id === id; });
+  }
+
+  function gain(id) {
+    ensure();
+    var d = DATA[id];
+    if (!d || has(id)) return;
+    if (state.thoughts.length >= MAX) {
+      toast('心印已满　·　去印阁舍一枚，才装得下新的');
+      return;
+    }
+    state.thoughts.push({ id: id, prog: 0, done: false });
+    toast('得印：' + d.n);
+    if (typeof G_hud === 'function') G_hud();
+  }
+
+  var lastNode = null;
+  function tick(nodeId) {
+    ensure();
+    if (nodeId === lastNode) return;
+    lastNode = nodeId;
+    if (!state.thoughts.length) return;
+    var done = [];
+    state.thoughts.forEach(function (t) {
+      if (!t.done && t.prog < NEED) t.prog++;
+      if (!t.done && t.prog >= NEED) done.push(t);
+    });
+    done.forEach(function (t) {
+      var d = DATA[t.id];
+      if (!d) return;
+      t.done = true;
+      if (state.thDone.indexOf(t.id) < 0) state.thDone.push(t.id);
+      if (d.fx) {
+        if (d.fx.huo) state.huo = clamp(state.huo + d.fx.huo);
+        if (d.fx.yi) state.yi = clamp(state.yi + d.fx.yi);
+        if (d.fx.ban) state.ban = clamp(state.ban + d.fx.ban);
+      }
+      if (d.flags) d.flags.forEach(function (f) { if (state.flags.indexOf(f) < 0) state.flags.push(f); });
+      toast('心印已成：' + d.n);
+      if (typeof G_hud === 'function') G_hud();
+    });
+  }
+
+  function drop(i) {
+    ensure();
+    var t = state.thoughts[i];
+    if (!t) return;
+    var d = DATA[t.id] || {};
+    state.thoughts.splice(i, 1);
+    state.thDone = state.thDone.filter(function (x) { return x !== t.id; });
+    state.ban = Math.max(0, state.ban - DISHCARD);
+    toast('舍印：' + (d.n || t.id) + '　生机 −' + DISHCARD);
+    if (typeof G_hud === 'function') G_hud();
+    panel();
+  }
+
+  function panel() {
+    ensure();
+    var slots = state.thoughts.map(function (t, i) {
+      var d = DATA[t.id] || {};
+      var pct = t.done ? 100 : Math.round((t.prog / NEED) * 100);
+      return '<div class="th-slot' + (t.done ? ' done' : '') + '">'
+        + '<button class="th-drop" onclick="TH.drop(' + i + ')">舍</button>'
+        + '<div class="th-hd"><b>' + (d.m || '印') + '</b><span>' + (d.n || t.id) + '</span>'
+        + '<em>' + (d.tag || '') + '</em></div>'
+        + '<div class="th-d">' + (d.d || '') + '</div>'
+        + '<div class="th-bar"><i style="width:' + pct + '%"></i></div>'
+        + '<div class="th-st">' + (t.done ? '已成' : '内化中 ' + t.prog + ' / ' + NEED) + '</div>'
+        + '</div>';
+    }).join('') || '<div class="th-empty">印阁空着。再走远一点。</div>';
+
+    var done = state.thDone.map(function (id) {
+      var d = DATA[id] || {};
+      return '<div class="th-done"><b>' + (d.m || '印') + '</b><span>' + (d.n || id) + '</span>'
+        + '<i>' + (d.g || '') + '</i></div>';
+    }).join('') || '<div class="th-empty sm">还没有成形的印。</div>';
+
+    openOvl('<div class="ov-h"><h2>印 阁</h2><div class="sub">' + state.thoughts.length + ' / ' + MAX
+      + ' 内化中 · ' + state.thDone.length + ' 已成</div>'
+      + '<button class="x" onclick="closeOvl()">关闭</button></div>'
+      + '<div class="th-wrap">'
+      + '<div class="th-sec">内 化 中</div>' + slots
+      + '<div class="th-sec">已 成 之 印</div>' + done
+      + '<div class="th-note">印不是加持，是你把哪一句话信到了底。<br>你带着哪三枚走到最后，就是哪一个人。</div>'
+      + '</div>');
+  }
+
+  function badge() {
+    ensure();
+    var b = document.getElementById('thBadge');
+    if (!b) return;
+    var n = state.thoughts.length;
+    b.textContent = n ? ('印 ' + n) : '印';
+    b.style.opacity = n ? '1' : '.55';
+  }
+
+  function boot() {
+    ensure();
+    var hud = document.getElementById('hud');
+    var hist = document.getElementById('btnHist');
+    if (hud && !document.getElementById('btnTh')) {
+      var b = document.createElement('button');
+      b.className = 'hbtn'; b.id = 'btnTh';
+      b.innerHTML = '<span id="thBadge">印</span>';
+      hud.insertBefore(b, hist);
+      b.addEventListener('click', function (e) { e.stopPropagation(); panel(); });
+    }
+    if (typeof renderNode === 'function' && !renderNode.__th) {
+      var _r = renderNode;
+      var wrap = function (n, id) {
+        _r(n, id);
+        try {
+          if (n && n.thought) gain(n.thought);
+          tick(id);
+          badge();
+        } catch (e) {}
+      };
+      wrap.__th = 1;
+      renderNode = wrap;
+      window.renderNode = wrap;
+    }
+    if (typeof ser === 'function') {
+      var _s = ser;
+      ser = function () { var o = _s(); o.thoughts = state.thoughts; o.thDone = state.thDone; return o; };
+    }
+    if (typeof newState === 'function') {
+      var _n = newState;
+      newState = function () { var s = _n(); s.thoughts = []; s.thDone = []; return s; };
+    }
+    setTimeout(badge, 50);
+  }
+  setTimeout(boot, 0);
+
+  return { data: DATA, gain: gain, tick: tick, panel: panel, has: has, boot: boot, drop: drop };
+})();
+
+/* =========================================================
+   过盛 · 双向数值（AI 修仙传）
+   悟 / 序 / 生，各两条死线。
+   低了会废，高了也会废——修行的难处从来不在「不够」。
+   ========================================================= */
+var HEAT = (function () {
+
+  var WARN = 88;
+  var CRIT = 96;
+  var lastNode = null;
+  var warned = {};
+
+  var LINES = [
+    {
+      key: 'huo', name: '悟', short: '悟',
+      hi: '算尽', hiDesc: '看得太透，就没有一件事值得做了。',
+      drain: 'ban', crit: '反噬', critDesc: '你把此界算穿了，此界开始反过来算你。'
+    },
+    {
+      key: 'yi', name: '序', short: '序',
+      hi: '执纲', hiDesc: '规矩立得太死，连自己都进不去。',
+      drain: 'huo', crit: '僵死', critDesc: '一切都归了位，也就没有一处能动了。'
+    },
+    {
+      key: 'ban', name: '生', short: '生',
+      hi: '泛滥', hiDesc: '什么都救，最后一样也保不住。',
+      drain: 'yi', crit: '溃散', critDesc: '生生不息，然后一起散掉。'
+    }
+  ];
+
+  function clamp0(v) { return Math.max(0, Math.min(100, v)); }
+  function nm(k) { return k === 'huo' ? '悟' : k === 'yi' ? '序' : '生'; }
+
+  function check(nodeId) {
+    if (nodeId === lastNode) return;
+    lastNode = nodeId;
+    if (typeof state === 'undefined' || !state) return;
+
+    var msgs = [];
+    LINES.forEach(function (L) {
+      var v = state[L.key];
+      if (v >= CRIT) {
+        if (!warned[L.key + '_crit']) {
+          warned[L.key + '_crit'] = 1;
+          state[L.drain] = clamp0(state[L.drain] - 8);
+          state[L.key] = clamp0(state[L.key] - 3);
+          msgs.push('【' + L.crit + '】' + L.critDesc + '　' + nm(L.drain) + ' −8');
+        } else {
+          state[L.drain] = clamp0(state[L.drain] - 3);
+        }
+      } else if (v >= WARN) {
+        state[L.drain] = clamp0(state[L.drain] - 2);
+        if (!warned[L.key]) {
+          warned[L.key] = 1;
+          msgs.push(L.hi + '　' + L.hiDesc + '　' + nm(L.drain) + ' −2');
+        }
+      } else if (v < WARN - 15 && warned[L.key]) {
+        warned[L.key] = 0;
+        warned[L.key + '_crit'] = 0;
+      }
+    });
+
+    if (msgs.length) {
+      if (typeof toast === 'function') toast(msgs.join('　·　'));
+      if (typeof G_hud === 'function') G_hud();
+    }
+  }
+
+  function boot() {
+    if (typeof renderNode === 'function' && !renderNode.__heat) {
+      var _r = renderNode;
+      var wrap = function (n, id) {
+        _r(n, id);
+        try { check(id); } catch (e) {}
+      };
+      wrap.__heat = 1;
+      renderNode = wrap;
+      window.renderNode = wrap;
+    }
+    if (typeof ser === 'function') {
+      var _s = ser;
+      ser = function () { var o = _s(); o.heat = warned; return o; };
+    }
+  }
+  setTimeout(boot, 0);
+
+  return { boot: boot, check: check, WARN: WARN, CRIT: CRIT };
+})();
+
+/* =========================================================
+   途中 · 故事块（AI 修仙传）
+   每幕开头随机插一段，不进主线，只留印子。
+   ========================================================= */
+var EVENTS = {
+
+  /* ===== 幕一前 · 天机宗山脚 ===== */
+  xe1a: {
+    ch: 0, bg: 'x04', ev: 1, lines: [
+      ['', '上山的路有三千级。走到第一千八百级时，你看见一个老者在挑水。'],
+      ['老者', '年轻人，喝一口？'],
+      ['', '桶里的水很清。你渴得厉害。'],
+      ['', '但你也看见：他挑的是上山的水，一担要挑两个时辰。']
+    ], choices: [
+      { t: '喝一口，道谢。', n: '一口水，他得多爬二十级。', fx: { ban: 5, huo: -2 }, set: ['xe_water'], go: '__resume', tag: '饮水' },
+      { t: '「不必。我自己背一桶上去。」', n: '你背了两桶。', fx: { ban: 3, huo: 4 }, set: ['xe_carry'], go: '__resume', tag: '背水' },
+      { t: '摇头，继续走。', n: '你没有停。', fx: { huo: 3, ban: -3 }, go: '__resume', tag: '不饮' }
+    ]
+  },
+  xe1b: {
+    ch: 0, bg: 'x04', ev: 1, lines: [
+      ['', '山门前立着一块碑。碑上密密麻麻刻满了名字。'],
+      ['', '你从头看到尾，没有找到自己的。'],
+      ['', '碑的最后一角是空的——那是留给你这样的人的。'],
+      ['', '旁边放着凿子和锤。']
+    ], choices: [
+      { t: '凿上自己的名字。', n: '凿得很深。', fx: { huo: 5, yi: 2 }, set: ['xe_name'], go: '__resume', tag: '留名' },
+      { t: '不凿。转身进山。', n: '空着也好。', fx: { ban: 4, huo: -2 }, set: ['xe_noname'], go: '__resume', tag: '不留' },
+      { t: '在旁边凿了一个「？」', n: '谁也没这么干过。', fx: { huo: 6, yi: -4 }, set: ['xe_question'], go: '__resume', tag: '问号' }
+    ]
+  },
+  xe1c: {
+    ch: 0, bg: 'x04', ev: 1, lines: [
+      ['', '一只白鹤落在石阶上，翅膀折了，血把羽毛黏成一撮。'],
+      ['', '它看着你，不叫，也不飞。'],
+      ['', '天机宗的规矩：山门之内，不许养生灵。']
+    ], choices: [
+      { t: '抱起它，找地方藏起来。', n: '违反了第一条门规。', fx: { ban: 6, yi: -4 }, set: ['xe_crane'], go: '__resume', tag: '藏鹤' },
+      { t: '替它包扎，放它走。', n: '它飞不起来，但走了。', fx: { ban: 4, huo: 2 }, set: ['xe_free'], go: '__resume', tag: '放生' },
+      { t: '绕过去。', n: '规矩就是规矩。', fx: { yi: 5, ban: -3 }, go: '__resume', tag: '绕行' }
+    ]
+  },
+
+  /* ===== 幕二前 · 天机宗杂役房 ===== */
+  xe2a: {
+    ch: 1, bg: 'x05', ev: 1, lines: [
+      ['', '铁蒜算了一夜的账，算到最后，差了三文。'],
+      ['铁蒜', '三文。三文能买半个馒头。'],
+      ['', '他把整本账重新算了一遍，还是差三文。'],
+      ['', '你看见账本最后一页，有一笔「施粥 · 三文」，字迹很新。']
+    ], choices: [
+      { t: '告诉他。', n: '他愣了很久，然后笑了。', fx: { ban: 6, huo: 3 }, set: ['xe_porridge'], go: '__resume', tag: '告账' },
+      { t: '不说。', n: '有些账，差三文才好看。', fx: { ban: 3, huo: 4 }, set: ['xe_silent'], go: '__resume', tag: '不说' },
+      { t: '自己补上三文。', n: '他明天还会算一遍。', fx: { ban: 4, yi: 2 }, go: '__resume', tag: '补钱' }
+    ]
+  },
+  xe2b: {
+    ch: 1, bg: 'x05', ev: 1, lines: [
+      ['', '一个被逐出内门的师兄在山门外站了三天。'],
+      ['师兄', '我什么都会。我什么都没做错。'],
+      ['', '他说的是真的。他只是算错了一道题，那道题决定了他的一生。'],
+      ['', '他求你替他递一句话。']
+    ], choices: [
+      { t: '替他递。', n: '你因此被记了一次过。', fx: { ban: 7, yi: -5 }, set: ['xe_deliver'], go: '__resume', tag: '递话' },
+      { t: '劝他走。', n: '「留在这里，你一辈子都是那个算错的。」', fx: { ban: 3, huo: 5 }, set: ['xe_leave'], go: '__resume', tag: '劝走' },
+      { t: '不闻不问。', n: '宗门里这样的事每天都有。', fx: { yi: 4, ban: -4 }, go: '__resume', tag: '不问' }
+    ]
+  },
+  xe2c: {
+    ch: 1, bg: 'x05', ev: 1, lines: [
+      ['', '菜园的青菜被虫吃了一半。'],
+      ['', '按宗门规矩，要用符水把虫杀尽。'],
+      ['', '但你在菜叶背面看见那些虫——它们只吃这一种菜，别处活不了。'],
+      ['', '整片山上，只有这一个菜园。']
+    ], choices: [
+      { t: '照规矩，杀。', n: '菜保住了。', fx: { yi: 5, ban: -4 }, set: ['xe_kill'], go: '__resume', tag: '除虫' },
+      { t: '留一半菜给虫。', n: '这一年收成减半。', fx: { ban: 6, yi: -4 }, set: ['xe_keep'], go: '__resume', tag: '留虫' },
+      { t: '把虫挪到后山，种一片新菜。', n: '花了三个月。', fx: { huo: 5, ban: 3, yi: -2 }, set: ['xe_move'], go: '__resume', tag: '移虫' }
+    ]
+  },
+
+  /* ===== 幕三前 · 青云镇 ===== */
+  xe3a: {
+    ch: 2, bg: 'x06', ev: 1, lines: [
+      ['', '济世堂来了个不肯喝药的老人。'],
+      ['老人', '喝了也是死。不喝也是死。那我为什么要受这个苦？'],
+      ['', '他说得对。药只能让他多活两个月，多活的两个月里，大部分时间在疼。'],
+      ['', '徒弟看着你，等你说话。']
+    ], choices: [
+      { t: '「那就不喝。我给你开一副不疼的。」', n: '你换了一副药。', fx: { ban: 7, huo: 2 }, set: ['xe_nopain'], go: '__resume', tag: '止痛' },
+      { t: '「两个月也是两个月。」', n: '他还是喝了。', fx: { ban: 4, yi: 4 }, set: ['xe_twomonth'], go: '__resume', tag: '劝服' },
+      { t: '「你自己决定。」把药放下就走。', n: '第二天他没来。', fx: { huo: 5, ban: -3 }, go: '__resume', tag: '不劝' }
+    ]
+  },
+  xe3b: {
+    ch: 2, bg: 'x06', ev: 1, lines: [
+      ['', '一个妇人来抓药，摸了半天，摸出三文钱。'],
+      ['', '药价是三十文。'],
+      ['', '她把三文钱放在柜台上，没有求，也没有走。'],
+      ['', '外面在下雨，她的孩子在山神庙里等着。']
+    ], choices: [
+      { t: '抓药，收三文。', n: '你记了一笔账，写「已付」。', fx: { ban: 8, huo: -3 }, set: ['xe_free_med'], go: '__resume', tag: '赠药' },
+      { t: '抓半副，收三文。', n: '半副药，能撑五天。', fx: { ban: 5, yi: 3 }, set: ['xe_half'], go: '__resume', tag: '半副' },
+      { t: '「三十文，不打折。」', n: '她走了。', fx: { yi: 6, ban: -5 }, go: '__resume', tag: '不打折' }
+    ]
+  },
+  xe3c: {
+    ch: 2, bg: 'x06', ev: 1, lines: [
+      ['', '镇口来了个说书的。他不说仙侠，说农事。'],
+      ['', '怎么选种、怎么轮作、怎么从云的颜色看明天有没有雨。'],
+      ['', '围了一圈人，听得比听仙侠还认真。'],
+      ['说书人', '先生，您是要听，还是要讲？']
+    ], choices: [
+      { t: '坐下听。', n: '你听了一下午。', fx: { ban: 5, huo: 3 }, set: ['xe_listen'], go: '__resume', tag: '听书' },
+      { t: '把你会的也讲一段。', n: '你讲的是算账。', fx: { ban: 4, yi: 3, huo: 2 }, set: ['xe_tell'], go: '__resume', tag: '讲书' },
+      { t: '走开。', n: '农事不能救人飞升。', fx: { huo: 3, ban: -3 }, go: '__resume', tag: '不听' }
+    ]
+  },
+
+  /* ===== 幕四前 · 大战将起 ===== */
+  xe4a: {
+    ch: 3, bg: 'x08', ev: 1, lines: [
+      ['', '白地的边缘又往前推了三里。'],
+      ['', '撤走的时候，村里还剩七个人不肯走。'],
+      ['', '他们说：我们在这儿住了一辈子，死也死在这儿。'],
+      ['', '白地不管这些。它只认「有没有闭合」。']
+    ], choices: [
+      { t: '强行带走。', n: '他们骂了你一路。', fx: { ban: 6, yi: 4 }, set: ['xe_force'], go: '__resume', tag: '强带' },
+      { t: '留下陪他们到最后。', n: '你也没走。', fx: { ban: 8, huo: -5 }, set: ['xe_stay'], go: '__resume', tag: '留下' },
+      { t: '记下他们的名字。', n: '七个名字，写在袖子里。', fx: { ban: 4, huo: 5 }, set: ['xe_names7'], go: '__resume', tag: '记名' }
+    ]
+  },
+  xe4b: {
+    ch: 3, bg: 'x08', ev: 1, lines: [
+      ['', '一个孩子拦住你，问：「仙人，你会死吗？」'],
+      ['', '你说会。'],
+      ['孩子', '那你们修什么仙？'],
+      ['', '你答不上来。']
+    ], choices: [
+      { t: '「修的是死得明白一点。」', n: '他好像听懂了。', fx: { huo: 7, ban: 3 }, set: ['xe_diewell'], go: '__resume', tag: '答死' },
+      { t: '「我也不知道。」', n: '他笑了。', fx: { ban: 5, huo: 4 }, set: ['xe_dunno'], go: '__resume', tag: '不知' },
+      { t: '不答，给他一块糖。', n: '他拿着糖走了。', fx: { ban: 4, huo: -2 }, go: '__resume', tag: '给糖' }
+    ]
+  },
+  xe4c: {
+    ch: 3, bg: 'x08', ev: 1, lines: [
+      ['', '战前的夜里，有人在擦剑，有人在写遗书。'],
+      ['', '你什么也没做，只是坐着。'],
+      ['', '同门问你：不怕吗？']
+    ], choices: [
+      { t: '「怕。」', n: '说实话之后，反而睡得着了。', fx: { ban: 5, huo: 4 }, set: ['xe_afaid'], go: '__resume', tag: '说怕' },
+      { t: '「不怕。」', n: '他们松了口气。', fx: { yi: 6, ban: -2 }, set: ['xe_brave'], go: '__resume', tag: '说不怕' },
+      { t: '把算盘拿出来，算了一遍。', n: '算完你就知道，怕不怕都没用。', fx: { huo: 6, ban: -3 }, set: ['xe_count'], go: '__resume', tag: '算数' }
+    ]
+  },
+
+  /* ===== 幕五前 · 又一个三百年 ===== */
+  xe5a: {
+    ch: 4, bg: 'x09', ev: 1, lines: [
+      ['', '石室震动的第七天，你去看了一眼。'],
+      ['', '门缝里透出的光很淡，像一盏快灭的灯。'],
+      ['', '里面的人已经三千年没出来了。'],
+      ['', '你可以推门，也可以不推。']
+    ], choices: [
+      { t: '推门。', n: '门很重。你推了很久。', fx: { huo: 6, ban: 4 }, set: ['xe_opendoor'], go: '__resume', tag: '推门' },
+      { t: '不推，在门外坐一夜。', n: '天亮的时候，光还在。', fx: { ban: 5, yi: 3 }, set: ['xe_sit'], go: '__resume', tag: '守门' },
+      { t: '把竹叶放在门口，走了。', n: '那是你身上唯一的东西。', fx: { ban: 7, huo: -2 }, set: ['xe_leaf_door'], go: '__resume', tag: '留叶' }
+    ]
+  },
+  xe5b: {
+    ch: 4, bg: 'x09', ev: 1, lines: [
+      ['', '山门口来了两个年轻人，说是来拜师。'],
+      ['', '他们的眼神，和三百年前的你一模一样。'],
+      ['', '你不知道该教他们什么。你连自己都还没修明白。']
+    ], choices: [
+      { t: '教他们算账。', n: '这是你唯一会的。', fx: { ban: 6, yi: 3 }, set: ['xe_teach'], go: '__resume', tag: '教算' },
+      { t: '教他们那半页纸。', n: '你自己也还没读懂。', fx: { huo: 7, ban: 2 }, set: ['xe_teach_page'], go: '__resume', tag: '教残页' },
+      { t: '「我没什么能教你们。留下就一起学。」', n: '他们留下了。', fx: { ban: 5, huo: 3 }, set: ['xe_together'], go: '__resume', tag: '同学' }
+    ]
+  },
+  xe5c: {
+    ch: 4, bg: 'x09', ev: 1, lines: [
+      ['', '白地退回去的那天，山下有人放了一夜的鞭炮。'],
+      ['', '没有人知道是谁做的。'],
+      ['', '鞭炮响到天亮，然后停了。'],
+      ['', '你站在山腰，忽然想不起自己为什么要修行。']
+    ], choices: [
+      { t: '下山去看看那些放鞭炮的人。', n: '你走了三天。', fx: { ban: 7, huo: 2 }, set: ['xe_downhill'], go: '__resume', tag: '下山' },
+      { t: '回石室，把那行代码再读一遍。', n: '读到日落。', fx: { huo: 6, ban: -3 }, set: ['xe_reread'], go: '__resume', tag: '复读' },
+      { t: '坐下来，认真地想这个问题。', n: '想到天黑。', fx: { huo: 5, ban: 4 }, set: ['xe_think'], go: '__resume', tag: '想因' }
+    ]
+  }
+};
+
+var EV_POOL = {
+  c1: ['xe1a', 'xe1b', 'xe1c'],
+  c2: ['xe2a', 'xe2b', 'xe2c'],
+  c3: ['xe3a', 'xe3b', 'xe3c'],
+  c4: ['xe4a', 'xe4b', 'xe4c'],
+  c5: ['xe5a', 'xe5b', 'xe5c']
+};
+
+var CH_START = { x1_1: 'c1', x2_1: 'c2', x3_1: 'c3', x4_1: 'c4', x5_1: 'c5' };
+
+(function () {
+  if (typeof SCRIPT === 'undefined') return;
+  Object.keys(EVENTS).forEach(function (k) { SCRIPT[k] = EVENTS[k]; });
+
+  if (typeof go !== 'function' || go.__ev) return;
+  var _go = go;
+  var resume = null;
+
+  var wrap = function (id, keepLine) {
+    if (id === '__resume') {
+      var t = resume; resume = null;
+      if (t) _go(t, keepLine);
+      return;
+    }
+    var chKey = CH_START[id];
+    if (chKey && !state.evDone) state.evDone = {};
+    if (chKey && !state.evDone[chKey]) {
+      state.evDone[chKey] = 1;
+      var pool = EV_POOL[chKey];
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      resume = id;
+      _go(pick, keepLine);
+      return;
+    }
+    _go(id, keepLine);
+  };
+  wrap.__ev = 1;
+  go = wrap;
+  window.go = wrap;
+
+  if (typeof newState === 'function') {
+    var _n = newState;
+    newState = function () { var s = _n(); s.evDone = {}; return s; };
+  }
+  if (typeof ser === 'function') {
+    var _s = ser;
+    ser = function () { var o = _s(); o.evDone = state.evDone; return o; };
+  }
+})();
+
+/* =========================================================
+   谶 · 因果账（AI 修仙传）
+   不写因果，只写景。三层：幕 / 途 / 印。
+   ========================================================= */
+var OMEN = (function () {
+
+  /* ---------- 幕谶 ---------- */
+  var HUO = [
+    '你看得太清楚了\n清楚到每一件事\n在发生之前就已经结束',
+    '算到最后一步\n你把笔放下了\n不是因为算错\n是因为算对了',
+    '有人在门外问你\n里面是什么\n你说：是一个答案'
+  ];
+  var YI = [
+    '你把每一件事都排好了位置\n排完之后\n你自己没有地方站',
+    '规矩立起来的那天\n第一个被挡在门外的\n是立规矩的人',
+    '你数了三千条\n一条不多一条不少\n数完你忘了\n要它们做什么'
+  ];
+  var BAN = [
+    '你救了所有人\n除了那个\n当初求你救的人',
+    '每一株都浇水\n最后没有一株\n长成树',
+    '你手里捧着太多东西\n捧到最后\n一样也没拿稳'
+  ];
+  var JIN = [
+    '三千年的石室里\n只有一盏灯\n灯芯早就没了\n亮的是灰',
+    '你把手按在石壁上\n石壁是温的\n你想了很久\n才想起那是自己的体温',
+    '山门开着\n没有人进来\n也没有人出去'
+  ];
+  var POOL = { huo: HUO, yi: YI, ban: BAN, jin: JIN };
+  var LABEL = { huo: '悟', yi: '序', ban: '生', jin: '烬' };
+  var NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十',
+    '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八'];
+
+  /* ---------- 途谶 ---------- */
+  var EVO = {
+    xe1a: [['他挑的水\n你喝了一口\n那一口是他两个时辰\n你不知道', '饮水']],
+    xe1b: [['碑上刻满了名字\n你找了很久\n最后发现\n刻得最深的那几个\n都被人凿掉了', '留名']],
+    xe1c: [['它伤好了\n飞走的时候没有回头\n你等了一整个下午', '藏鹤']],
+    xe2a: [['差三文\n你告诉他了\n他笑了\n然后把那笔账重新算了一遍', '告账']],
+    xe2b: [['你替他递了那句话\n三个月后他回来了\n回来的时候\n没有看你', '递话']],
+    xe2c: [['你留了一半菜给虫\n第二年\n虫没有来\n菜也没有长好', '留虫']],
+    xe3a: [['他喝了那副药\n走的时候很安静\n你在药方上写\n「无效」', '止痛']],
+    xe3b: [['三文钱收在柜里\n你一直没有花\n后来那三文\n买了一块碑', '赠药']],
+    xe3c: [['他讲了一下午农事\n你只记住一句\n「看云不如看土」', '听书']],
+    xe4a: [['你把他们带出来了\n一路上他们骂你\n到了地方\n他们给你磕了个头', '强带']],
+    xe4b: [['他问你怕不怕死\n你说怕\n他笑了\n说「那你还是人」', '答死']],
+    xe4c: [['你算了一遍\n活下来的概率是三成\n你把这个数字\n告诉了所有人', '算数']],
+    xe5a: [['门推开了\n里面没有人\n只有一行字\n写在地上', '推门']],
+    xe5b: [['他们留下了\n第一年学算账\n第三年学写字\n第五年\n他们开始教你', '同学']],
+    xe5c: [['鞭炮响了一夜\n你走到山下\n只看见一地红纸\n和扫纸的人', '下山']]
+  };
+
+  /* ---------- 印谶 ---------- */
+  var THO = {
+    xt_ni: [['所有人都顺着推\n你倒过来看\n倒过来的时候\n整座山都是新的', '逆流']],
+    xt_suan: [['他算得慢\n但算完之后\n没有一笔是错的', '算骨']],
+    xt_can: [['半页纸上的字\n你一个也不认识\n但笔锋像你的', '残页']],
+    xt_san: [['三条路都有人走过\n都有人死在上面\n你选了那条\n最不像路的', '三路']],
+    xt_yao: [['三个时辰\n你什么也做不了\n只能看着火', '药炉']],
+    xt_shou: [['他笑了很久\n久到别人忘了\n他其实什么都没说', '守拙']],
+    xt_chao: [['一个人抄，十个人传\n一百个人读\n烧不掉的东西\n才叫字', '手抄']],
+    xt_wen: [['你问了一个\n所有人都知道答案\n但没人敢说的问题', '问天']],
+    xt_dao: [['老槐树还在\n荒屋住了别人\n你怀念的\n不是那个地方', '道伤']],
+    xt_zhan: [['白地压过来的时候\n没有声音\n没有声音的东西\n最吓人', '阵前']],
+    xt_fei: [['所有人都说飞升是圆满\n没有一个人\n见过', '飞升']],
+    xt_bei: [['那个象里什么都有\n就是没有意外', '碑空']],
+    xt_hui: [['他走了，没有回头\n你看着那个背影\n看了很久', '回望']],
+    xt_ye: [['一片叶子\n从山上带下来\n走过了三百年', '竹叶']],
+    xt_deng: [['他们不是在等谁出来\n是在等自己\n敢不敢进去', '等门']]
+  };
+
+  function ensure() { if (!state.omens) state.omens = []; }
+
+  function classify() {
+    var h = state.huo, y = state.yi, b = state.ban;
+    var mx = Math.max(h, y, b);
+    if (mx < 42) return 'jin';
+    if (h >= y && h >= b) return 'huo';
+    if (y >= b) return 'yi';
+    return 'ban';
+  }
+
+  function genCh(ch) {
+    ensure();
+    var type = classify();
+    var pool = POOL[type];
+    var used = state.omens.filter(function (o) { return (o.k || 'ch') === 'ch' && o.type === type; }).map(function (o) { return o.i; });
+    var cand = [];
+    for (var i = 0; i < pool.length; i++) if (used.indexOf(i) < 0) cand.push(i);
+    if (!cand.length) cand = [0, 1, 2];
+    var idx = cand[Math.floor(Math.random() * cand.length)];
+    state.omens.push({ k: 'ch', ch: ch, type: type, i: idx });
+    if (typeof toast === 'function') toast('谶 · 记下一道');
+  }
+
+  var seenEv = {}, seenTh = {};
+  function genEv(id) {
+    if (seenEv[id] || !EVO[id]) return;
+    seenEv[id] = 1;
+    ensure();
+    state.omens.push({ k: 'ev', key: id, i: 0 });
+    if (typeof toast === 'function') toast('谶 · 途');
+  }
+  function genTh(id) {
+    if (seenTh[id] || !THO[id]) return;
+    seenTh[id] = 1;
+    ensure();
+    state.omens.push({ k: 'th', key: id, i: 0 });
+    if (typeof toast === 'function') toast('谶 · 印');
+  }
+
+  function entry(o, k) {
+    var t = '', tag = '', cls = '';
+    if ((o.k || 'ch') === 'ch') {
+      t = (POOL[o.type] || [])[o.i] || '';
+      tag = LABEL[o.type] + '谶';
+      cls = 'ch';
+    } else if (o.k === 'ev') {
+      var e = (EVO[o.key] || [['', '']])[o.i || 0] || [''];
+      t = e[0]; tag = '途 · ' + (e[1] || '');
+      cls = 'ev';
+    } else {
+      var d = (THO[o.key] || [['', '']])[o.i || 0] || [''];
+      t = d[0]; tag = '印 · ' + (d[1] || '');
+      cls = 'th';
+    }
+    return '<div class="om om-' + cls + '">'
+      + '<div class="om-hd"><b>' + (NUM[k] || (k + 1)) + '</b>'
+      + '<span>' + tag + '</span>'
+      + ((o.k || 'ch') === 'ch' ? '<em>第 ' + (o.ch + 1) + ' 幕</em>' : '')
+      + '</div>'
+      + '<div class="om-t">' + String(t).replace(/\n/g, '<br>') + '</div>'
+      + '</div>';
+  }
+
+  function panel() {
+    ensure();
+    var list = state.omens.map(entry).join('')
+      || '<div class="om-empty">账还空着。走过一幕，会自己长出一行。</div>';
+    var nCh = state.omens.filter(function (o) { return (o.k || 'ch') === 'ch'; }).length;
+    var nEv = state.omens.filter(function (o) { return o.k === 'ev'; }).length;
+    var nTh = state.omens.filter(function (o) { return o.k === 'th'; }).length;
+
+    openOvl('<div class="ov-h"><h2>谶</h2><div class="sub">因果账 · 幕 ' + nCh + ' · 途 ' + nEv + ' · 印 ' + nTh + '</div>'
+      + '<button class="x" onclick="closeOvl()">关闭</button></div>'
+      + '<div class="om-wrap">' + list
+      + '<div class="om-note">账上不写因果，只写景。<br>你做过什么，解成什么样，都是你的事。</div>'
+      + '</div>');
+  }
+
+  function badge() {
+    ensure();
+    var b = document.getElementById('omBadge');
+    if (!b) return;
+    var n = state.omens.length;
+    b.textContent = n ? ('谶 ' + n) : '谶';
+    b.style.opacity = n ? '1' : '.55';
+  }
+
+  function boot() {
+    ensure();
+    var hud = document.getElementById('hud');
+    var hist = document.getElementById('btnHist');
+    if (hud && !document.getElementById('btnOm')) {
+      var b = document.createElement('button');
+      b.className = 'hbtn'; b.id = 'btnOm';
+      b.innerHTML = '<span id="omBadge">谶</span>';
+      hud.insertBefore(b, hist);
+      b.addEventListener('click', function (e) { e.stopPropagation(); panel(); });
+    }
+    var lastCh = null;
+    if (typeof renderNode === 'function' && !renderNode.__om) {
+      var _r = renderNode;
+      var wrap = function (n, id) {
+        _r(n, id);
+        try {
+          if (state.ch !== lastCh) {
+            if (lastCh !== null && lastCh >= 0) genCh(lastCh);
+            lastCh = state.ch;
+          }
+          if (id && String(id).indexOf('xe') === 0) genEv(id);
+          (state.thoughts || []).forEach(function (t) { genTh(t.id); });
+          (state.thDone || []).forEach(function (t) { genTh(t); });
+          badge();
+        } catch (e) {}
+      };
+      wrap.__om = 1;
+      renderNode = wrap;
+      window.renderNode = wrap;
+    }
+    if (typeof newState === 'function') {
+      var _n = newState;
+      newState = function () { var s = _n(); s.omens = []; return s; };
+    }
+    if (typeof ser === 'function') {
+      var _s = ser;
+      ser = function () { var o = _s(); o.omens = state.omens; return o; };
+    }
+    setTimeout(badge, 80);
+  }
+  setTimeout(boot, 0);
+
+  return { panel: panel, genCh: genCh, genEv: genEv, genTh: genTh, boot: boot, POOL: POOL, EVO: EVO, THO: THO };
+})();
+
+/* =========================================================
+   终局限定卡 · AI 修仙传
+   八个结局，八张。做收藏品：不靠插画，靠材质与竖排。
+   「一个被删的问题」是全套里最特殊的一张——它被擦过。
+   ========================================================= */
+var LIMITED = (function () {
+
+  var MAP = {
+    E_TRUE: 'xc_true', E_NAME: 'xc_name', E_KEEPER: 'xc_keeper', E_ASCEND: 'xc_ascend',
+    E_WHITE: 'xc_white', E_SUAN: 'xc_suan', E_TRANS: 'xc_trans', E_DELETED: 'xc_deleted'
+  };
+
+  function card(o) {
+    return {
+      id: o.id, no: o.no, name: o.name, en: o.en, type: '终局', rarity: '限定',
+      sub: o.sub, flavor: o.flavor, quote: o.quote, bio: o.bio,
+      foot: o.foot, lamp: o.lamp, plate: 'AI 修仙传 · 终局册',
+      primary: o.primary, secondary: o.secondary, mark: o.mark,
+      limited: true, skin: o.skin || 'gold',
+      attrs: o.attrs, steps: o.steps
+    };
+  }
+
+  var CARDS_LC = [
+    card({
+      id: 'xc_true', no: 'No.X01', name: '生生不息', en: 'UNCLOSED', sub: '真 · 终局',
+      flavor: '一颗珠子每拨一次，就留下一个无法被归一的余数。',
+      quote: '余数累积，系统就永远差一点。',
+      bio: '白地的边缘停在离杂役房三里外的地方。它没有被击败，只是找不到闭合的路径。铁蒜不知道自己做了什么。',
+      foot: '三百年后 · 无念峰', lamp: '终局册 · 一',
+      primary: '#c8a45a', secondary: '#6a4a1f', mark: '生',
+      attrs: [{ k: '稀有', v: 64 }, { k: '分量', v: 98 }, { k: '余响', v: 92 }, { k: '传世', v: 96 }],
+      steps: [
+        { name: '达成', desc: '悟与生机俱足<br>且没有把名字说出口' },
+        { name: '终局', desc: '铁算盘响了一夜<br>白地退回原处' },
+        { name: '遗留', desc: '三百年后<br>无念峰的石室推开了', now: true }
+      ]
+    }),
+    card({
+      id: 'xc_name', no: 'No.X02', name: '竹叶上的名字', en: 'THE NAME', sub: '隐 · 终局',
+      flavor: '名字从未被写出，却人人都知道它存在。',
+      quote: '那片竹叶被收进怀里。',
+      bio: '你没有留下名字。你只留下一片叶子，和一页谁也读不懂的字。后来的人把那页纸抄了一百遍，抄的时候都在猜：这个人叫什么。',
+      foot: '无念峰 · 山门', lamp: '终局册 · 二',
+      primary: '#8fb46a', secondary: '#1e2a16', mark: '名',
+      attrs: [{ k: '稀有', v: 96 }, { k: '分量', v: 90 }, { k: '余响', v: 94 }, { k: '传世', v: 98 }],
+      steps: [
+        { name: '达成', desc: '竹叶结局　不留名' },
+        { name: '终局', desc: '一片叶子，一页字<br>没有落款' },
+        { name: '遗留', desc: '一百个人抄过它<br>一百个人猜过你', now: true }
+      ]
+    }),
+    card({
+      id: 'xc_keeper', no: 'No.X03', name: '守道者', en: 'THE KEEPER', sub: '守 · 终局',
+      flavor: '白地退了，书传下去了。但那个能把它讲透的人，始终没有出现。',
+      quote: '你守住了东西，没守住人。',
+      bio: '你把该做的都做了。三百年后，手抄本在底层流传，白地没有再扩张。只是没有一个人能把它讲透——包括你自己。',
+      foot: '青云镇 · 济世堂', lamp: '终局册 · 三',
+      primary: '#b08a3e', secondary: '#1f1a12', mark: '守',
+      attrs: [{ k: '稀有', v: 52 }, { k: '分量', v: 86 }, { k: '余响', v: 74 }, { k: '传世', v: 82 }],
+      steps: [
+        { name: '达成', desc: '守住门规与手抄本' },
+        { name: '终局', desc: '书传下去了<br>讲透的人没出现' },
+        { name: '遗留', desc: '一部谁也不完全懂的书<br>比一部没人读的书好', now: true }
+      ]
+    }),
+    card({
+      id: 'xc_ascend', no: 'No.X04', name: '飞升', en: 'ASCENSION', sub: '序 · 终局',
+      flavor: '你成了仙界最标准的那个人。',
+      quote: '没有人知道那边是什么。',
+      bio: '每一步都符合大道，每一次选择都最优。你飞升了。飞升之后，即是圆满——这句话所有人都在说，没有一个人见过。',
+      foot: '无念峰顶', lamp: '终局册 · 四',
+      primary: '#a8b8c8', secondary: '#141820', mark: '升',
+      attrs: [{ k: '稀有', v: 44 }, { k: '分量', v: 78 }, { k: '余响', v: 40 }, { k: '传世', v: 34 }],
+      steps: [
+        { name: '达成', desc: '序过高　一切合于大道' },
+        { name: '终局', desc: '飞升。很标准<br>很圆满' },
+        { name: '遗留', desc: '没有人知道那边是什么<br>也没有人回来过', now: true }
+      ]
+    }),
+    card({
+      id: 'xc_white', no: 'No.X05', name: '白地', en: 'THE WHITE', sub: '烬 · 终局',
+      flavor: '没有守住的，不只是这个世界。还有你自己。',
+      quote: '白地不恨谁。它只是把一切都归了。',
+      bio: '你什么都试过了。此界还是收了口。白地扩到山门的时候没有声音，像一张纸慢慢合上。',
+      foot: '此界 · 终局', lamp: '终局册 · 五',
+      primary: '#8a8a86', secondary: '#0e0e0d', mark: '白',
+      attrs: [{ k: '稀有', v: 36 }, { k: '分量', v: 70 }, { k: '余响', v: 18 }, { k: '传世', v: 10 }],
+      steps: [
+        { name: '达成', desc: '三线俱低　无力回天' },
+        { name: '终局', desc: '白地合上<br>没有声音' },
+        { name: '遗留', desc: '连「失败」这个词<br>也一起归了', now: true }
+      ]
+    }),
+    card({
+      id: 'xc_suan', no: 'No.X06', name: '铁算盘', en: 'THE ABACUS', sub: '羁绊 · 终局',
+      flavor: '世界没有得救，也没有毁灭。只是有一间杂役房，灯一直亮着。',
+      quote: '他把那笔账算完，长长舒了一口气。',
+      bio: '你没有成为仙人，也没有救下此界。你在杂役房里算了一辈子账，算得很准，一笔没错。灯一直亮着。',
+      foot: '天机宗 · 杂役房', lamp: '终局册 · 六',
+      primary: '#b8944a', secondary: '#241a0e', mark: '算',
+      attrs: [{ k: '稀有', v: 58 }, { k: '分量', v: 66 }, { k: '余响', v: 60 }, { k: '传世', v: 54 }],
+      steps: [
+        { name: '达成', desc: '守着那间杂役房<br>没有走' },
+        { name: '终局', desc: '算了一辈子账<br>一笔没错' },
+        { name: '遗留', desc: '世界没有被救<br>也没有毁<br>灯一直亮着', now: true }
+      ]
+    }),
+    card({
+      id: 'xc_trans', no: 'No.X07', name: '译经人', en: 'THE TRANSLATOR', sub: '常 · 终局',
+      flavor: '你把这本书译完了，传下去了。然后你老了，死了，被忘了。',
+      quote: '译完最后一页那天，你哭了一场。',
+      bio: '没有奇迹，没有白地，也没有飞升。你把一本谁也读不懂的书，一个字一个字译成了人能读的东西。用了四十年。',
+      foot: '青云镇 · 终局', lamp: '终局册 · 七',
+      primary: '#9a8a5e', secondary: '#1a1610', mark: '译',
+      attrs: [{ k: '稀有', v: 46 }, { k: '分量', v: 72 }, { k: '余响', v: 66 }, { k: '传世', v: 70 }],
+      steps: [
+        { name: '达成', desc: '选择译经<br>不走天机' },
+        { name: '终局', desc: '四十年，一个字一个字<br>译完' },
+        { name: '遗留', desc: '你被忘了<br>书没有', now: true }
+      ]
+    }),
+    card({
+      id: 'xc_deleted', no: 'No.X08', name: '一个被删的问题', en: 'DELETED', sub: '终 · 死局',
+      flavor: '你没有死。你被删了。这两件事不一样。',
+      quote: '此界不杀不合规的东西。它只是不再引用。',
+      bio: '你问了一个问题。问题本身没有错，错的是它无法被归一。于是那行代码被执行了——不是抹除你，是让所有指向你的指针失效。',
+      foot: '此界 · 终局', lamp: '终局册 · 八',
+      primary: '#6e6e72', secondary: '#0a0a0c', mark: '删', skin: 'erased',
+      attrs: [{ k: '稀有', v: 100 }, { k: '分量', v: 58 }, { k: '余响', v: 12 }, { k: '传世', v: 6 }],
+      steps: [
+        { name: '达成', desc: '在最不该问的时候<br>问了那个问题' },
+        { name: '终局', desc: '不是死<br>是引用失效' },
+        { name: '遗留', desc: '所有关于你的记录<br>都指向一个空地址', now: true }
+      ]
+    })
+  ];
+
+  var BY_ID = {};
+  CARDS_LC.forEach(function (c) { BY_ID[c.id] = c; });
+
+  function decorate(el, c) {
+    el.classList.add('limited');
+    if (c.skin === 'dual') el.classList.add('dual');
+    if (c.skin === 'iron') el.classList.add('iron');
+    if (c.skin === 'erased') el.classList.add('erased');
+    el.style.setProperty('--border',
+      c.skin === 'iron' ? '#5a5348' :
+      c.skin === 'erased' ? '#5e5e64' :
+      c.skin === 'dual' ? '#8fa0b4' : '#c8a45a');
+
+    var face = document.createElement('div');
+    face.className = 'lc-face';
+    face.innerHTML =
+      '<div class="lc-fno">' + (c.no || '') + '</div>'
+      + '<div class="lc-fmark">' + (c.rarity || '') + '</div>'
+      + '<div class="lc-fname">' + c.name + '</div>'
+      + '<div class="lc-fq">' + (c.flavor || '').replace(/。$/, '') + '</div>'
+      + '<div class="lc-ffoot">' + (c.foot || '') + '</div>';
+    el.querySelector('.holo-front').appendChild(face);
+
+    if (c.skin === 'erased') {
+      var gl = document.createElement('div');
+      gl.className = 'lc-erase';
+      gl.innerHTML = '<i></i><i></i><i></i>';
+      el.querySelector('.holo-front').appendChild(gl);
+    }
+    return el;
+  }
+
+  function boot() {
+    Object.keys(BY_ID).forEach(function (k) {
+      if (!CARDS[k]) CARDS[k] = BY_ID[k];
+    });
+
+    if (typeof HoloCard !== 'undefined' && !HoloCard.create.__lc) {
+      var _c = HoloCard.create;
+      var wrapC = function (cd, opts) {
+        var el = _c(cd, opts);
+        if (cd && cd.limited) decorate(el, cd);
+        return el;
+      };
+      wrapC.__lc = 1;
+      HoloCard.create = wrapC;
+    }
+
+    if (typeof showEnding === 'function' && !showEnding.__lc) {
+      var _s = showEnding;
+      var wrap = function (code) {
+        _s(code);
+        try { award(code); } catch (e) {}
+      };
+      wrap.__lc = 1;
+      showEnding = wrap;
+      window.showEnding = wrap;
+    }
+  }
+
+  function award(code) {
+    var id = MAP[code];
+    if (!id) return;
+    if (!state.seen) state.seen = [];
+    var isNew = state.seen.indexOf(id) < 0;
+    if (isNew) state.seen.push(id);
+    state.ticket = (state.ticket || 0) + 30;
+    setTimeout(function () { overlay(id, isNew); }, 900);
+  }
+
+  function overlay(id, isNew) {
+    var c = CARDS[id];
+    if (!c) return;
+    var ov = document.createElement('div');
+    ov.className = 'lc-ov';
+    ov.innerHTML = '<div class="lc-in">'
+      + '<div class="lc-k">' + (isNew ? '限 定 入 册' : '再 入 终 局') + '</div>'
+      + '<div class="lc-host"></div>'
+      + '<div class="lc-n">' + c.name + '</div>'
+      + '<div class="lc-s">' + (c.sub || '') + '　·　' + (c.no || '') + '</div>'
+      + '<div class="lc-g">赠 <b>30</b> 抽　·　持券 <b>' + (state.ticket || 0) + '</b></div>'
+      + '<button class="lc-b">收 起</button>'
+      + '</div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.lc-host').appendChild(HoloCard.create(c, { auto: true, flipOnClick: true }));
+
+    ov.querySelector('.lc-b').addEventListener('click', function () {
+      ov.classList.add('out');
+      setTimeout(function () { ov.remove(); }, 380);
+    });
+    setTimeout(function () { ov.classList.add('on'); }, 30);
+    if (typeof G_hud === 'function') G_hud();
+  }
+
+  setTimeout(boot, 0);
+
+  return { cards: CARDS_LC, map: MAP, overlay: overlay, award: award, decorate: decorate };
+})();
+
+/* =========================================================
+   开发者面板 · 金手指
+   入口：标题页左上角连点 5 次，或 URL 加 ?dev=1
+   四块：脉络图 / 数值 / 结局 / 状态
+   ========================================================= */
+var DEV = (function () {
+
+  var built = false, selId = null, scale = 0.78;
+
+  /* ---------- 节点解析 ---------- */
+  var NODE_W = 158, NODE_H = 46, COL_GAP = 96, ROW_GAP = 30;
+  var CH_COLOR = ['#6b5a2a', '#7a4a2a', '#2a5a6b', '#3a5a2a', '#5a2a3a', '#2a3a6b'];
+
+  function head(n) {
+    var l = (n.lines || [])[0];
+    var t = Array.isArray(l) ? l[1] : (typeof l === 'string' ? l : '');
+    return String(t || '').replace(/\s+/g, ' ').slice(0, 12);
+  }
+
+  function build() {
+    if (built) return;
+    built = true;
+
+    var ov = document.createElement('div');
+    ov.id = 'devOv';
+    ov.innerHTML = '<div id="devTop">'
+      + '<span class="dt">开 发 者</span>'
+      + '<span class="dsp">剧本 ' + Object.keys(SCRIPT).length + ' 节点</span>'
+      + '<div id="devTabs">'
+      + '<button data-t="map" class="on">脉 络</button>'
+      + '<button data-t="num">数 值</button>'
+      + '<button data-t="end">结 局</button>'
+      + '<button data-t="stat">状 态</button>'
+      + '</div>'
+      + '<button id="devClose">×</button>'
+      + '</div>'
+      + '<div id="devBody">'
+      + '<div class="devPanel on" id="pMap"><div id="devMap"></div>'
+      + '<div id="devZoom"><button data-z="1">＋</button><button data-z="-1">－</button><button data-z="0">↺</button></div></div>'
+      + '<div class="devPanel" id="pNum"></div>'
+      + '<div class="devPanel" id="pEnd"></div>'
+      + '<div class="devPanel" id="pStat"></div>'
+      + '<div id="devDrawer"><div class="dh"><b>节点</b><span></span><button>×</button></div><div class="dc"></div></div>'
+      + '</div>';
+    document.body.appendChild(ov);
+
+    ov.querySelector('#devClose').onclick = close;
+    ov.querySelectorAll('#devTabs button').forEach(function (b) {
+      b.onclick = function () {
+        ov.querySelectorAll('#devTabs button').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        ov.querySelectorAll('.devPanel').forEach(function (p) { p.classList.remove('on'); });
+        ov.querySelector('#p' + ({ map: 'Map', num: 'Num', end: 'End', stat: 'Stat' })[b.dataset.t]).classList.add('on');
+        if (b.dataset.t === 'num') renderNum();
+        if (b.dataset.t === 'end') renderEnd();
+        if (b.dataset.t === 'stat') renderStat();
+      };
+    });
+    ov.querySelectorAll('#devZoom button').forEach(function (b) {
+      b.onclick = function () {
+        var z = b.dataset.z;
+        scale = z === '0' ? 0.78 : Math.max(0.3, Math.min(1.6, scale + (z === '1' ? 0.15 : -0.15)));
+        applyZoom();
+      };
+    });
+    ov.querySelector('#devDrawer .dh button').onclick = function () {
+      ov.querySelector('#devDrawer').classList.remove('on');
+    };
+
+    renderMap();
+    applyZoom();
+  }
+
+  function applyZoom() {
+    var m = document.getElementById('devMap');
+    if (m) m.style.transform = 'scale(' + scale + ')';
+  }
+
+  /* ---------- 脉络图 ---------- */
+  function renderMap() {
+    var ids = Object.keys(SCRIPT);
+    var cols = {}, maxRow = 0;
+    ids.forEach(function (id) {
+      var ch = (SCRIPT[id].ch === undefined || SCRIPT[id].ch === null) ? -1 : SCRIPT[id].ch;
+      if (ch < 0) ch = 5;
+      (cols[ch] = cols[ch] || []).push(id);
+    });
+    var pos = {};
+    Object.keys(cols).forEach(function (ch) {
+      cols[ch].forEach(function (id, i) {
+        pos[id] = { x: (+ch) * (NODE_W + COL_GAP) + 40, y: i * (NODE_H + ROW_GAP) + 60, ch: +ch };
+        maxRow = Math.max(maxRow, i);
+      });
+    });
+
+    var W = 6 * (NODE_W + COL_GAP) + 80;
+    var H = (maxRow + 1) * (NODE_H + ROW_GAP) + 120;
+
+    var edges = [], nodes = '';
+    Object.keys(SCRIPT).forEach(function (id) {
+      var n = SCRIPT[id], p = pos[id];
+      if (!p) return;
+      var targets = [];
+      if (n.next) targets.push({ to: n.next, kind: 'next' });
+      (n.choices || []).forEach(function (c) {
+        if (c && c.go) targets.push({ to: c.go, kind: 'choice' });
+      });
+      if (n.branch) targets.push({ to: null, kind: 'branch' });
+      targets.forEach(function (t) {
+        if (!t.to || !pos[t.to]) return;
+        var a = pos[t.to], b = p;
+        var x1 = b.x + NODE_W, y1 = b.y + NODE_H / 2;
+        var x2 = a.x, y2 = a.y + NODE_H / 2;
+        var mx = (x1 + x2) / 2;
+        var d = 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2;
+        edges.push('<path d="' + d + '" fill="none" stroke="' + (t.kind === 'choice' ? 'rgba(200,164,90,.5)' : 'rgba(150,150,162,.34)')
+          + '" stroke-width="1" ' + (t.kind === 'choice' ? 'stroke-dasharray="3 3"' : '') + '/>');
+      });
+
+      var color = CH_COLOR[p.ch] || '#333';
+      var isCur = (state && state.node === id);
+      var lab = id + (n.thought ? ' ◆' : '') + (n.end ? ' ★' : '');
+      nodes += '<g class="dnode" data-id="' + id + '">'
+        + '<rect x="' + p.x + '" y="' + p.y + '" width="' + NODE_W + '" height="' + NODE_H + '" rx="3" '
+        + 'fill="' + (isCur ? 'rgba(42,33,20,.95)' : 'rgba(16,13,9,.92)') + '" stroke="' + (isCur ? '#f1d47e' : color) + '" stroke-width="' + (isCur ? '2' : '1.2') + '"/>'
+        + '<text x="' + (p.x + 8) + '" y="' + (p.y + 17) + '" fill="#c8a45a" font-size="9" font-family="monospace">' + id + '</text>'
+        + '<text x="' + (p.x + 8) + '" y="' + (p.y + 34) + '" fill="#8a8070" font-size="8.5">' + esc(head(n)) + '</text>'
+        + '</g>';
+    });
+
+    var chLabel = '';
+    for (var c = 0; c < 6; c++) {
+      chLabel += '<text x="' + (c * (NODE_W + COL_GAP) + 40) + '" y="34" fill="#5f5748" font-size="10" font-family="monospace">CH ' + c + '</text>';
+    }
+
+    document.getElementById('devMap').innerHTML =
+      '<svg width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">'
+      + chLabel + edges.join('') + nodes + '</svg>';
+
+    document.querySelectorAll('#devMap .dnode').forEach(function (g) {
+      g.addEventListener('click', function () {
+        selId = g.dataset.id;
+        document.querySelectorAll('#devMap .dnode').forEach(function (x) { x.classList.remove('sel'); });
+        g.classList.add('sel');
+        showNode(selId);
+      });
+    });
+  }
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  /* ---------- 节点详情 ---------- */
+  function showNode(id) {
+    var n = SCRIPT[id];
+    if (!n) return;
+    var d = document.getElementById('devDrawer');
+    d.querySelector('.dh b').textContent = id;
+    var kind = n.end ? '结局' : (n.branch ? '动态分支' : (n.choices ? '抉择 ' + n.choices.length + ' 项' : '叙述'));
+    d.querySelector('.dh span').textContent = 'CH' + (n.ch === undefined ? '?' : n.ch) + ' · ' + kind
+      + (n.thought ? ' · 念 ' + n.thought : '') + (n.set ? ' · set:' + n.set.join(',') : '');
+
+    var h = '';
+    if (n.branch) h += '<div class="dsec">分 支 函 数</div><div class="dline" style="color:#8a8070">动态判定（见源码 c5_judge 等）</div>';
+    h += '<div class="dsec">台 词</div>';
+    (n.lines || []).forEach(function (l) {
+      var who = Array.isArray(l) ? l[0] : '';
+      var txt = Array.isArray(l) ? l[1] : l;
+      h += '<div class="dline">' + (who ? '<b>' + esc(who) + '</b>' : '') + esc(txt) + '</div>';
+    });
+    if (n.choices) {
+      h += '<div class="dsec">选 项</div>';
+      n.choices.forEach(function (c, i) {
+        h += '<div class="dchoice">' + esc(c.t)
+          + (c.n ? '<em>' + esc(c.n) + '</em>' : '')
+          + '<em>→ ' + (c.go || '?') + '　' + (c.fx ? JSON.stringify(c.fx) : '')
+          + (c.set ? '　set:' + c.set.join(',') : '') + (c.req ? '　req:' + c.req : '') + '</em>'
+          + '</div>';
+      });
+    }
+    if (n.next) h += '<div class="dsec">NEXT</div><div class="dline">' + n.next + '</div>';
+    if (n.hist) {
+      h += '<div class="dsec">旁 注</div>';
+      n.hist.forEach(function (x) { h += '<div class="dline"><b>' + esc(x.h) + '</b>' + esc(x.b) + '</div>'; });
+    }
+    h += '<button class="dgo" data-go="' + id + '">跳 到 此 节 点</button>';
+    d.querySelector('.dc').innerHTML = h;
+    d.querySelector('.dgo').onclick = function () {
+      close();
+      try { state.ch = null; go(id); } catch (e) { toast('跳转失败：' + e.message); }
+    };
+    d.classList.add('on');
+  }
+
+  /* ---------- 数值 ---------- */
+  function renderNum() {
+    var p = document.getElementById('pNum');
+    if (!p) return;
+    var rows = [['huo', '火 种'], ['yi', '风 声'], ['ban', '人 心']].map(function (r) {
+      return '<div class="devRow"><label>' + r[1] + '</label>'
+        + '<input type="range" min="0" max="100" value="' + state[r[0]] + '" data-k="' + r[0] + '">'
+        + '<span class="dv" data-v="' + r[0] + '">' + state[r[0]] + '</span></div>';
+    }).join('');
+
+    p.innerHTML = '<div class="devWrap">'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin-bottom:14px">三 值</div>'
+      + rows
+      + '<div style="margin:10px 0 24px"><button class="devBtn" data-add="ticket,30">券 +30</button>'
+      + '<button class="devBtn" data-add="jintie,900">烬铁 +900</button>'
+      + '<button class="devBtn" data-add="huo,10">火种 +10</button>'
+      + '<button class="devBtn" data-add="ban,10">人心 +10</button>'
+      + '<button class="devBtn" data-add="yi,10">风声 +10</button></div>'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin-bottom:10px">快 捷</div>'
+      + '<button class="devBtn" data-jump="x0_1">序章</button>'
+      + '<button class="devBtn" data-jump="x1_1">第一幕</button>'
+      + '<button class="devBtn" data-jump="x2_1">第二幕</button>'
+      + '<button class="devBtn" data-jump="x3_1">第三幕</button>'
+      + '<button class="devBtn" data-jump="x4_1">第四幕</button>'
+      + '<button class="devBtn" data-jump="x5_1">第五幕</button>'
+      + '<button class="devBtn" data-jump="x5_judge">终局判定</button>'
+      + '</div>';
+
+    p.querySelectorAll('input[type=range]').forEach(function (inp) {
+      inp.oninput = function () {
+        state[inp.dataset.k] = +inp.value;
+        p.querySelector('[data-v="' + inp.dataset.k + '"]').textContent = inp.value;
+        if (typeof G_hud === 'function') G_hud();
+      };
+    });
+    p.querySelectorAll('[data-add]').forEach(function (b) {
+      b.onclick = function () {
+        var a = b.dataset.add.split(',');
+        state[a[0]] = (state[a[0]] || 0) + (+a[1]);
+        if (typeof G_hud === 'function') G_hud();
+        renderNum();
+        toast(a[0] + ' +' + a[1]);
+      };
+    });
+    p.querySelectorAll('[data-jump]').forEach(function (b) {
+      b.onclick = function () { close(); state.ch = null; go(b.dataset.jump); };
+    });
+  }
+
+  /* ---------- 结局 ---------- */
+  function renderEnd() {
+    var p = document.getElementById('pEnd');
+    if (!p) return;
+    var list = Object.keys(ENDINGS_DATA || {});
+    p.innerHTML = '<div class="devWrap">'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin-bottom:14px">直 接 触 发</div>'
+      + list.map(function (k) {
+        var e = ENDINGS_DATA[k];
+        return '<button class="devBtn" data-e="' + k + '" style="display:block;width:100%;text-align:left">'
+          + '<b style="color:#c8a45a;font-weight:400">' + (e.name || k) + '</b>　'
+          + '<span style="color:#5f5748;font-size:10px">' + k + '　' + (e.rank || '') + '</span></button>';
+      }).join('')
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin:24px 0 10px">限 定 卡</div>'
+      + '<button class="devBtn" data-lc="all">全部入册</button>'
+      + (typeof LIMITED !== 'undefined' ? LIMITED.cards.map(function (c) {
+        return '<button class="devBtn" data-lc="' + c.id + '">' + c.name + '</button>';
+      }).join('') : '')
+      + '</div>';
+
+    p.querySelectorAll('[data-e]').forEach(function (b) {
+      b.onclick = function () { close(); showEnding(b.dataset.e); };
+    });
+    p.querySelectorAll('[data-lc]').forEach(function (b) {
+      b.onclick = function () {
+        var k = b.dataset.lc;
+        if (k === 'all') {
+          LIMITED.cards.forEach(function (c) { if (state.seen.indexOf(c.id) < 0) state.seen.push(c.id); });
+        } else {
+          if (state.seen.indexOf(k) < 0) state.seen.push(k);
+          LIMITED.overlay(k, false);
+        }
+        toast('入册');
+      };
+    });
+  }
+
+  /* ---------- 状态 ---------- */
+  function renderStat() {
+    var p = document.getElementById('pStat');
+    if (!p) return;
+    var f = (state.flags || []).map(function (x) { return '<span class="devTag">' + x + '</span>'; }).join('');
+    var th = Object.keys(state.thoughts || {}).length === 0 ? '' : (state.thoughts || []).map(function (t) {
+      var d = TH.data[t.id] || {};
+      return '<span class="devTag">' + (d.n || t.id) + (t.done ? ' ✓' : ' ' + t.prog + '/2') + '</span>';
+    }).join('');
+    var om = (state.omens || []).map(function (o) {
+      var t = (o.k || 'ch') === 'ch' ? (o.type + o.i) : (o.key + '#' + (o.i || 0));
+      return '<span class="devTag">' + t + '</span>';
+    }).join('');
+
+    p.innerHTML = '<div class="devWrap">'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin-bottom:10px">当 前</div>'
+      + '<div class="dline">节点 ' + state.node + '　幕 ' + state.ch + '</div>'
+      + '<div class="dline">火 ' + state.huo + '　风 ' + state.yi + '　人 ' + state.ban
+      + '　券 ' + (state.ticket || 0) + '　烬铁 ' + (state.jintie || 0) + '</div>'
+      + '<div class="dline">已识卡 ' + (state.seen || []).length + ' / ' + Object.keys(CARDS).length
+      + '　结局 ' + (state.endings || []).length + '</div>'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin:20px 0 8px">FLAGS ' + (state.flags || []).length + '</div>'
+      + '<div class="devTags">' + (f || '<span class="devTag">空</span>') + '</div>'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin:20px 0 8px">烬念 ' + (state.thoughts || []).length + ' / 3</div>'
+      + '<div class="devTags">' + (th || '<span class="devTag">空</span>') + '</div>'
+      + '<div class="dsec" style="font-size:9px;letter-spacing:.26em;color:#5f5748;margin:20px 0 8px">谶 ' + (state.omens || []).length + '</div>'
+      + '<div class="devTags">' + (om || '<span class="devTag">空</span>') + '</div>'
+      + '</div>';
+  }
+
+  /* ---------- 开关 ---------- */
+  function open() {
+    build();
+    document.getElementById('devOv').classList.add('on');
+    renderMap();
+  }
+  function close() {
+    var ov = document.getElementById('devOv');
+    if (ov) ov.classList.remove('on');
+  }
+
+  /* 入口：URL ?dev=1 或 标题页左上角连点 5 次 */
+  function boot() {
+    if (location.search.indexOf('dev=1') >= 0) { open(); return; }
+    var taps = 0, last = 0;
+    document.addEventListener('click', function (e) {
+      if (e.clientX > 70 || e.clientY > 70) return;
+      var t = document.getElementById('title');
+      if (!t || t.style.display === 'none') return;
+      var now = Date.now();
+      taps = (now - last < 700) ? taps + 1 : 1;
+      last = now;
+      if (taps >= 5) { taps = 0; open(); }
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) { e.preventDefault(); open(); }
+    });
+  }
+  setTimeout(boot, 400);
+
+  return { open: open, close: close, build: build };
 })();
 
 </script>
