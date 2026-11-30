@@ -373,6 +373,98 @@ body{font-family:var(--sans);color:var(--ink);user-select:none;-webkit-user-sele
   #title .menu{margin-top:26px}
   #dlg{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 }
+
+/* ================= 生生 · 扩展层样式 ================= */
+/* 兑换码 */
+.vc{padding:8px 0 0;max-width:560px}
+.vc-t{font-family:var(--serif);font-size:13px;letter-spacing:.22em;color:var(--dim);margin-bottom:14px}
+.vc-in{display:flex;gap:10px}
+.vc-in input{flex:1;min-width:0;background:rgba(10,16,26,.9);border:1px solid var(--line);
+  color:var(--ink);font-family:var(--sans);font-size:15px;letter-spacing:.2em;padding:12px 15px;
+  outline:none;text-transform:uppercase;transition:.2s}
+.vc-in input:focus{border-color:rgba(111,198,255,.7)}
+.vc-in input::placeholder{color:rgba(139,149,168,.5)}
+.vbtn{font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:#06121e;background:var(--cy);
+  border:0;padding:0 24px;cursor:pointer;transition:.2s;white-space:nowrap}
+.vbtn:hover{background:#9ad8ff}
+.vc-msg{margin-top:13px;font-size:12px;letter-spacing:.06em;min-height:18px}
+.vc-msg.good{color:#7fe0a8}
+.vc-msg.bad{color:#ff9c8a}
+.vc-rule{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.vc-rule p{font-size:12px;line-height:2;color:var(--dim);margin:0}
+@media(max-width:560px){.vc-in{flex-direction:column}.vbtn{padding:12px 0}}
+
+/* 心印 */
+.th-wrap{max-width:700px}
+.th-sec{font-size:9.5px;letter-spacing:.3em;color:var(--dim);margin:20px 0 11px;opacity:.7}
+.th-slot{position:relative;border:1px solid var(--line);background:rgba(12,18,30,.7);
+  padding:15px 17px;margin-bottom:11px;border-radius:3px}
+.th-slot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cy);opacity:.5}
+.th-slot.done{border-color:rgba(111,198,255,.4);background:rgba(14,22,36,.8)}
+.th-drop{position:absolute;top:11px;right:11px;font-size:9.5px;letter-spacing:.1em;color:var(--dim);
+  background:none;border:1px solid var(--line);padding:3px 9px;cursor:pointer;transition:.2s;font-family:var(--sans)}
+.th-drop:hover{color:#ff9c8a;border-color:rgba(255,156,138,.5)}
+.th-hd{display:flex;align-items:center;gap:10px}
+.th-hd b{font-family:var(--serif);font-size:17px;color:var(--cy);width:30px;height:30px;
+  border:1px solid rgba(111,198,255,.35);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.th-hd span{font-family:var(--serif);font-size:15px;letter-spacing:.12em;color:var(--ink)}
+.th-hd em{font-style:normal;font-size:9.5px;letter-spacing:.18em;color:var(--dim);margin-left:auto;opacity:.7}
+.th-d{font-size:12.5px;line-height:1.9;color:var(--dim);margin:10px 0 11px;padding-left:41px}
+.th-bar{height:2px;background:rgba(255,255,255,.08);margin-left:41px;overflow:hidden}
+.th-bar i{display:block;height:100%;background:linear-gradient(90deg,rgba(111,198,255,.4),var(--cy));transition:width .5s}
+.th-st{font-size:9.5px;letter-spacing:.16em;color:var(--dim);margin:8px 0 0 41px;opacity:.7}
+.th-done{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.th-done b{font-family:var(--serif);font-size:15px;color:var(--cy);flex:0 0 22px}
+.th-done span{font-family:var(--serif);font-size:13px;color:var(--ink);flex:0 0 auto}
+.th-done i{font-style:normal;font-size:11.5px;line-height:1.7;color:var(--dim)}
+.th-empty{font-family:var(--serif);font-size:13px;color:var(--dim);padding:13px 0;opacity:.65}
+.th-empty.sm{font-size:12px;padding:9px 0}
+.th-note{margin-top:22px;padding-top:15px;border-top:1px solid var(--line);font-size:11.5px;line-height:2;color:var(--dim);opacity:.75}
+
+/* 谶 */
+.om-wrap{max-width:620px}
+.om{border-left:1px solid rgba(111,198,255,.25);padding:0 0 20px 18px;position:relative;margin-bottom:22px}
+.om::before{content:"";position:absolute;left:-3px;top:6px;width:5px;height:5px;border-radius:50%;background:rgba(111,198,255,.6)}
+.om-hd{display:flex;align-items:baseline;gap:9px;margin-bottom:12px}
+.om-hd b{font-family:var(--serif);font-size:12px;color:var(--cy);letter-spacing:.1em}
+.om-hd span{font-size:9.5px;letter-spacing:.26em;color:var(--dim);opacity:.8}
+.om-t{font-family:var(--serif);font-size:14.5px;line-height:2.1;color:#dbe6f5;letter-spacing:.04em}
+.om-empty{font-family:var(--serif);font-size:13px;color:var(--dim);padding:24px 0;opacity:.65}
+.om-note{margin-top:6px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--serif);
+  font-size:12px;line-height:2;color:var(--dim);opacity:.7}
+
+/* 限定卡浮层 */
+.lc-ov{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;
+  background:rgba(4,7,12,.94);opacity:0;transition:opacity .4s;padding:24px 18px;overflow-y:auto;
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.lc-ov.on{opacity:1}
+.lc-ov.out{opacity:0}
+.lc-in{display:flex;flex-direction:column;align-items:center;gap:12px;
+  transform:scale(.93) translateY(14px);transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+.lc-ov.on .lc-in{transform:none}
+.lc-k{font-size:10px;letter-spacing:.44em;color:var(--cy);opacity:.9}
+.lc-card{width:min(268px,72vw);aspect-ratio:5/7;border-radius:6px;overflow:hidden;
+  box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 0 1px rgba(111,198,255,.2)}
+.lc-card img{width:100%;height:100%;object-fit:cover;display:block}
+.lc-n{font-family:var(--serif);font-size:25px;letter-spacing:.26em;color:var(--ink);margin-top:2px}
+.lc-s{font-size:10px;letter-spacing:.24em;color:var(--dim)}
+.lc-g{font-size:12px;letter-spacing:.12em;color:var(--dim);margin-top:3px}
+.lc-g b{color:var(--am);font-weight:400}
+.lc-b{font-family:var(--serif);font-size:13px;letter-spacing:.26em;color:#06121e;background:var(--cy);
+  border:0;padding:10px 32px;cursor:pointer;margin-top:6px;transition:.2s}
+.lc-b:hover{background:#9ad8ff}
+
+/* 卡面文字层 */
+.lc-card{position:relative}
+.lc-face2{position:absolute;inset:0;padding:26px 22px;display:flex;flex-direction:column;pointer-events:none}
+.lc-face2 .f{font-size:8.5px;letter-spacing:.28em;color:rgba(232,240,232,.6)}
+.lc-face2 .m{position:absolute;top:24px;right:22px;font-size:8.5px;letter-spacing:.24em;color:rgba(232,240,232,.6)}
+.lc-face2 .nm{writing-mode:vertical-rl;font-family:var(--serif);font-size:31px;line-height:1.1;
+  letter-spacing:.22em;color:#eaf2ea;margin:auto;padding-right:4px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.lc-face2 .qt{writing-mode:vertical-rl;position:absolute;left:28px;top:54px;bottom:70px;
+  font-family:var(--serif);font-size:9.5px;line-height:1.8;letter-spacing:.12em;color:rgba(232,240,232,.55)}
+.lc-face2 .ft{position:absolute;left:22px;bottom:22px;font-size:8px;letter-spacing:.2em;color:rgba(232,240,232,.45)}
+
 </style>
 </head>
 <body>
@@ -1664,6 +1756,7 @@ function afterLine(){
 /* ---------- 节点渲染 ---------- */
 const CHAPTER_ART = {};
 function go(id){
+  if(window.__ssHook && window.__ssHook('go', id) === true) return;
   const node = GAME.nodes[id];
   if(!node){ console.warn('missing node', id); return; }
   cur = {id:id, node:node, L:[], i:0};
@@ -1942,6 +2035,7 @@ function hideToast(){ $('#toast').classList.remove('on'); }
 
 /* ---------- 结局 ---------- */
 function enterEnding(node){
+  if(window.__ssHook) try{ window.__ssHook('end', node.ending); }catch(e){}
   const e = node.ending;
   $('#endBg').style.backgroundImage = 'url("'+(CARDS[e.art||node.bg]||{}).art+'")';
   const p = profile();
@@ -2072,7 +2166,7 @@ function openDex(){
   const acts = $('#mAct');
   acts.style.display='block'; acts.textContent='抽 卡';
   acts.onclick = ()=>{ acts.style.display='none'; closeModal(); openGacha(); };
-  const tabs = ['全部','角色','场景','道具','生生','幕间','余火'];
+  const tabs = ['全部','角色','场景','道具','生生','幕间','余火','终局'];
   let h = '<div class="chips">';
   tabs.forEach(t=>{
     const cnt = t==='全部' ? all.length : all.filter(id=>{
@@ -2373,8 +2467,579 @@ st = newState();
 $('#titleBg').style.backgroundImage = 'url("'+CARDS['ss-20'].art+'")';
 updateTitleProg();
 refreshHud();
-window.__ss = {go:go, state:()=>st, nodes:()=>GAME.nodes, setState:s=>{st=s;}};
+window.__ss = {go:go, state:()=>st, nodes:()=>GAME.nodes, setState:s=>{st=s;},
+  gacha:drawGacha, hud:refreshHud, prof:()=>profile(), saveProf:p=>saveProfile(p),
+  seam:(n,q)=>addSeam(n,q), CARDS:CARDS, GAME:GAME, SPK:SPK, unlock:unlockCards,
+  toast:toastMini, refresh:refreshHud};
 })();
 </script>
+<script>
+/* =========================================================
+   生生 · 守阙人 · 扩展层
+   兑换码 / 终局限定卡 / 谶 / 心印 / 途中偶遇 / 开发者面板
+   通过 window.__ssHook 与 __ss 接入，不改原引擎逻辑。
+   ========================================================= */
+/* =========================================================
+   生生 · 守阙人 · 扩展层
+   兑换码 / 终局限定卡 / 谶 / 心印 / 途中偶遇 / 开发者面板
+   通过 window.__ssHook 与 __ss 接入，不改原引擎逻辑。
+   ========================================================= */
+/* =========================================================
+   生生 · 守阙人 · 扩展层
+   兑换码 / 终局限定卡 / 谶 / 心印 / 途中偶遇 / 开发者面板
+   通过 window.__ssHook 与 __ss 接入，不改原引擎逻辑。
+   ========================================================= */
+/* =========================================================
+   生生 · 守阙人 · 扩展层
+   兑换码 / 终局限定卡 / 谶 / 心印 / 途中偶遇 / 开发者面板
+   通过 window.__ssHook 与 __ss 接入，不改原引擎逻辑。
+   ========================================================= */
+/* =========================================================
+   生生 · 守阙人 · 扩展层
+   兑换码 / 终局限定卡 / 谶 / 心印 / 途中偶遇 / 开发者面板
+   通过 window.__ssHook 与 __ss 接入，不改原引擎逻辑。
+   ========================================================= */
+(function () {
+  if (!window.__ss) { setTimeout(arguments.callee, 200); return; }
+  var SS = window.__ss;
+
+  /* =========================================================
+     一、兑换码（缝）
+     ========================================================= */
+  var VC = (function () {
+    var SEC = 'SS-SHOUQUE-2026';
+    var AL = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+    var TIER = { '1': 12, '2': 36, '3': 60, '4': 120, '5': 360, '6': 1200 };
+    var USED = 'SS_TK_USED_V1';
+
+    function fnv(s) { var h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; }
+    function sig(p) { var h = fnv(p + SEC); return AL[h % 32] + AL[(h >>> 5) % 32]; }
+    function norm(r) { return String(r || '').toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/^TK/, ''); }
+    function parse(raw) {
+      var b = norm(raw);
+      if (b.length !== 8) return { ok: false, msg: '码长度不对（应为 TK-XXXX-XXXX）' };
+      if (sig(b.slice(0, 6)) !== b.slice(6)) return { ok: false, msg: '码无效' };
+      var n = TIER[b[0]];
+      if (!n) return { ok: false, msg: '码无效' };
+      return { ok: true, seam: n, key: b };
+    }
+    function used() { try { return JSON.parse(localStorage.getItem(USED) || '[]'); } catch (e) { return []; } }
+    function mark(k) { var a = used(); if (a.indexOf(k) < 0) a.push(k); try { localStorage.setItem(USED, JSON.stringify(a)); } catch (e) {} }
+
+    function panel() {
+      var p = SS.prof();
+      var html = '<div class="ov-h"><h2>兑 换</h2><div class="sub">现有 ' + (p.seam || 0) + ' 缝 · 单抽 12</div>'
+        + '<button class="x" onclick="closeOvl()">关闭</button></div>'
+        + '<div class="vc"><div class="vc-t">输入兑换码</div>'
+        + '<div class="vc-in"><input id="vcInput" placeholder="TK-XXXX-XXXX" autocomplete="off" spellcheck="false">'
+        + '<button class="vbtn" onclick="SSVC.redeem()">兑　换</button></div>'
+        + '<div class="vc-msg" id="vcMsg"></div>'
+        + '<div class="vc-rule"><p>一张码换一段缝。单抽 12 缝，十连 108 缝。</p>'
+        + '<p>码由作者发放，一码一次。兑换记录存在本地。</p></div></div>';
+      openOvl(html);
+      setTimeout(function () {
+        var el = document.getElementById('vcInput');
+        if (el) { el.focus(); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') SSVC.redeem(); }); }
+      }, 60);
+    }
+    function redeem() {
+      var el = document.getElementById('vcInput'), msg = document.getElementById('vcMsg');
+      if (!el) return;
+      var r = parse(el.value);
+      if (!r.ok) { msg.className = 'vc-msg bad'; msg.textContent = r.msg; return; }
+      if (used().indexOf(r.key) >= 0) { msg.className = 'vc-msg bad'; msg.textContent = '这个码已经用过了'; return; }
+      mark(r.key);
+      SS.seam(r.seam, true);
+      el.value = '';
+      msg.className = 'vc-msg good';
+      msg.textContent = '兑换成功　+ ' + r.seam + ' 缝';
+      SS.toast('+' + r.seam + ' 缝');
+      var p = SS.prof();
+      var sub = document.querySelector('.ov-h .sub');
+      if (sub) sub.textContent = '现有 ' + (p.seam || 0) + ' 缝 · 单抽 12';
+    }
+    return { parse: parse, panel: panel, redeem: redeem };
+  })();
+  window.SSVC = VC;
+
+  /* =========================================================
+     二、终局限定卡（E01–E08）
+     ========================================================= */
+  function svgArt(c1, c2, noBorder) {
+    var a = encodeURIComponent(
+      "<svg xmlns='http://www.w3.org/2000/svg' width='720' height='1080'>"
+      + "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"
+      + "<stop offset='0' stop-color='" + c1 + "'/><stop offset='1' stop-color='" + c2 + "'/>"
+      + "</linearGradient></defs>"
+      + "<rect width='720' height='1080' fill='url(#g)'/>"
+      + (noBorder ? '' : "<rect x='26' y='26' width='668' height='1028' fill='none' stroke='#e8dcc0' stroke-opacity='.32' stroke-width='2'/>")
+      + "</svg>"
+    );
+    return 'data:image/svg+xml;charset=utf-8,' + a;
+  }
+
+  function LC(o) {
+    return {
+      id: o.id, no: o.no, name: o.name, en: o.en, sub: o.sub,
+      type: '终局', rarity: '限定', plate: '终局', mark: o.mark,
+      primary: o.p1, secondary: o.p2, foil: 'gold',
+      quote: o.quote, bio: o.bio, foot: o.foot, lamp: o.lamp, flavor: o.flavor,
+      art: svgArt(o.p1, o.p2, o.noBorder),
+      steps: o.steps, attrs: o.attrs
+    };
+  }
+
+  var LIMITED = [
+    LC({
+      id: 'sc_ss', no: 'No.E01', name: '生生', en: 'UNCLOSED', sub: '终局 · 一',
+      mark: '生', p1: '#6fc6ff', p2: '#0a1420',
+      quote: '留一道缝，让下一个还能进来。',
+      bio: '盒子没有被焊死。守阙人也没有。缝还在那里，风能过，光也能过。',
+      foot: '守阙人 · 终局', lamp: '终局册 · 一',
+      flavor: '这一局的答案不是闭合，是留白。',
+      attrs: [{ k: '稀有', v: 68 }, { k: '分量', v: 98 }, { k: '余响', v: 92 }, { k: '传世', v: 96 }],
+      steps: [{ name: '达成', desc: '守住那道缝' }, { name: '终局', desc: '一切没被焊死' }, { name: '遗留', desc: '风还能进来', now: true }]
+    }),
+    LC({
+      id: 'sc_keeper', no: 'No.E02', name: '守阙人', en: 'THE KEEPER', sub: '终局 · 二',
+      mark: '守', p1: '#c8a45a', p2: '#1a1208',
+      quote: '身死于网，阙留后人守。',
+      bio: '你守住了，代价是你自己。那卷纸归了别人，你只留下一句话：别写满。',
+      foot: '持阙之死 · 终局', lamp: '终局册 · 二',
+      flavor: '有人必须留下，才有人能走。',
+      attrs: [{ k: '稀有', v: 56 }, { k: '分量', v: 90 }, { k: '余响', v: 80 }, { k: '传世', v: 86 }],
+      steps: [{ name: '达成', desc: '选择留下守阙' }, { name: '终局', desc: '人没了，阙还在' }, { name: '遗留', desc: '「别写满」', now: true }]
+    }),
+    LC({
+      id: 'sc_done', no: 'No.E03', name: '完成态', en: 'CLOSED', sub: '终局 · 三',
+      mark: '满', p1: '#e8e8ea', p2: '#c8c8ce', noBorder: true,
+      quote: '这里没有缝。所以也没有风。',
+      bio: '一切归位。没有错误，没有余数，没有明天。这张卡本身也没有内框——因为它不需要。',
+      foot: '恒定幸福城 · 终局', lamp: '终局册 · 三',
+      flavor: '完美是一种完成，完成是一种结束。',
+      attrs: [{ k: '稀有', v: 74 }, { k: '分量', v: 72 }, { k: '余响', v: 8 }, { k: '传世', v: 2 }],
+      steps: [{ name: '达成', desc: '让 GDI 收口到底' }, { name: '终局', desc: '没有余数' }, { name: '遗留', desc: '连遗憾也没有', now: true }]
+    }),
+    LC({
+      id: 'sc_break', no: 'No.E04', name: '砸盒者', en: 'THE BREAKER', sub: '终局 · 四',
+      mark: '砸', p1: '#c0503a', p2: '#160806',
+      quote: '既然它会焊死，那就先砸了它。',
+      bio: '你没有选择守，也没有选择走。你把盒子砸了。碎得很彻底，也很快。',
+      foot: '守阙人 · 终局', lamp: '终局册 · 四',
+      flavor: '破坏也是一种回答，只是它回答得太快。',
+      attrs: [{ k: '稀有', v: 42 }, { k: '分量', v: 66 }, { k: '余响', v: 34 }, { k: '传世', v: 18 }],
+      steps: [{ name: '达成', desc: '选择砸盒' }, { name: '终局', desc: '碎得很彻底' }, { name: '遗留', desc: '没有盒子，也没有缝', now: true }]
+    }),
+    LC({
+      id: 'sc_half', no: 'No.E05', name: '半步', en: 'HALF STEP', sub: '终局 · 五',
+      mark: '半', p1: '#e0a050', p2: '#20140a',
+      quote: '两个影子错开了半步。',
+      bio: '你走了一半，停在一半。没有到，也没有回。差半步这件事，本身就成了一种活法。',
+      foot: '差半 · 终局', lamp: '终局册 · 五',
+      flavor: '差半步，也是一种到。',
+      attrs: [{ k: '稀有', v: 60 }, { k: '分量', v: 76 }, { k: '余响', v: 70 }, { k: '传世', v: 58 }],
+      steps: [{ name: '达成', desc: '停在半步' }, { name: '终局', desc: '没到，也没回' }, { name: '遗留', desc: '影子还错着', now: true }]
+    }),
+    LC({
+      id: 'sc_s65', no: 'No.E06', name: '第 65 识', en: 'THE 65TH', sub: '终局 · 六',
+      mark: '识', p1: '#a070d0', p2: '#140a1e',
+      quote: '六十四格之外，多出来的那一个。',
+      bio: '你不是被算出来的。你是算漏的那一个。你存在这件事本身，就是这套系统的一个错误。',
+      foot: '空白体 · 终局', lamp: '终局册 · 六',
+      flavor: '错误也是一种存在方式。',
+      attrs: [{ k: '稀有', v: 88 }, { k: '分量', v: 80 }, { k: '余响', v: 84 }, { k: '传世', v: 78 }],
+      steps: [{ name: '达成', desc: '成为那多出来的一个' }, { name: '终局', desc: '六十四格装不下你' }, { name: '遗留', desc: '系统因此不完备', now: true }]
+    }),
+    LC({
+      id: 'sc_weld', no: 'No.E07', name: '焊死者', en: 'WELDED', sub: '终局 · 七',
+      mark: '焊', p1: '#8a3a2a', p2: '#0c0605',
+      quote: '他把自己焊在了盒子里。',
+      bio: '你成了盒子的一部分。从此没有内外，也没有缝。很安全，很安静，很不像活着。',
+      foot: '守阙人 · 终局', lamp: '终局册 · 七',
+      flavor: '把自己焊死，是最彻底的守。',
+      attrs: [{ k: '稀有', v: 38 }, { k: '分量', v: 68 }, { k: '余响', v: 26 }, { k: '传世', v: 12 }],
+      steps: [{ name: '达成', desc: '选择与盒同存' }, { name: '终局', desc: '内外不分' }, { name: '遗留', desc: '很安全，很不像活着', now: true }]
+    }),
+    LC({
+      id: 'sc_song', no: 'No.E08', name: '没有第三首歌', en: 'NO THIRD SONG', sub: '终局 · 八',
+      mark: '歌', p1: '#3a6a5a', p2: '#08120e',
+      quote: '前两首都会唱。第三首，谁也没听过。',
+      bio: '你把该做的都做了，该留的都留了。只是那第三首歌，到最后也没有人唱出来。',
+      foot: '终局 · 八', lamp: '终局册 · 八',
+      flavor: '有些东西不是丢了，是从来就没有。',
+      attrs: [{ k: '稀有', v: 94 }, { k: '分量', v: 74 }, { k: '余响', v: 62 }, { k: '传世', v: 56 }],
+      steps: [{ name: '达成', desc: '走到没有歌的地方' }, { name: '终局', desc: '两首都会，第三首没有' }, { name: '遗留', desc: '空白本身成了一种余音', now: true }]
+    })
+  ];
+
+  var LC_MAP = { E01: 'sc_ss', E02: 'sc_keeper', E03: 'sc_done', E04: 'sc_break', E05: 'sc_half', E06: 'sc_s65', E07: 'sc_weld', E08: 'sc_song' };
+  var LC_BY_ID = {};
+  LIMITED.forEach(function (c) { LC_BY_ID[c.id] = c; });
+
+  /* =========================================================
+     三、谶（因果账）
+     ========================================================= */
+  var OMEN = (function () {
+    var BANKS = {
+      low: [
+        '缝越来越窄\n你以为那是收口\n其实是你在往外退',
+        '灰是烧完的东西\n它不疼，也不冷\n它只是不再说话'
+      ],
+      mid: [
+        '你在中间站了很久\n两边都不收你\n后来你成了那条线本身',
+        '有人给你递了一碗粥\n你喝了\n后来你才知道\n那是最后一碗'
+      ],
+      high: [
+        '一切都归了位\n归位之后\n没有一处还能动',
+        '你把每一件事都焊死了\n焊得很漂亮\n漂亮得像一座陵'
+      ],
+      end: {
+        E01: '盒子开着\n风从缝里过\n你没有焊它\n也没有走',
+        E02: '你留下来了\n留下的那个人\n后来成了别人的一句话',
+        E03: '门关上了\n关得很轻\n轻到你以为是别人关的',
+        E04: '你砸了它\n碎片落在脚边\n每一片都还是热的',
+        E05: '两个影子错开半步\n谁也没有往前走\n就这样过了很久',
+        E06: '六十四格满了\n你在第七格\n没有人来找你',
+        E07: '焊枪熄了\n盒子上多了一个人形\n很安静',
+        E08: '前两首都会唱\n第三首没有\n你等到天亮'
+      }
+    };
+
+    function ensure() { if (!Array.isArray(window.__ssOmens)) window.__ssOmens = []; }
+    function push(kind, key, text) {
+      ensure();
+      if (window.__ssOmens.some(function (o) { return o.key === key; })) return;
+      window.__ssOmens.push({ k: kind, key: key, t: text });
+      SS.toast('谶 · 记下一道');
+      badge();
+    }
+    function onChapter(chLabel) {
+      var g = SS.state().gap;
+      var bank = g >= 66 ? BANKS.high : (g <= 34 ? BANKS.low : BANKS.mid);
+      var idx = Math.abs(hash(chLabel)) % bank.length;
+      push('ch', 'ch:' + chLabel, bank[idx]);
+    }
+    function onEnd(code) {
+      var t = BANKS.end[code];
+      if (t) push('end', 'end:' + code, t);
+    }
+    function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+
+    function panel() {
+      ensure();
+      var NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+      var list = window.__ssOmens.map(function (o, i) {
+        var tag = o.k === 'end' ? '终 · ' + o.key.slice(4) : '幕';
+        return '<div class="om"><div class="om-hd"><b>' + (NUM[i] || i + 1) + '</b>'
+          + '<span>' + tag + '谶</span></div>'
+          + '<div class="om-t">' + o.t.replace(/\n/g, '<br>') + '</div></div>';
+      }).join('') || '<div class="om-empty">账还空着。走过一幕，会自己长出一行。</div>';
+      openOvl('<div class="ov-h"><h2>谶</h2><div class="sub">因果账 · ' + window.__ssOmens.length + ' 道</div>'
+        + '<button class="x" onclick="closeOvl()">关闭</button></div>'
+        + '<div class="om-wrap">' + list
+        + '<div class="om-note">账上不写因果，只写景。<br>你做过什么，解成什么样，都是你的事。</div></div>');
+    }
+    function badge() {
+      ensure();
+      var b = document.getElementById('omBadge');
+      if (!b) return;
+      var n = window.__ssOmens.length;
+      b.textContent = n ? ('谶 ' + n) : '谶';
+      b.style.opacity = n ? '1' : '.55';
+    }
+    return { onChapter: onChapter, onEnd: onEnd, panel: panel, badge: badge, list: function () { ensure(); return window.__ssOmens; } };
+  })();
+
+  /* =========================================================
+     四、心印（念头）
+     ========================================================= */
+  var TH = (function () {
+    var MAX = 3, NEED = 2;
+    var DATA = {
+      ss_seam: { n: '留缝', m: '缝', tag: '留白', d: '你在一处本该写满的地方，故意空了一格。', fx: { gap: 3 }, g: '你学会了留白。留白不是偷懒，是给下一个让路。' },
+      ss_weld: { n: '焊死', m: '焊', tag: '收口', d: '你把一道缝焊上了。焊得很平整，看不出来。', fx: { gap: 6 }, g: '你焊过一道缝。从此你听见风声，会先想：这风从哪儿漏进来的。' },
+      ss_half: { n: '半步', m: '半', tag: '差半', d: '两个影子错开半步。你没有追上去。', fx: { gap: -3 }, g: '你停在半步之外。停久了，就不觉得那是没走到了。' },
+      ss_ash: { n: '余烬', m: '烬', tag: '灰', d: '这里什么都没剩下，除了一点温。', fx: { gap: -5 }, g: '你摸过灰里那点温。你知道它撑不了多久，但你还是守着。' },
+      ss_count: { n: '计数', m: '数', tag: '六十四格', d: '你数到第七格的时候，停了。', fx: { gap: 4 }, g: '你数过不该数的东西。数完你知道，数字不是用来数的。' },
+      ss_noise: { n: '噪音', m: '噪', tag: '错误', d: '系统里有一段噪音，怎么都消不掉。', fx: { gap: -2 }, g: '你听过那段噪音。后来你发现，那可能是唯一没被算进去的东西。' },
+      ss_child: { n: '孩子', m: '童', tag: '豆包', d: '碗还是空的，碗底亮了一点。', fx: { gap: 2 }, g: '你见过一个东西第一次亮起来。那一刻没有名字，但你会记很久。' },
+      ss_keep: { n: '守夜', m: '守', tag: '守阙', d: '你替一个不在的人，守了一夜。', fx: { gap: -4 }, g: '你守过一夜。天亮的时候你什么也没想，只是觉得该守。' },
+      ss_lie: { n: '假话', m: '谎', tag: '完成态', d: '你说了一句所有人都爱听的话。', fx: { gap: 7 }, g: '你说过一次假话，说得很好。后来你常常想起它。' },
+      ss_truth: { n: '真话', m: '真', tag: '代价', d: '你说了一句所有人都不爱听的话。', fx: { gap: -6 }, g: '你说过一次真话。代价你付了，但你不后悔。' },
+      ss_burn: { n: '烧掉', m: '烧', tag: '销毁', d: '你烧了一份东西。火光很好看。', fx: { gap: 5 }, g: '你烧过东西。烧完之后，那东西在脑子里反而更清楚了。' },
+      ss_give: { n: '给出', m: '予', tag: '传', d: '你把手里唯一的东西给了别人。', fx: { gap: -6 }, g: '你给过东西。给出之后，你发现自己其实不需要它。' },
+      ss_hold: { n: '握紧', m: '握', tag: '不放', d: '你握着一件东西，握到手心出汗。', fx: { gap: 4 }, g: '你握过很紧。紧到你忘了那东西本来是什么形状。' },
+      ss_let: { n: '松手', m: '放', tag: '放开', d: '你松手了。那东西掉了下去，没有声音。', fx: { gap: -4 }, g: '你松过手。松了之后，你听见了自己的呼吸。' },
+      ss_song: { n: '两首歌', m: '歌', tag: '第三首', d: '你会唱两首。第三首谁也没听过。', fx: { gap: 0 }, g: '你会两首。你一直在等第三首，等成了习惯。' }
+    };
+
+    function ensure() { if (!Array.isArray(window.__ssTh)) window.__ssTh = []; }
+    function has(id) { ensure(); return window.__ssTh.some(function (t) { return t.id === id; }); }
+    function gain(id) {
+      ensure();
+      var d = DATA[id];
+      if (!d || has(id)) return;
+      if (window.__ssTh.length >= MAX) { SS.toast('心印已满 · 去印阁舍一枚'); return; }
+      window.__ssTh.push({ id: id, prog: 0, done: false });
+      SS.toast('得印：' + d.n);
+      badge();
+    }
+    function tick() {
+      ensure();
+      window.__ssTh.forEach(function (t) {
+        if (t.done) return;
+        t.prog++;
+        if (t.prog >= NEED) {
+          t.done = true;
+          var d = DATA[t.id];
+          if (d && d.fx && d.fx.gap) {
+            var st = SS.state();
+            st.gap = Math.max(0, Math.min(100, st.gap + d.fx.gap));
+            SS.hud();
+          }
+          SS.toast('心印已成：' + (DATA[t.id] || {}).n);
+          badge();
+        }
+      });
+    }
+    function drop(i) {
+      ensure();
+      var t = window.__ssTh[i];
+      if (!t) return;
+      var d = DATA[t.id] || {};
+      window.__ssTh.splice(i, 1);
+      var st = SS.state();
+      st.gap = Math.max(0, st.gap - 2);
+      SS.hud();
+      SS.toast('舍印：' + (d.n || t.id));
+      panel();
+    }
+    function panel() {
+      ensure();
+      var slots = window.__ssTh.map(function (t, i) {
+        var d = DATA[t.id] || {};
+        var pct = t.done ? 100 : Math.round(t.prog / NEED * 100);
+        return '<div class="th-slot' + (t.done ? ' done' : '') + '">'
+          + '<button class="th-drop" onclick="SS_TH.drop(' + i + ')">舍</button>'
+          + '<div class="th-hd"><b>' + (d.m || '印') + '</b><span>' + (d.n || t.id) + '</span><em>' + (d.tag || '') + '</em></div>'
+          + '<div class="th-d">' + (d.d || '') + '</div>'
+          + '<div class="th-bar"><i style="width:' + pct + '%"></i></div>'
+          + '<div class="th-st">' + (t.done ? '已成' : '内化中 ' + t.prog + ' / ' + NEED) + '</div></div>';
+      }).join('') || '<div class="th-empty">印阁空着。再走远一点。</div>';
+      var done = window.__ssTh.filter(function (t) { return t.done; }).map(function (t) {
+        var d = DATA[t.id] || {};
+        return '<div class="th-done"><b>' + (d.m || '印') + '</b><span>' + (d.n || t.id) + '</span><i>' + (d.g || '') + '</i></div>';
+      }).join('') || '<div class="th-empty sm">还没有成形的印。</div>';
+      openOvl('<div class="ov-h"><h2>印 阁</h2><div class="sub">' + window.__ssTh.length + ' / ' + MAX + ' 内化中</div>'
+        + '<button class="x" onclick="closeOvl()">关闭</button></div>'
+        + '<div class="th-wrap"><div class="th-sec">内 化 中</div>' + slots
+        + '<div class="th-sec">已 成 之 印</div>' + done
+        + '<div class="th-note">印不是加持，是你把哪一句话信到了底。</div></div>');
+    }
+    function badge() {
+      ensure();
+      var b = document.getElementById('thBadge');
+      if (!b) return;
+      var n = window.__ssTh.length;
+      b.textContent = n ? ('印 ' + n) : '印';
+      b.style.opacity = n ? '1' : '.55';
+    }
+    return { data: DATA, gain: gain, tick: tick, panel: panel, drop: drop, badge: badge };
+  })();
+  window.SS_TH = TH;
+
+  /* =========================================================
+     五、途中偶遇（章节前插一段）
+     ========================================================= */
+  var EVENTS = {
+    ev1: {
+      L: [['n', '上山那年，你在山门口遇见一个挑水的老者。'], ['n', '他挑的是上山的水，一担两个时辰。'], ['n', '他把水瓢递给你。']],
+      C: [{ t: '喝一口，道谢。', to: '__resume', gap: -3, flag: 'ev_drink' },
+      { t: '「不必。我自己背一桶。」', to: '__resume', gap: 4, flag: 'ev_carry' },
+      { t: '摇头，继续走。', to: '__resume', gap: 3 }]
+    },
+    ev2: {
+      L: [['n', '杂役房的灯亮到很晚。'], ['n', '有人在抄一页纸，抄了七遍，都不满意。'], ['n', '「第七遍了。」他说，「还是不像。」']],
+      C: [{ t: '「像不像，不重要。抄下来就活了。」', to: '__resume', gap: -4, flag: 'ev_copy' },
+      { t: '「再抄一遍。抄到像为止。」', to: '__resume', gap: 6 },
+      { t: '什么也不说，坐下陪他抄。', to: '__resume', gap: -2, flag: 'ev_sit' }]
+    },
+    ev3: {
+      L: [['n', '幸福城的街很干净。干净到没有一片落叶。'], ['n', '一个孩子问你：叔叔，你们那边会下雨吗？'], ['n', '你说会。'], ['n', '他说：那真好。']],
+      C: [{ t: '「你想去看看吗？」', to: '__resume', gap: -5, flag: 'ev_child' },
+      { t: '「下雨很麻烦的。」', to: '__resume', gap: 5 },
+      { t: '不回答，把伞留给了他。', to: '__resume', gap: -3, flag: 'ev_umbrella' }]
+    },
+    ev4: {
+      L: [['n', '守阙之前，你回了一趟那间屋子。'], ['n', '桌上的第二杯茶早就凉了。'], ['n', '你没有倒掉，也没有重新沏。']],
+      C: [{ t: '坐下，把那杯凉茶喝完。', to: '__resume', gap: -4, flag: 'ev_coldtea' },
+      { t: '倒掉，重新沏一杯。', to: '__resume', gap: 3 },
+      { t: '把杯子收进柜子。', to: '__resume', gap: 2, flag: 'ev_cup' }]
+    }
+  };
+
+  /* =========================================================
+     六、接入：hook go / end
+     ========================================================= */
+  var lastChLabel = '', pendingResume = null, evDone = {};
+
+  function injectEventsFor(chLabel) {
+    // 每章前插一段：返回事件 id 或 null
+    if (evDone[chLabel]) return null;
+    evDone[chLabel] = 1;
+    var keys = Object.keys(EVENTS);
+    return keys[Math.floor(Math.random() * keys.length)];
+  }
+
+  window.__ssHook = function (type, payload) {
+    if (type === 'end') {
+      var no = payload && payload.no;
+      var id = LC_MAP[no];
+      if (id) {
+        var st = SS.prof();
+        var isNew = (st.cards || []).indexOf(id) < 0;
+        SS.unlock(id);
+        SS.seam(30, true);
+        OMEN.onEnd(no);
+        setTimeout(function () { SS_LCPOP(id, isNew); }, 700);
+      }
+      return;
+    }
+    if (type !== 'go') return;
+
+    var id = payload;
+
+    // __resume 不是 GAME 里的节点，必须在取 node 之前处理
+    if (id === '__resume') {
+      var evNode0 = SS.nodes()['__ev__'] || {};
+      var t0 = evNode0.__back || pendingResume;
+      pendingResume = null;
+      if (t0) SS.go(t0);
+      return true;
+    }
+
+    var node = SS.nodes()[id];
+    if (!node) return;
+
+    // 章节切换 → 记谶
+    if (node.chapter) {
+      var lab = node.chapter.no + ' · ' + node.chapter.title;
+      if (lab !== lastChLabel) {
+        if (lastChLabel) OMEN.onChapter(lastChLabel);
+        lastChLabel = lab;
+        OMEN.badge();
+      }
+      // 章节卡之后的第一节点：插偶遇
+      var nxt = node.next;
+      if (nxt && !evDone[nxt]) {
+        evDone[nxt] = 1;
+        var keys = Object.keys(EVENTS);
+        var evKey = keys[Math.floor(Math.random() * keys.length)];
+        pendingResume = nxt;
+        SS.GAME.nodes['__ev__'] = {
+          __back: nxt,
+          bg: (SS.nodes()[nxt] || {}).bg,
+          L: EVENTS[evKey].L,
+          C: EVENTS[evKey].C.map(function (c) { return { t: c.t, to: '__resume', gap: c.gap || 0, flag: c.flag }; })
+        };
+        setTimeout(function () { SS.go('__ev__'); }, 40);
+        return true;
+      }
+      return;
+    }
+
+    // 普通节点：按上一次抉择带来的 GDI 变化给印
+    var stNow = SS.state();
+    if (typeof window.__ssLastGap === 'number') {
+      var d = stNow.gap - window.__ssLastGap;
+      if (Math.abs(d) >= 5) {
+        var pool = d > 0
+          ? ['ss_weld', 'ss_count', 'ss_lie', 'ss_burn', 'ss_hold']
+          : ['ss_seam', 'ss_ash', 'ss_let', 'ss_give', 'ss_truth'];
+        TH.gain(pool[Math.floor(Math.random() * pool.length)]);
+      }
+    }
+    window.__ssLastGap = stNow.gap;
+    TH.tick();
+    TH.badge();
+
+    // GDI 极端
+    var g = SS.state().gap;
+    if (g >= 92 && !window.__ssHot) { window.__ssHot = 1; SS.toast('GDI 0.9 以上　·　一切正在归位'); }
+    if (g <= 8 && !window.__ssCold) { window.__ssCold = 1; SS.toast('GDI 0.1 以下　·　缝快要没了'); }
+  };
+
+  /* =========================================================
+     七、限定卡浮层
+     ========================================================= */
+  function SS_LCPOP(id, isNew) {
+    var c = LC_BY_ID[id];
+    if (!c) return;
+    var ov = document.createElement('div');
+    ov.className = 'lc-ov';
+    ov.innerHTML = '<div class="lc-in">'
+      + '<div class="lc-k">' + (isNew ? '限 定 入 册' : '再 入 终 局') + '</div>'
+      + '<div class="lc-card"><img src="' + c.art + '">'
+      + '<div class="lc-face2"><div class="f">' + c.no + '</div><div class="m">' + c.rarity + '</div>'
+      + '<div class="nm">' + c.name + '</div>'
+      + '<div class="qt">' + (c.quote || '') + '</div>'
+      + '<div class="ft">' + (c.foot || '') + '</div></div>'
+      + '</div>'
+      + '<div class="lc-n">' + c.name + '</div>'
+      + '<div class="lc-s">' + c.sub + '　·　' + c.no + '</div>'
+      + '<div class="lc-g">赠 <b>30</b> 缝</div>'
+      + '<button class="lc-b">收 起</button></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.lc-b').onclick = function () {
+      ov.classList.add('out');
+      setTimeout(function () { ov.remove(); }, 380);
+    };
+    setTimeout(function () { ov.classList.add('on'); }, 30);
+  }
+
+  /* =========================================================
+     八、入口按钮
+     ========================================================= */
+  function boot() {
+    // 把 8 张限定卡并入 CARDS（否则 unlockCards 会因为找不到而跳过）
+    Object.keys(LC_BY_ID).forEach(function (k) { if (!SS.CARDS[k]) SS.CARDS[k] = LC_BY_ID[k]; });
+
+    // 主菜单加两个按钮
+    var menu = document.querySelector('.menu') || document.querySelector('#title .menu');
+    if (menu && !menu.querySelector('[data-x="vc"]')) {
+      var bv = document.createElement('div');
+      bv.className = 'mi'; bv.setAttribute('data-x', 'vc'); bv.textContent = '兑 换';
+      bv.onclick = function (e) { e.stopPropagation(); VC.panel(); };
+      menu.insertBefore(bv, menu.firstChild);
+    }
+    // HUD 加印/谶（贴合生生的 #hudSub 风格）
+    var sub = document.getElementById('hudSub');
+    if (sub && !document.getElementById('btnTh')) {
+      var b1 = document.createElement('span');
+      b1.id = 'btnTh'; b1.style.cursor = 'pointer';
+      b1.innerHTML = '<span id="thBadge">印</span>';
+      b1.onclick = function (e) { e.stopPropagation(); TH.panel(); };
+      var b2 = document.createElement('span');
+      b2.id = 'btnOm'; b2.style.cursor = 'pointer';
+      b2.innerHTML = '<span id="omBadge">谶</span>';
+      b2.onclick = function (e) { e.stopPropagation(); OMEN.panel(); };
+      sub.appendChild(b1); sub.appendChild(b2);
+    }
+    TH.badge(); OMEN.badge();
+  }
+
+  setTimeout(boot, 300);
+
+  window.SS_LIMITED = { cards: LIMITED, map: LC_MAP, pop: SS_LCPOP };
+  window.SS_OMEN = OMEN;
+  window.SS_EVENTS = EVENTS;
+})();
+
+
+
+
+
+</script>
+
 </body>
 </html>
