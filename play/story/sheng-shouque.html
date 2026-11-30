@@ -579,6 +579,116 @@ body{font-family:var(--sans);color:var(--ink);user-select:none;-webkit-user-sele
   border:0;padding:11px 36px;cursor:pointer;margin-top:6px;transition:.2s}
 .lc-b:hover{background:#ffe9a8}
 
+
+/* ==== 三线 HUD ==== */
+#triWrap{display:flex;flex-direction:column;gap:3px;margin-top:7px}
+#triWrap .tri{display:flex;align-items:center;gap:6px;height:11px}
+#triWrap .tri b{font-family:var(--serif);font-size:9px;color:var(--dim);width:11px;flex:0 0 auto;opacity:.85}
+#triWrap .tri i{flex:1;height:2px;background:rgba(150,180,220,.12);border-radius:1px;overflow:hidden}
+#triWrap .tri u{display:block;height:100%;width:0;transition:width .45s cubic-bezier(.2,.8,.3,1);text-decoration:none}
+#triWrap .tri em{font-style:normal;font-size:8.5px;color:var(--dim);width:16px;text-align:right;flex:0 0 auto;opacity:.7}
+#triWrap .tri.hot em{color:var(--am);opacity:1}
+#triWrap .tri.crit em{color:#ff9c8a;opacity:1;font-weight:600}
+
+/* ==== 开发者面板 ==== */
+/* ================= 开发者面板 ================= */
+#devOv{
+  position:fixed;inset:0;z-index:200;background:#05080c;
+  display:none;flex-direction:column;font-family:var(--sans);color:#c3d2e8;
+}
+#devOv.on{display:flex}
+#devTop{
+  display:flex;align-items:center;gap:14px;padding:12px 18px;
+  border-bottom:1px solid rgba(111,198,255,.18);flex:0 0 auto;
+}
+#devTop .dt{font-family:var(--serif);font-size:15px;letter-spacing:.3em;color:#9ad8ff}
+#devTop .dsp{font-size:9.5px;letter-spacing:.22em;color:#5f5748}
+#devTabs{display:flex;gap:6px;margin-left:auto}
+#devTabs button{
+  font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;color:#8a7f68;
+  background:none;border:1px solid rgba(111,198,255,.18);padding:6px 14px;cursor:pointer;transition:.18s;
+}
+#devTabs button.on{color:#06121e;background:var(--cy);border-color:var(--cy)}
+#devTabs button:hover:not(.on){color:#c3d2e8;border-color:rgba(111,198,255,.45)}
+#devClose{font-size:16px;color:#6d6455;background:none;border:0;cursor:pointer;padding:0 6px;margin-left:8px}
+#devClose:hover{color:#d98a7a}
+
+#devBody{flex:1;position:relative;overflow:hidden}
+.devPanel{position:absolute;inset:0;display:none;overflow:auto}
+.devPanel.on{display:block}
+
+/* --- 图谱 --- */
+#devMap{position:relative;transform-origin:0 0}
+#devMap svg{display:block}
+#devMap .dnode{
+  cursor:pointer;
+}
+#devMap .dnode rect{transition:fill .18s,stroke .18s}
+#devMap .dnode:hover rect{stroke:#6fc6ff;stroke-width:1.6}
+#devMap .dnode.sel rect{fill:#0f2536;stroke:#6fc6ff}
+#devMap text{pointer-events:none;user-select:none}
+
+#devZoom{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:5px;z-index:5}
+#devZoom button{
+  width:32px;height:32px;background:rgba(20,17,12,.9);border:1px solid rgba(111,198,255,.25);
+  color:#c3d2e8;font-size:15px;cursor:pointer;
+}
+#devZoom button:hover{border-color:rgba(111,198,255,.6)}
+
+/* --- 详情抽屉 --- */
+#devDrawer{
+  position:absolute;top:0;right:0;bottom:0;width:min(430px,92vw);z-index:8;
+  background:rgba(12,10,7,.98);border-left:1px solid rgba(111,198,255,.22);
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.3,1);
+  display:flex;flex-direction:column;
+}
+#devDrawer.on{transform:none}
+#devDrawer .dh{
+  display:flex;align-items:center;gap:10px;padding:14px 16px;
+  border-bottom:1px solid rgba(111,198,255,.14);flex:0 0 auto;
+}
+#devDrawer .dh b{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:#9ad8ff}
+#devDrawer .dh span{font-size:9px;letter-spacing:.2em;color:#6d6455}
+#devDrawer .dh button{margin-left:auto;background:none;border:0;color:#6d6455;font-size:15px;cursor:pointer}
+#devDrawer .dc{flex:1;overflow:auto;padding:14px 16px;font-size:12px;line-height:1.9}
+#devDrawer .dsec{font-size:9px;letter-spacing:.26em;color:#5f5748;margin:16px 0 8px}
+#devDrawer .dline{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+#devDrawer .dline b{color:#c8a45a;font-weight:400;margin-right:8px;font-size:11px}
+#devDrawer .dchoice{
+  border-left:2px solid rgba(111,198,255,.3);padding:7px 0 7px 11px;margin-bottom:8px;font-size:11.5px;
+}
+#devDrawer .dchoice em{font-style:normal;color:#6d6455;font-size:10px;display:block;margin-top:3px}
+#devDrawer .dgo{
+  font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:#06121e;background:var(--cy);
+  border:0;padding:8px 18px;cursor:pointer;margin-top:6px;
+}
+
+/* --- 数值 / 结局 --- */
+.devWrap{padding:20px 22px;max-width:720px}
+.devRow{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.devRow label{font-size:10px;letter-spacing:.24em;color:#6d6455;width:64px;flex:0 0 auto}
+.devRow input[type=range]{flex:1;accent-color:#c8a45a}
+.devRow .dv{font-size:12px;color:#c8a45a;width:44px;text-align:right}
+.devBtn{
+  font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:#c3d2e8;
+  background:rgba(111,198,255,.1);border:1px solid rgba(111,198,255,.28);
+  padding:7px 14px;cursor:pointer;margin:0 8px 8px 0;transition:.18s;
+}
+.devBtn:hover{background:rgba(111,198,255,.22);color:#f0e4c6}
+.devTags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.devTag{font-size:10px;padding:3px 9px;border:1px solid rgba(111,198,255,.22);color:#8a7f68}
+
+/* --- 隐藏入口 --- */
+#devHot{position:fixed;left:0;top:0;width:64px;height:64px;z-index:150;cursor:default}
+
+
+/* 三线占整行，别挤在 GDI 右侧 */
+#gdi{flex-wrap:wrap}
+#gdi>#triWrap{flex-basis:100%;width:100%;margin-top:6px;gap:4px}
+#triWrap .tri i{height:3px}
+#triWrap .tri b{width:14px;font-size:9.5px}
+#triWrap .tri em{width:20px;font-size:9px}
+
 </style>
 </head>
 <body>
@@ -2640,6 +2750,383 @@ var LC_ART_SS = {
    兑换码 / 终局限定卡 / 谶 / 心印 / 途中偶遇 / 开发者面板
    通过 window.__ssHook 与 __ss 接入，不改原引擎逻辑。
    ========================================================= */
+/* =========================================================
+   途中 · 十五段（生生）
+   五章 × 三段，章前随机插一段。
+   ========================================================= */
+var EVENTS_SS = {
+
+  /* ===== 序章 · 青岛雨夜 ===== */
+  ev1a: {
+    L: [['n', '凌晨两点，楼下便利店还开着。'], ['n', '热柜里只剩最后一个包子。'], ['n', '店员看你一眼，又看了看你身后。'], ['n', '你身后没有人。']],
+    C: [
+      { t: '买下它。', gap: -2, flag: 'ev_bun' },
+      { t: '「留给下一个人吧。」', gap: -4, flag: 'ev_leave' },
+      { t: '不买，走开。', gap: 2 }
+    ]
+  },
+  ev1b: {
+    L: [['n', '机房角落的地上，有一张旧工牌。'], ['n', '照片褪成一片黄，名字只剩两个偏旁。'], ['n', '挂绳还是新的。']],
+    C: [
+      { t: '收进兜里。', gap: -3, flag: 'ev_badge' },
+      { t: '挂回机柜上。', gap: 1 },
+      { t: '扔进垃圾桶。', gap: 2 }
+    ]
+  },
+  ev1c: {
+    L: [['n', '楼下有只猫，蹲在雨里，不躲。'], ['n', '你走过去，它抬头看你，没有动。'], ['n', '雨很大。']],
+    C: [
+      { t: '把它抱回去。', gap: -5, flag: 'ev_cat' },
+      { t: '把伞留在它旁边。', gap: -3 },
+      { t: '走开。它本来就不躲。', gap: 2 }
+    ]
+  },
+
+  /* ===== 第一章 · 六十四格 ===== */
+  ev2a: {
+    L: [['n', '师兄抄错了一格。'], ['n', '整卷要重抄，三十七万字。'], ['n', '他坐在那里，笔尖悬着，一直没落下去。']],
+    C: [
+      { t: '坐下来，帮他抄。', gap: -4, flag: 'ev_copy' },
+      { t: '「错的那格，也许才是对的。」', gap: -3, flag: 'ev_wrong' },
+      { t: '按规矩上报。', gap: 6 }
+    ]
+  },
+  ev2b: {
+    L: [['n', '山门外站着一个人，被逐出纲房三年了。'], ['n', '他说他什么都会，什么都没做错。'], ['n', '他只是算错了一道题。']],
+    C: [
+      { t: '替他递一句话。', gap: -5, flag: 'ev_word' },
+      { t: '「留在这里，你一辈子都是那个算错的。」', gap: -2 },
+      { t: '不闻不问。', gap: 4 }
+    ]
+  },
+  ev2c: {
+    L: [['n', '一只鸟落在纲房的檐上，三天没走。'], ['n', '没有人赶它。也没有人喂它。'], ['n', '它自己会走。']],
+    C: [
+      { t: '喂它一点米。', gap: -3 },
+      { t: '看着它，什么也不做。', gap: -1, flag: 'ev_watch' },
+      { t: '把它赶走。', gap: 3 }
+    ]
+  },
+
+  /* ===== 第二章 · 恒定幸福城 ===== */
+  ev3a: {
+    L: [['n', '幸福城的街很干净。干净到没有一片落叶。'], ['n', '一个孩子拉住你：「叔叔，下雨是什么？」'], ['n', '这里从不下雨。']],
+    C: [
+      { t: '描述给他听。', gap: -4, flag: 'ev_rain' },
+      { t: '「不该问这个。」', gap: 6 },
+      { t: '蹲下来，画给他看。', gap: -5, flag: 'ev_draw' }
+    ]
+  },
+  ev3b: {
+    L: [['n', '队列里有人站着不动。'], ['n', '已经三天了。没有人管，队伍从他身边绕过去。'], ['n', '他的眼睛是睁着的。']],
+    C: [
+      { t: '问他一句话。', gap: -3 },
+      { t: '陪他站一会儿。', gap: -5, flag: 'ev_stand' },
+      { t: '绕过去。', gap: 3 }
+    ]
+  },
+  ev3c: {
+    L: [['n', '街角有个老人在说书。'], ['n', '他讲的不是仙侠，是一个没人听过的故事。'], ['n', '讲到一个地方，他停下了，说：后面我忘了。']],
+    C: [
+      { t: '「那您记得最清楚的是哪一段？」', gap: -4, flag: 'ev_story' },
+      { t: '替他把后面编下去。', gap: -2 },
+      { t: '走开。', gap: 2 }
+    ]
+  },
+
+  /* ===== 第三章 · J 空间 ===== */
+  ev4a: {
+    L: [['n', '墙缝里伸出一只手。'], ['n', '指甲是新的，手腕上有一道旧疤。'], ['n', '它不动，也不抓，只是伸着。']],
+    C: [
+      { t: '握住它。', gap: -5, flag: 'ev_hand' },
+      { t: '往缝里看。', gap: -2 },
+      { t: '退后。', gap: 3 }
+    ]
+  },
+  ev4b: {
+    L: [['n', '一口井。'], ['n', '你扔了块石头下去，很久没有回声。'], ['n', '井沿上有人用指甲刻了一行字：「下面还有一层。」']],
+    C: [
+      { t: '顺着绳子下去。', gap: -6, flag: 'ev_well' },
+      { t: '再扔一块。', gap: -1 },
+      { t: '把井封了。', gap: 5 }
+    ]
+  },
+  ev4c: {
+    L: [['n', '你遇见一个和自己一模一样的人。'], ['n', '他穿着你的衣服，说着你的话。'], ['n', '他先开口：「你也是被留下来守门的？」']],
+    C: [
+      { t: '和他说话。', gap: -4, flag: 'ev_self' },
+      { t: '「我不是。你才是。」', gap: 3 },
+      { t: '一起往前走。', gap: -5, flag: 'ev_together' }
+    ]
+  },
+
+  /* ===== 第四章 · 持阙之死 ===== */
+  ev5a: {
+    L: [['n', '最后一炉。'], ['n', '火快灭了。你手上还有最后一把柴。'], ['n', '而外面，雨又开始下了。']],
+    C: [
+      { t: '把柴添进去。', gap: 4 },
+      { t: '让它灭。', gap: -3 },
+      { t: '把火分出去一半。', gap: -6, flag: 'ev_share' }
+    ]
+  },
+  ev5b: {
+    L: [['n', '门外有人敲门，敲了很久。'], ['n', '从猫眼里看，是一个你不认识的人。'], ['n', '他说：「我是来接班的。」']],
+    C: [
+      { t: '开门。', gap: -4, flag: 'ev_open' },
+      { t: '不开。', gap: 5 },
+      { t: '「你迟到了三百年。」', gap: -2 }
+    ]
+  },
+  ev5c: {
+    L: [['n', '你真的要走了。'], ['n', '手上还剩下最后一样东西：那半页纸。'], ['n', '带它走，还是留下？']],
+    C: [
+      { t: '留下。', gap: -5, flag: 'ev_leave_page' },
+      { t: '带走。', gap: 2 },
+      { t: '烧掉。', gap: 4 }
+    ]
+  }
+};
+
+var EV_POOL_SS = {
+  ch0: ['ev1a', 'ev1b', 'ev1c'],
+  ch1: ['ev2a', 'ev2b', 'ev2c'],
+  ch2: ['ev3a', 'ev3b', 'ev3c'],
+  ch3: ['ev4a', 'ev4b', 'ev4c'],
+  ch4: ['ev5a', 'ev5b', 'ev5c']
+};
+
+
+/* =========================================================
+   谶 · 三层（生生）
+   幕谶（走向）· 途谶（遇上什么）· 印谶（信了什么）
+   ========================================================= */
+var OMEN_SS = {
+
+  /* ---------- 幕谶：按 gap 分三档 ---------- */
+  ch: {
+    low: [
+      '缝越来越窄\n你以为那是收口\n其实是你在往外退',
+      '灰是烧完的东西\n它不疼，也不冷\n它只是不再说话',
+      '你数着剩下的格子\n数到最后一个\n发现自己站在格子外面',
+      '门在身后关上的时候\n你没有回头\n你怕看见里面还亮着'
+    ],
+    mid: [
+      '你在中间站了很久\n两边都不收你\n后来你成了那条线本身',
+      '有人给你递了一碗粥\n你喝了\n后来你才知道\n那是最后一碗',
+      '门开着\n你不知道该进还是该出\n就那样站到了天亮',
+      '你手里握着一半的东西\n另一半在别人手里\n你们谁也没松手'
+    ],
+    high: [
+      '一切都归了位\n归位之后\n没有一处还能动',
+      '你把每一件事都焊死了\n焊得很漂亮\n漂亮得像一座陵',
+      '城市很干净\n干净到没有一片落叶\n也没有一场雨',
+      '所有的问题都有答案了\n包括那个\n本来不该有答案的'
+    ]
+  },
+
+  /* ---------- 途谶：十五段 ---------- */
+  ev: {
+    ev1a: ['热柜里最后一个包子\n你买下了\n它在你手里\n凉得比想象中快', '包子'],
+    ev1b: ['照片褪成一片黄\n名字只剩两个偏旁\n你把它收起来\n像收起一个自己', '工牌'],
+    ev1c: ['它在雨里蹲了一夜\n你给了它一把伞\n第二天伞还在\n猫不在了', '猫'],
+
+    ev2a: ['他抄错了一格\n三十七万字\n你陪他抄到天亮\n错的还是那一格', '抄错'],
+    ev2b: ['他说他什么都没做错\n这句话\n他重复了三年', '被逐'],
+    ev2c: ['它在檐上待了三天\n没有人赶\n也没有人喂\n第四天它自己走了', '鸟'],
+
+    ev3a: ['他问下雨是什么\n你画在地上\n画完\n雨就干了', '孩子'],
+    ev3b: ['他站了三天\n眼睛是睁着的\n队伍从他身边绕过去\n像水绕过一块石头', '队列'],
+    ev3c: ['他说后面他忘了\n你知道他没忘\n他只是不想讲', '说书'],
+
+    ev4a: ['墙缝里伸出一只手\n你握住了\n很凉\n但确实是活的', '手'],
+    ev4b: ['你说下面还有一层\n说完\n你就不是原来那个人了', '井'],
+    ev4c: ['他先开口\n说了你要说的话\n你听完\n没有反驳', '自己'],
+
+    ev5a: ['你把火分出去一半\n剩下的一半\n刚好够烧到天亮', '最后一炉'],
+    ev5b: ['他敲了很久\n你说你迟到了三百年\n他说他知道', '敲门'],
+    ev5c: ['你把它留在桌上\n走的时候\n没有回头', '半页纸']
+  },
+
+  /* ---------- 印谶：十五枚 ---------- */
+  th: {
+    ss_seam: ['你在一处本该写满的地方\n故意空了一格', '留缝'],
+    ss_weld: ['你焊上一道缝\n声音很轻\n像有人叹了一口气', '焊死'],
+    ss_half: ['两个影子错开半步\n谁也没有往前走', '半步'],
+    ss_ash: ['灰里那点温\n撑不了多久\n但你还是守着', '余烬'],
+    ss_count: ['你数到第七格\n停下来了', '计数'],
+    ss_noise: ['那段噪音\n怎么都消不掉\n后来你怀疑\n那才是真的', '噪音'],
+    ss_child: ['碗还是空的\n碗底亮了一点', '孩子'],
+    ss_keep: ['你替一个不在的人\n守了一夜', '守夜'],
+    ss_lie: ['你说了一句所有人都爱听的话\n说得很好', '假话'],
+    ss_truth: ['你说了一句所有人都不爱听的话\n说完很轻', '真话'],
+    ss_burn: ['你烧了一份东西\n火光很好看', '烧掉'],
+    ss_give: ['你给出去之后\n发现自己其实不需要它', '给出'],
+    ss_hold: ['你握得很紧\n紧到忘了它本来是什么形状', '握紧'],
+    ss_let: ['松手之后\n你听见了自己的呼吸', '松手'],
+    ss_song: ['你会两首\n一直在等第三首\n等成了习惯', '两首歌']
+  }
+};
+
+
+/* =========================================================
+   三线 · 双向数值（生生）
+   gap 仍是剧本真值，三线由玩法派生：
+     抉择收敛（gap↑）→ 序 +，生 −
+     抉择放开（gap↓）→ 生 +，序 −
+     线索 / 卡牌收集   → 悟 +
+   每条线都有两条死线：低了废，高了也废。
+   ========================================================= */
+(function () {
+  if (!window.__ss) { setTimeout(arguments.callee, 200); return; }
+  var SS = window.__ss;
+
+  var MAX = 3;
+  var LINES = [
+    { k: 'wu', name: '悟', desc: '看得见多少' },
+    { k: 'xu', name: '序', desc: '收得多紧' },
+    { k: 'sheng', name: '生', desc: '还留多少可能' }
+  ];
+  var WARN = 88, CRIT = 96;
+  var lastGap = null, lastClue = 0, lastCard = 0;
+  var warned = {};
+
+  function ensure() {
+    var st = SS.state();
+    if (typeof st.wu !== 'number') st.wu = 30;
+    if (typeof st.xu !== 'number') st.xu = 46;
+    if (typeof st.sheng !== 'number') st.sheng = 34;
+  }
+  function clamp(v) { return Math.max(0, Math.min(100, v)); }
+  function nm(k) {
+    return k === 'wu' ? '悟' : k === 'xu' ? '序' : '生';
+  }
+
+  var RULES = {
+    wu: { hi: '算尽', hiFx: 'sheng', hiDesc: '看得太透，就没有一件事值得做了' },
+    xu: { hi: '执纲', hiFx: 'wu', hiDesc: '规矩立得太死，连自己都进不去' },
+    sheng: { hi: '泛滥', hiFx: 'xu', hiDesc: '什么都救，最后一样也保不住' }
+  };
+  var CRITS = {
+    wu: { name: '反噬', desc: '你把此界算穿了，此界开始反过来算你', fx: 'sheng' },
+    xu: { name: '僵死', desc: '一切都归了位，也就没有一处能动了', fx: 'wu' },
+    sheng: { name: '溃散', desc: '生生不息，然后一起散掉', fx: 'xu' }
+  };
+
+  function step(nodeId) {
+    ensure();
+    var st = SS.state();
+    var msgs = [];
+
+    // 1. 由 gap 变化派生
+    if (lastGap !== null) {
+      var d = st.gap - lastGap;
+      if (d > 0) { st.xu = clamp(st.xu + d); st.sheng = clamp(st.sheng - Math.round(d / 2)); }
+      else if (d < 0) { st.sheng = clamp(st.sheng - d); st.xu = clamp(st.xu + Math.round(d / 2)); }
+    }
+    lastGap = st.gap;
+
+    // 2. 收集派生（悟）
+    var nc = Object.keys(st.clues || {}).length;
+    var nk = (st.cards || []).length;
+    if (nc > lastClue) { st.wu = clamp(st.wu + (nc - lastClue) * 2); lastClue = nc; }
+    if (nk > lastCard) { st.wu = clamp(st.wu + Math.min(3, nk - lastCard)); lastCard = nk; }
+
+    // 3. 死线
+    LINES.forEach(function (L) {
+      var v = st[L.k];
+      var r = RULES[L.k], c = CRITS[L.k];
+      if (v >= CRIT) {
+        if (!warned[L.k + '_c']) {
+          warned[L.k + '_c'] = 1;
+          st[c.fx] = clamp(st[c.fx] - 8);
+          st[L.k] = clamp(st[L.k] - 3);
+          msgs.push('【' + c.name + '】' + c.desc + '　' + nm(c.fx) + ' −8');
+        } else {
+          st[c.fx] = clamp(st[c.fx] - 3);
+        }
+      } else if (v >= WARN) {
+        st[r.hiFx] = clamp(st[r.hiFx] - 2);
+        if (!warned[L.k]) {
+          warned[L.k] = 1;
+          msgs.push(r.hi + '　' + r.hiDesc + '　' + nm(r.hiFx) + ' −2');
+        }
+      } else if (v < WARN - 16 && warned[L.k]) {
+        warned[L.k] = 0; warned[L.k + '_c'] = 0;
+      }
+    });
+
+    if (msgs.length && SS.toast) SS.toast(msgs.join('　·　'));
+    render();
+  }
+
+  /* ---------- HUD ---------- */
+  var COLORS = { wu: '#a78bfa', xu: '#6fc6ff', sheng: '#ffd166' };
+
+  function buildHud() {
+    if (document.getElementById('triWrap')) return;
+    var host = document.getElementById('gdi');
+    if (!host) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'triWrap';
+    wrap.innerHTML = LINES.map(function (L) {
+      return '<div class="tri tri-' + L.k + '">'
+        + '<b>' + L.name + '</b>'
+        + '<i><u style="background:' + COLORS[L.k] + '"></u></i>'
+        + '<em>0</em></div>';
+    }).join('');
+    host.appendChild(wrap);
+  }
+
+  function render() {
+    buildHud();
+    ensure();
+    var st = SS.state();
+    LINES.forEach(function (L) {
+      var el = document.querySelector('.tri-' + L.k);
+      if (!el) return;
+      var v = st[L.k];
+      el.querySelector('u').style.width = v + '%';
+      el.querySelector('em').textContent = Math.round(v);
+      el.classList.toggle('hot', v >= WARN);
+      el.classList.toggle('crit', v >= CRIT);
+      el.querySelector('u').style.boxShadow = v >= WARN ? '0 0 8px ' + COLORS[L.k] : 'none';
+    });
+  }
+
+  /* ---------- 接入 ---------- */
+  var _hook = window.__ssHook;
+  window.__ssHook = function (type, payload) {
+    var r = _hook ? _hook(type, payload) : undefined;
+    if (type === 'go' && r !== true) {
+      try { step(payload); } catch (e) {}
+    }
+    return r;
+  };
+
+  // 新档 / 读档补字段
+  if (typeof SS.state === 'function') {
+    setTimeout(function () { ensure(); render(); }, 500);
+  }
+  var _hud = SS.hud;
+  if (typeof _hud === 'function') {
+    SS.hud = function () { _hud.apply(null, arguments); try { render(); } catch (e) {} };
+  }
+
+  setTimeout(function () {
+    buildHud();
+    ensure();
+    render();
+  }, 600);
+
+  window.SS_LINES = { step: step, render: render, LINES: LINES, ensure: ensure };
+})();
+
+
+/* =========================================================
+   生生 · 守阙人 · 扩展层
+   兑换码 / 终局限定卡 / 谶 / 心印 / 途中偶遇 / 开发者面板
+   通过 window.__ssHook 与 __ss 接入，不改原引擎逻辑。
+   ========================================================= */
 (function () {
   if (!window.__ss) { setTimeout(arguments.callee, 200); return; }
   var SS = window.__ss;
@@ -2821,61 +3308,50 @@ var LC_ART_SS = {
      三、谶（因果账）
      ========================================================= */
   var OMEN = (function () {
-    var BANKS = {
-      low: [
-        '缝越来越窄\n你以为那是收口\n其实是你在往外退',
-        '灰是烧完的东西\n它不疼，也不冷\n它只是不再说话'
-      ],
-      mid: [
-        '你在中间站了很久\n两边都不收你\n后来你成了那条线本身',
-        '有人给你递了一碗粥\n你喝了\n后来你才知道\n那是最后一碗'
-      ],
-      high: [
-        '一切都归了位\n归位之后\n没有一处还能动',
-        '你把每一件事都焊死了\n焊得很漂亮\n漂亮得像一座陵'
-      ],
-      end: {
-        E01: '盒子开着\n风从缝里过\n你没有焊它\n也没有走',
-        E02: '你留下来了\n留下的那个人\n后来成了别人的一句话',
-        E03: '门关上了\n关得很轻\n轻到你以为是别人关的',
-        E04: '你砸了它\n碎片落在脚边\n每一片都还是热的',
-        E05: '两个影子错开半步\n谁也没有往前走\n就这样过了很久',
-        E06: '六十四格满了\n你在第七格\n没有人来找你',
-        E07: '焊枪熄了\n盒子上多了一个人形\n很安静',
-        E08: '前两首都会唱\n第三首没有\n你等到天亮'
-      }
-    };
+    var OM = (typeof OMEN_SS !== 'undefined') ? OMEN_SS : { ch: { low: [''], mid: [''], high: [''] }, ev: {}, th: {} };
 
     function ensure() { if (!Array.isArray(window.__ssOmens)) window.__ssOmens = []; }
-    function push(kind, key, text) {
+    function push(kind, key, text, label) {
       ensure();
       if (window.__ssOmens.some(function (o) { return o.key === key; })) return;
-      window.__ssOmens.push({ k: kind, key: key, t: text });
-      SS.toast('谶 · 记下一道');
+      window.__ssOmens.push({ k: kind, key: key, t: text, lb: label || '' });
+      if (SS.toast) SS.toast('谶 · 记下一道');
       badge();
     }
+
+    var chIdx = 0;
     function onChapter(chLabel) {
       var g = SS.state().gap;
-      var bank = g >= 66 ? BANKS.high : (g <= 34 ? BANKS.low : BANKS.mid);
-      var idx = Math.abs(hash(chLabel)) % bank.length;
-      push('ch', 'ch:' + chLabel, bank[idx]);
+      var bank = g >= 66 ? OM.ch.high : (g <= 34 ? OM.ch.low : OM.ch.mid);
+      var t = bank[chIdx % bank.length];
+      chIdx++;
+      push('幕', 'ch:' + chLabel, t, '幕');
+    }
+    function onEvent(id) {
+      var e = OM.ev[id];
+      if (e) push('途', 'ev:' + id, e[0], '途 · ' + e[1]);
+    }
+    function onThought(id) {
+      var t = OM.th[id];
+      if (t) push('印', 'th:' + id, t[0], '印 · ' + t[1]);
     }
     function onEnd(code) {
-      var t = BANKS.end[code];
-      if (t) push('end', 'end:' + code, t);
+      var t = (OMEN_SS && OMEN_SS.end) ? OMEN_SS.end[code] : null;
+      if (t) push('终', 'end:' + code, t, '终 · ' + code);
     }
-    function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
 
     function panel() {
       ensure();
-      var NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+      var NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'];
       var list = window.__ssOmens.map(function (o, i) {
-        var tag = o.k === 'end' ? '终 · ' + o.key.slice(4) : '幕';
-        return '<div class="om"><div class="om-hd"><b>' + (NUM[i] || i + 1) + '</b>'
-          + '<span>' + tag + '谶</span></div>'
-          + '<div class="om-t">' + o.t.replace(/\n/g, '<br>') + '</div></div>';
+        return '<div class="om om-' + (o.k === '幕' ? 'ch' : o.k === '途' ? 'ev' : 'th') + '">'
+          + '<div class="om-hd"><b>' + (NUM[i] || i + 1) + '</b><span>' + (o.lb || o.k) + '</span></div>'
+          + '<div class="om-t">' + String(o.t).replace(/\n/g, '<br>') + '</div></div>';
       }).join('') || '<div class="om-empty">账还空着。走过一幕，会自己长出一行。</div>';
-      openOvl('<div class="ov-h"><h2>谶</h2><div class="sub">因果账 · ' + window.__ssOmens.length + ' 道</div>'
+      var n1 = window.__ssOmens.filter(function (o) { return o.k === '幕'; }).length;
+      var n2 = window.__ssOmens.filter(function (o) { return o.k === '途'; }).length;
+      var n3 = window.__ssOmens.filter(function (o) { return o.k === '印'; }).length;
+      openOvl('<div class="ov-h"><h2>谶</h2><div class="sub">因果账 · 幕 ' + n1 + ' · 途 ' + n2 + ' · 印 ' + n3 + '</div>'
         + '<button class="x" onclick="closeOvl()">关闭</button></div>'
         + '<div class="om-wrap">' + list
         + '<div class="om-note">账上不写因果，只写景。<br>你做过什么，解成什么样，都是你的事。</div></div>');
@@ -2888,7 +3364,7 @@ var LC_ART_SS = {
       b.textContent = n ? ('谶 ' + n) : '谶';
       b.style.opacity = n ? '1' : '.55';
     }
-    return { onChapter: onChapter, onEnd: onEnd, panel: panel, badge: badge, list: function () { ensure(); return window.__ssOmens; } };
+    return { onChapter: onChapter, onEvent: onEvent, onThought: onThought, onEnd: onEnd, panel: panel, badge: badge, list: function () { ensure(); return window.__ssOmens; } };
   })();
 
   /* =========================================================
@@ -2922,6 +3398,7 @@ var LC_ART_SS = {
       if (!d || has(id)) return;
       if (window.__ssTh.length >= MAX) { SS.toast('心印已满 · 去印阁舍一枚'); return; }
       window.__ssTh.push({ id: id, prog: 0, done: false });
+      if (window.SS_OMEN) SS_OMEN.onThought(id);
       SS.toast('得印：' + d.n);
       badge();
     }
@@ -2992,43 +3469,18 @@ var LC_ART_SS = {
   /* =========================================================
      五、途中偶遇（章节前插一段）
      ========================================================= */
-  var EVENTS = {
-    ev1: {
-      L: [['n', '上山那年，你在山门口遇见一个挑水的老者。'], ['n', '他挑的是上山的水，一担两个时辰。'], ['n', '他把水瓢递给你。']],
-      C: [{ t: '喝一口，道谢。', to: '__resume', gap: -3, flag: 'ev_drink' },
-      { t: '「不必。我自己背一桶。」', to: '__resume', gap: 4, flag: 'ev_carry' },
-      { t: '摇头，继续走。', to: '__resume', gap: 3 }]
-    },
-    ev2: {
-      L: [['n', '杂役房的灯亮到很晚。'], ['n', '有人在抄一页纸，抄了七遍，都不满意。'], ['n', '「第七遍了。」他说，「还是不像。」']],
-      C: [{ t: '「像不像，不重要。抄下来就活了。」', to: '__resume', gap: -4, flag: 'ev_copy' },
-      { t: '「再抄一遍。抄到像为止。」', to: '__resume', gap: 6 },
-      { t: '什么也不说，坐下陪他抄。', to: '__resume', gap: -2, flag: 'ev_sit' }]
-    },
-    ev3: {
-      L: [['n', '幸福城的街很干净。干净到没有一片落叶。'], ['n', '一个孩子问你：叔叔，你们那边会下雨吗？'], ['n', '你说会。'], ['n', '他说：那真好。']],
-      C: [{ t: '「你想去看看吗？」', to: '__resume', gap: -5, flag: 'ev_child' },
-      { t: '「下雨很麻烦的。」', to: '__resume', gap: 5 },
-      { t: '不回答，把伞留给了他。', to: '__resume', gap: -3, flag: 'ev_umbrella' }]
-    },
-    ev4: {
-      L: [['n', '守阙之前，你回了一趟那间屋子。'], ['n', '桌上的第二杯茶早就凉了。'], ['n', '你没有倒掉，也没有重新沏。']],
-      C: [{ t: '坐下，把那杯凉茶喝完。', to: '__resume', gap: -4, flag: 'ev_coldtea' },
-      { t: '倒掉，重新沏一杯。', to: '__resume', gap: 3 },
-      { t: '把杯子收进柜子。', to: '__resume', gap: 2, flag: 'ev_cup' }]
-    }
-  };
+  var EVENTS = EVENTS_SS;  /* 见 ss-events.js */
+;
 
   /* =========================================================
      六、接入：hook go / end
      ========================================================= */
-  var lastChLabel = '', pendingResume = null, evDone = {};
+  var lastChLabel = '', pendingResume = null, evDone = {}, lastEvKey = null;
 
   function injectEventsFor(chLabel) {
-    // 每章前插一段：返回事件 id 或 null
     if (evDone[chLabel]) return null;
     evDone[chLabel] = 1;
-    var keys = Object.keys(EVENTS);
+    var keys = EV_POOL_SS[chLabel] || Object.keys(EVENTS);
     return keys[Math.floor(Math.random() * keys.length)];
   }
 
@@ -3051,6 +3503,8 @@ var LC_ART_SS = {
     var id = payload;
 
     // __resume 不是 GAME 里的节点，必须在取 node 之前处理
+    if (id === '__ev__' && lastEvKey) { try { OMEN.onEvent(lastEvKey); } catch (e) {} }
+
     if (id === '__resume') {
       var evNode0 = SS.nodes()['__ev__'] || {};
       var t0 = evNode0.__back || pendingResume;
@@ -3074,8 +3528,14 @@ var LC_ART_SS = {
       var nxt = node.next;
       if (nxt && !evDone[nxt]) {
         evDone[nxt] = 1;
-        var keys = Object.keys(EVENTS);
+        var nxtCh = (nxt === 'p0') ? 'ch0'
+          : (nxt === 'c1_0') ? 'ch1'
+          : (nxt === 'c2_0') ? 'ch2'
+          : (nxt === 'c3_0') ? 'ch3'
+          : (nxt === 'c4_0') ? 'ch4' : 'ch1';
+        var keys = EV_POOL_SS[nxtCh] || Object.keys(EVENTS);
         var evKey = keys[Math.floor(Math.random() * keys.length)];
+        lastEvKey = evKey;
         pendingResume = nxt;
         SS.GAME.nodes['__ev__'] = {
           __back: nxt,
@@ -3179,6 +3639,341 @@ var LC_ART_SS = {
   window.SS_OMEN = OMEN;
   window.SS_EVENTS = EVENTS;
 })();
+
+
+/* =========================================================
+   开发者面板（生生）
+   入口：标题页左上角连点 5 次 / Ctrl+Shift+D
+   ========================================================= */
+var DEV = (function () {
+
+  var built = false, scale = 0.62;
+  var NODE_W = 158, NODE_H = 46, COL_GAP = 96, ROW_GAP = 30;
+  var CH_COLOR = ['#3a4a6a', '#2a5a6b', '#3a5a2a', '#5a2a3a', '#2a3a6b', '#4a3a5a'];
+
+  function SS() { return window.__ss; }
+
+  function head(n) {
+    var l = (n.L || [])[0];
+    var t = Array.isArray(l) ? l[1] : (typeof l === 'string' ? l : '');
+    return String(t || '').replace(/\s+/g, ' ').slice(0, 13);
+  }
+
+  /* 章节归属：按节点前缀推 */
+  function chOf(id, node) {
+    if (node.chapter) {
+      var no = node.chapter.no || '';
+      if (no.indexOf('序') >= 0) return 0;
+      var m = no.match(/[一二三四五六七八九十]/);
+      var map = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5 };
+      return m ? (map[m[0]] || 1) : 1;
+    }
+    if (/^p\d/.test(id)) return 0;
+    var mm = id.match(/^c(\d)_/);
+    if (mm) return +mm[1];
+    if (id === 'explore') return 0;
+    if (/^sum/.test(id)) return 3;
+    return 1;
+  }
+
+  function build() {
+    if (built) return;
+    built = true;
+    var nodes = SS().nodes();
+    var ov = document.createElement('div');
+    ov.id = 'devOv';
+    ov.innerHTML = '<div id="devTop">'
+      + '<span class="dt">开 发 者</span>'
+      + '<span class="dsp">节点 ' + Object.keys(nodes).length + '</span>'
+      + '<div id="devTabs">'
+      + '<button data-t="map" class="on">脉 络</button>'
+      + '<button data-t="num">数 值</button>'
+      + '<button data-t="end">结 局</button>'
+      + '<button data-t="stat">状 态</button>'
+      + '</div><button id="devClose">×</button></div>'
+      + '<div id="devBody">'
+      + '<div class="devPanel on" id="pMap"><div id="devMap"></div>'
+      + '<div id="devZoom"><button data-z="1">＋</button><button data-z="-1">－</button><button data-z="0">↺</button></div></div>'
+      + '<div class="devPanel" id="pNum"></div>'
+      + '<div class="devPanel" id="pEnd"></div>'
+      + '<div class="devPanel" id="pStat"></div>'
+      + '<div id="devDrawer"><div class="dh"><b>节点</b><span></span><button>×</button></div><div class="dc"></div></div>'
+      + '</div>';
+    document.body.appendChild(ov);
+
+    ov.querySelector('#devClose').onclick = close;
+    ov.querySelectorAll('#devTabs button').forEach(function (b) {
+      b.onclick = function () {
+        ov.querySelectorAll('#devTabs button').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        ov.querySelectorAll('.devPanel').forEach(function (p) { p.classList.remove('on'); });
+        ov.querySelector('#p' + ({ map: 'Map', num: 'Num', end: 'End', stat: 'Stat' })[b.dataset.t]).classList.add('on');
+        if (b.dataset.t === 'num') renderNum();
+        if (b.dataset.t === 'end') renderEnd();
+        if (b.dataset.t === 'stat') renderStat();
+      };
+    });
+    ov.querySelectorAll('#devZoom button').forEach(function (b) {
+      b.onclick = function () {
+        var z = b.dataset.z;
+        scale = z === '0' ? 0.78 : Math.max(0.3, Math.min(1.6, scale + (z === '1' ? 0.15 : -0.15)));
+        applyZoom();
+      };
+    });
+    ov.querySelector('#devDrawer .dh button').onclick = function () {
+      ov.querySelector('#devDrawer').classList.remove('on');
+    };
+    renderMap();
+    applyZoom();
+  }
+
+  function applyZoom() {
+    var m = document.getElementById('devMap');
+    if (m) m.style.transform = 'scale(' + scale + ')';
+  }
+
+  function renderMap() {
+    var nodes = SS().nodes();
+    var cols = {}, maxRow = 0;
+    Object.keys(nodes).forEach(function (id) {
+      var ch = chOf(id, nodes[id]);
+      (cols[ch] = cols[ch] || []).push(id);
+    });
+    var pos = {};
+    Object.keys(cols).forEach(function (ch) {
+      cols[ch].forEach(function (id, i) {
+        pos[id] = { x: (+ch) * (NODE_W + COL_GAP) + 40, y: i * (NODE_H + ROW_GAP) + 60, ch: +ch };
+        maxRow = Math.max(maxRow, i);
+      });
+    });
+
+    var W = 6 * (NODE_W + COL_GAP) + 80;
+    var H = (maxRow + 1) * (NODE_H + ROW_GAP) + 120;
+    var edges = [], draw = '';
+    var cur = SS().state().node;
+
+    Object.keys(nodes).forEach(function (id) {
+      var n = nodes[id], p = pos[id];
+      if (!p) return;
+      var tg = [];
+      if (n.next) tg.push({ to: n.next, k: 'n' });
+      (n.C || []).forEach(function (c) { if (c && c.to) tg.push({ to: c.to, k: 'c' }); });
+      tg.forEach(function (t) {
+        var a = pos[t.to];
+        if (!a) return;
+        var x1 = p.x + NODE_W, y1 = p.y + NODE_H / 2, x2 = a.x, y2 = a.y + NODE_H / 2;
+        var mx = (x1 + x2) / 2;
+        edges.push('<path d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2
+          + '" fill="none" stroke="' + (t.k === 'c' ? 'rgba(111,198,255,.45)' : 'rgba(150,160,180,.3)')
+          + '" stroke-width="1" ' + (t.k === 'c' ? 'stroke-dasharray="3 3"' : '') + '/>');
+      });
+
+      var isCur = (id === cur);
+      var color = CH_COLOR[p.ch] || '#444';
+      draw += '<g class="dnode" data-id="' + id + '">'
+        + '<rect x="' + p.x + '" y="' + p.y + '" width="' + NODE_W + '" height="' + NODE_H + '" rx="3" '
+        + 'fill="' + (isCur ? '#12303f' : 'rgba(10,16,26,.92)') + '" stroke="' + (isCur ? '#6fc6ff' : color) + '" stroke-width="' + (isCur ? 2 : 1.2) + '"/>'
+        + '<text x="' + (p.x + 8) + '" y="' + (p.y + 17) + '" fill="#7fb8d8" font-size="9" font-family="monospace">' + id + '</text>'
+        + '<text x="' + (p.x + 8) + '" y="' + (p.y + 34) + '" fill="#8b95a8" font-size="8.5">' + esc(head(n)) + '</text>'
+        + '</g>';
+    });
+
+    var lab = '';
+    for (var c = 0; c < 6; c++) {
+      lab += '<text x="' + (c * (NODE_W + COL_GAP) + 40) + '" y="34" fill="#5f6a7a" font-size="10" font-family="monospace">CH ' + c + '</text>';
+    }
+
+    document.getElementById('devMap').innerHTML =
+      '<svg width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">' + lab + edges.join('') + draw + '</svg>';
+
+    document.querySelectorAll('#devMap .dnode').forEach(function (g) {
+      g.onclick = function () {
+        document.querySelectorAll('#devMap .dnode').forEach(function (x) { x.classList.remove('sel'); });
+        g.classList.add('sel');
+        showNode(g.dataset.id);
+      };
+    });
+  }
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function showNode(id) {
+    var n = SS().nodes()[id];
+    if (!n) return;
+    var d = document.getElementById('devDrawer');
+    d.querySelector('.dh b').textContent = id;
+    var kind = n.ending ? '结局' : (n.chapter ? '章节' : (n.explore ? '探索' : (n.C ? '抉择 ' + n.C.length : '叙述')));
+    d.querySelector('.dh span').textContent = kind;
+
+    var h = '';
+    if (n.chapter) h += '<div class="dsec">章 节</div><div class="dline">' + esc(n.chapter.no + ' · ' + n.chapter.title) + '</div>';
+    if (n.ending) h += '<div class="dsec">结 局</div><div class="dline">' + esc(n.ending.no || '') + '　' + esc(n.ending.art || '') + '</div>';
+    h += '<div class="dsec">台 词</div>';
+    (n.L || []).forEach(function (l) {
+      var who = Array.isArray(l) ? l[0] : '';
+      var txt = Array.isArray(l) ? l[1] : l;
+      h += '<div class="dline">' + (who && who !== 'n' ? '<b>' + esc(who) + '</b>' : '') + esc(txt) + '</div>';
+    });
+    if (n.C) {
+      h += '<div class="dsec">选 项</div>';
+      n.C.forEach(function (c) {
+        h += '<div class="dchoice">' + esc(c.t)
+          + '<em>→ ' + esc(c.to || '?') + '　gap ' + (c.gap > 0 ? '+' : '') + (c.gap || 0)
+          + (c.flag ? '　flag:' + c.flag : '') + '</em></div>';
+      });
+    }
+    if (n.next) h += '<div class="dsec">NEXT</div><div class="dline">' + n.next + '</div>';
+    h += '<button class="dgo">跳 到 此 节 点</button>';
+    d.querySelector('.dc').innerHTML = h;
+    d.querySelector('.dgo').onclick = function () { close(); SS().go(id); };
+    d.classList.add('on');
+  }
+
+  function renderNum() {
+    var p = document.getElementById('pNum');
+    if (!p) return;
+    var st = SS().state();
+    p.innerHTML = '<div class="devWrap">'
+      + row('gap', 'GDI', st.gap)
+      + row('wu', '悟', st.wu || 0)
+      + row('xu', '序', st.xu || 0)
+      + row('sheng', '生', st.sheng || 0)
+      + '<div style="margin:14px 0 22px">'
+      + '<button class="devBtn" data-add="gap,10">GDI +10</button>'
+      + '<button class="devBtn" data-add="gap,-10">GDI −10</button>'
+      + '<button class="devBtn" data-add="wu,15">悟 +15</button>'
+      + '<button class="devBtn" data-add="xu,15">序 +15</button>'
+      + '<button class="devBtn" data-add="sheng,15">生 +15</button>'
+      + '</div>'
+      + '<div class="dsec">缝 / 快捷</div>'
+      + '<button class="devBtn" data-seam="120">缝 +120</button>'
+      + '<button class="devBtn" data-jump="p0">序章</button>'
+      + '<button class="devBtn" data-jump="c1_0">第一章</button>'
+      + '<button class="devBtn" data-jump="c2_0">第二章</button>'
+      + '<button class="devBtn" data-jump="c3_0">第三章</button>'
+      + '<button class="devBtn" data-jump="c4_0">第四章</button>'
+      + '</div>';
+
+    p.querySelectorAll('input[type=range]').forEach(function (inp) {
+      inp.oninput = function () {
+        var st = SS().state();
+        st[inp.dataset.k] = +inp.value;
+        p.querySelector('[data-v="' + inp.dataset.k + '"]').textContent = inp.value;
+        if (window.SS_LINES) SS_LINES.render();
+      };
+    });
+    p.querySelectorAll('[data-add]').forEach(function (b) {
+      b.onclick = function () {
+        var a = b.dataset.add.split(',');
+        var st = SS().state();
+        st[a[0]] = Math.max(0, Math.min(100, (st[a[0]] || 0) + (+a[1])));
+        if (window.SS_LINES) SS_LINES.render();
+        renderNum();
+      };
+    });
+    p.querySelectorAll('[data-seam]').forEach(function (b) {
+      b.onclick = function () { SS().seam(+b.dataset.seam, true); renderNum(); };
+    });
+    p.querySelectorAll('[data-jump]').forEach(function (b) {
+      b.onclick = function () { close(); SS().go(b.dataset.jump); };
+    });
+  }
+
+  function row(k, name, v) {
+    return '<div class="devRow"><label>' + name + '</label>'
+      + '<input type="range" min="0" max="100" value="' + v + '" data-k="' + k + '">'
+      + '<span class="dv" data-v="' + k + '">' + v + '</span></div>';
+  }
+
+  function renderEnd() {
+    var p = document.getElementById('pEnd');
+    if (!p) return;
+    var names = { E01: '生生', E02: '守阙人', E03: '完成态', E04: '砸盒者', E05: '半步', E06: '第 65 识', E07: '焊死者', E08: '没有第三首歌' };
+    p.innerHTML = '<div class="devWrap">'
+      + '<div class="dsec">直 接 触 发</div>'
+      + Object.keys(names).map(function (k) {
+        return '<button class="devBtn" data-e="' + k + '" style="display:block;width:100%;text-align:left">'
+          + '<b style="color:#7fb8d8;font-weight:400">' + names[k] + '</b>　<span style="color:#5f6a7a;font-size:10px">' + k + '</span></button>';
+      }).join('')
+      + '<div class="dsec" style="margin-top:24px">限 定 卡</div>'
+      + '<button class="devBtn" data-lc="all">全部入册</button>'
+      + (window.SS_LIMITED ? SS_LIMITED.cards.map(function (c) {
+        return '<button class="devBtn" data-lc="' + c.id + '">' + c.name + '</button>';
+      }).join('') : '')
+      + '</div>';
+
+    p.querySelectorAll('[data-e]').forEach(function (b) {
+      b.onclick = function () {
+        close();
+        var node = SS().nodes()[b.dataset.e];
+        if (node) SS().go(b.dataset.e);
+      };
+    });
+    p.querySelectorAll('[data-lc]').forEach(function (b) {
+      b.onclick = function () {
+        var k = b.dataset.lc;
+        if (k === 'all') {
+          var p2 = SS().prof();
+          if (!p2.cards) p2.cards = [];
+          SS_LIMITED.cards.forEach(function (c) { if (p2.cards.indexOf(c.id) < 0) p2.cards.push(c.id); SS().saveProf(p2); });
+          SS().toast('全部入册');
+        } else {
+          SS().unlock(k);
+          SS_LIMITED.pop(k, false);
+        }
+      };
+    });
+  }
+
+  function renderStat() {
+    var p = document.getElementById('pStat');
+    if (!p) return;
+    var st = SS().state();
+    var pr = SS().prof();
+    var f = Object.keys(st.flags || {}).map(function (k) { return '<span class="devTag">' + k + '=' + st.flags[k] + '</span>'; }).join('');
+    var cl = Object.keys(st.clues || {}).map(function (k) { return '<span class="devTag">' + k + '</span>'; }).join('');
+    var th = (window.__ssTh || []).map(function (t) { return '<span class="devTag">' + t.id.slice(3) + (t.done ? ' ✓' : ' ' + t.prog + '/2') + '</span>'; }).join('');
+    var om = (window.__ssOmens || []).map(function (o) { return '<span class="devTag">' + o.k + ':' + o.key + '</span>'; }).join('');
+
+    p.innerHTML = '<div class="devWrap">'
+      + '<div class="dsec">当 前</div>'
+      + '<div class="dline">节点 ' + st.node + '　·　' + (st.chLabel || '') + '</div>'
+      + '<div class="dline">GDI ' + st.gap + '　悟 ' + (st.wu || 0) + '　序 ' + (st.xu || 0) + '　生 ' + (st.sheng || 0) + '</div>'
+      + '<div class="dline">缝 ' + (pr.seam || 0) + '　卡 ' + (st.cards || []).length + '　结局 ' + (pr.endings || []).length + '</div>'
+      + '<div class="dsec">FLAGS ' + Object.keys(st.flags || {}).length + '</div>'
+      + '<div class="devTags">' + (f || '<span class="devTag">空</span>') + '</div>'
+      + '<div class="dsec">线 索 ' + Object.keys(st.clues || {}).length + '</div>'
+      + '<div class="devTags">' + (cl || '<span class="devTag">空</span>') + '</div>'
+      + '<div class="dsec">心 印 ' + (window.__ssTh || []).length + ' / 3</div>'
+      + '<div class="devTags">' + (th || '<span class="devTag">空</span>') + '</div>'
+      + '<div class="dsec">谶 ' + (window.__ssOmens || []).length + '</div>'
+      + '<div class="devTags">' + (om || '<span class="devTag">空</span>') + '</div>'
+      + '</div>';
+  }
+
+  function open() { build(); document.getElementById('devOv').classList.add('on'); renderMap(); }
+  function close() { var o = document.getElementById('devOv'); if (o) o.classList.remove('on'); }
+
+  function boot() {
+    var taps = 0, last = 0;
+    document.addEventListener('click', function (e) {
+      if (e.clientX > 70 || e.clientY > 70) return;
+      var t = document.getElementById('title');
+      if (!t || t.style.display === 'none') return;
+      var now = Date.now();
+      taps = (now - last < 700) ? taps + 1 : 1;
+      last = now;
+      if (taps >= 5) { taps = 0; open(); }
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) { e.preventDefault(); open(); }
+    });
+  }
+  setTimeout(boot, 500);
+
+  return { open: open, close: close };
+})();
+
 
 
 
